@@ -28,6 +28,10 @@ import jsCifras from './cifras/cifras.js?raw'
 import cssTresLados from './tres-lados/tres-lados.css?raw'
 import htmlTresLados from './tres-lados/tres-lados.html?raw'
 import { ACCESO_SIVU } from './accesos/acceso-sivu'
+import cssEstudios from './estudios/estudios.css?raw'
+import htmlEstudios from './estudios/estudios.html?raw'
+import jsEstudios from './estudios/estudios.js?raw'
+import ejecutarEstudios from './estudios/estudios.js?ejecutar'
 
 export interface Componente {
   /** Nombre de los archivos y del id raíz (odes-<slug>). */
@@ -78,6 +82,16 @@ export const FICHAS: readonly Ficha[] = [
     js: jsCifras,
   },
   ACCESO_SIVU,
+  {
+    slug: 'estudios',
+    nombre: 'Micrositio de estudios',
+    descripcion:
+      'La página «Estudios de educación postsecundaria» del Observatorio, del mockup del micrositio: la portada azul con el recorrido de los cinco estudios, el título, las cinco tarjetas, las cifras y los documentos. Cada tarjeta (y cada círculo del recorrido) abre la ventana de su estudio, con la cifra por año, qué mide, la ficha técnica y los botones. La cabecera, el menú y el pie los pone WordPress. En WPBakery, la fila va a ancho completo.',
+    html: htmlEstudios,
+    css: cssEstudios,
+    js: jsEstudios,
+    ejecutar: ejecutarEstudios,
+  },
 ]
 
 /** Todos los componentes, con cada versión de los grupos por separado (las reglas de WordPress valen para todos). */

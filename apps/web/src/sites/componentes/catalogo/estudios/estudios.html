@@ -1,0 +1,471 @@
+<!--
+  MICROSITIO DE ESTUDIOS (OdeS): el contenido de la pagina "Estudios de educacion postsecundaria" del Observatorio.
+  La cabecera, el menu y el pie los pone WordPress; aqui va todo lo de en medio:
+    - la portada azul con la pregunta, el boton "Explora los estudios" y el recorrido de los cinco estudios
+      (cada circulo abre su estudio),
+    - el titulo "Estudios de educacion postsecundaria" y el texto de presentacion,
+    - las cinco tarjetas "Cinco mediciones, un recorrido": cada una abre la ventana de su estudio,
+    - las cuatro cifras de la franja gris,
+    - los tres accesos de "Documentos y bases de datos",
+    - y, al final, las cinco ventanas (dialog), una por estudio.
+
+  Que editar:
+    EDITAR ENLACES  las direcciones de los botones, justo debajo de este comentario.
+    Las cifras de cada ventana: en cada boton de ano (odes-es__anio), data-odes-valor es la cifra de ese ano.
+      Vacio = la ventana muestra una raya y "Cifra en preparacion". El ano que se ve al abrir es el que trae la
+      clase odes-es__anio--activo (y aria-pressed="true"); su cifra tambien va escrita en odes-es__valor.
+    Los textos: tal cual, en su sitio. Cada estudio aparece tres veces (recorrido, tarjeta y ventana).
+    Colores de cada estudio: odes-es--celeste, --verde, --morado, --naranja y --amarillo.
+  En la fila de WPBakery: "Stretch row and content" (ancho completo), para que la portada y la franja gris lleguen
+  a los bordes.
+  Nada de corchetes con letras en los textos: WordPress los tomaria por shortcodes.
+-->
+<section id="odes-estudios" class="odes-es" lang="es" aria-labelledby="odes-estudios-titulo">
+  <!--
+    ===== EDITAR ENLACES =====
+    Cambia SOLO lo que va entre las comillas de cada href. Todos se abren en la misma pestana.
+    Un href vacio o "#" deja ese boton sin enlace (se ve igual, pero no lleva a ningun lado).
+  -->
+  <template data-odes-enlaces>
+    <a data-odes-enlace="fichas" href="#">1. Fichas metodológicas</a>
+    <a data-odes-enlace="informes" href="https://odes-web.sapiencia.gov.co/repositorio">2. Informes de resultados</a>
+    <a data-odes-enlace="bases" href="#">3. Bases de datos anonimizadas</a>
+    <a data-odes-enlace="01-tablero" href="#">01. Encuesta de expectativas de tránsito a educación postsecundaria: Ver tablero de resultados</a>
+    <a data-odes-enlace="01-ficha" href="#">01. Encuesta de expectativas de tránsito a educación postsecundaria: Ficha metodológica</a>
+    <a data-odes-enlace="01-base" href="#">01. Encuesta de expectativas de tránsito a educación postsecundaria: Base de datos</a>
+    <a data-odes-enlace="02-tablero" href="#">02. Encuesta de seguimiento a bachilleres: Ver tablero de resultados</a>
+    <a data-odes-enlace="02-ficha" href="#">02. Encuesta de seguimiento a bachilleres: Ficha metodológica</a>
+    <a data-odes-enlace="02-base" href="#">02. Encuesta de seguimiento a bachilleres: Base de datos</a>
+    <a data-odes-enlace="03-tablero" href="#">03. Tasa de asistencia a educación postsecundaria: Ver tablero de resultados</a>
+    <a data-odes-enlace="03-ficha" href="#">03. Tasa de asistencia a educación postsecundaria: Ficha metodológica</a>
+    <a data-odes-enlace="03-base" href="#">03. Tasa de asistencia a educación postsecundaria: Base de datos</a>
+    <a data-odes-enlace="04-tablero" href="#">04. Encuesta de seguimiento a beneficiarios de Sapiencia: Ver tablero de resultados</a>
+    <a data-odes-enlace="04-ficha" href="#">04. Encuesta de seguimiento a beneficiarios de Sapiencia: Ficha metodológica</a>
+    <a data-odes-enlace="04-base" href="#">04. Encuesta de seguimiento a beneficiarios de Sapiencia: Base de datos</a>
+    <a data-odes-enlace="05-tablero" href="#">05. Encuesta de expectativas de tránsito al mercado laboral: Ver tablero de resultados</a>
+    <a data-odes-enlace="05-ficha" href="#">05. Encuesta de expectativas de tránsito al mercado laboral: Ficha metodológica</a>
+    <a data-odes-enlace="05-base" href="#">05. Encuesta de expectativas de tránsito al mercado laboral: Base de datos</a>
+  </template>
+
+  <!-- ===== Portada ===== -->
+  <div class="odes-es__portada">
+    <svg class="odes-es__estrellas" aria-hidden="true" viewBox="0 0 1400 440" preserveAspectRatio="xMidYMid slice">
+      <circle cx="453" cy="66" r="2" fill="#fff" opacity="0.35"/>
+      <circle cx="101" cy="236" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="1274" cy="94" r="1" fill="#fff" opacity="0.9"/>
+      <circle cx="585" cy="106" r="1.5" fill="#fff" opacity="0.9"/>
+      <circle cx="83" cy="249" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="808" cy="175" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="779" cy="59" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="757" cy="251" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="144" cy="251" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="136" cy="313" r="1.5" fill="#fff" opacity="0.35"/>
+      <circle cx="867" cy="218" r="1.5" fill="#fff" opacity="0.9"/>
+      <circle cx="1088" cy="205" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="420" cy="350" r="2" fill="#fff" opacity="0.5"/>
+      <circle cx="115" cy="132" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="1021" cy="127" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="717" cy="73" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="1307" cy="186" r="2" fill="#fff" opacity="0.35"/>
+      <circle cx="1070" cy="252" r="2.5" fill="#fff" opacity="0.7"/>
+      <circle cx="476" cy="154" r="1.5" fill="#fff" opacity="0.9"/>
+      <circle cx="96" cy="41" r="1" fill="#fff" opacity="0.9"/>
+      <circle cx="976" cy="29" r="2" fill="#fff" opacity="0.7"/>
+      <circle cx="906" cy="437" r="2.5" fill="#fff" opacity="0.9"/>
+      <circle cx="398" cy="170" r="2" fill="#fff" opacity="0.7"/>
+      <circle cx="32" cy="203" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="691" cy="96" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="1034" cy="175" r="2.5" fill="#fff" opacity="0.9"/>
+      <circle cx="113" cy="198" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="1237" cy="360" r="2.5" fill="#fff" opacity="0.7"/>
+      <circle cx="989" cy="434" r="2" fill="#fff" opacity="0.9"/>
+      <circle cx="1341" cy="66" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="325" cy="103" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="368" cy="2" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="854" cy="140" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="639" cy="383" r="2.5" fill="#fff" opacity="0.9"/>
+      <circle cx="557" cy="173" r="1.5" fill="#fff" opacity="0.9"/>
+      <circle cx="87" cy="30" r="1" fill="#fff" opacity="0.9"/>
+      <circle cx="227" cy="150" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="0" cy="67" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="859" cy="31" r="1" fill="#fff" opacity="0.9"/>
+      <circle cx="208" cy="111" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="664" cy="51" r="1.5" fill="#fff" opacity="0.9"/>
+      <circle cx="673" cy="137" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="1050" cy="326" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="723" cy="90" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="205" cy="239" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="1370" cy="380" r="2" fill="#fff" opacity="0.7"/>
+      <circle cx="726" cy="400" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="746" cy="343" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="859" cy="347" r="2.5" fill="#fff" opacity="0.5"/>
+      <circle cx="1129" cy="360" r="2" fill="#fff" opacity="0.5"/>
+      <circle cx="280" cy="217" r="2" fill="#fff" opacity="0.35"/>
+      <circle cx="1385" cy="348" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="271" cy="266" r="1" fill="#fff" opacity="0.9"/>
+      <circle cx="1132" cy="318" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="113" cy="45" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="473" cy="212" r="1.5" fill="#fff" opacity="0.35"/>
+      <circle cx="671" cy="287" r="2.5" fill="#fff" opacity="0.35"/>
+      <circle cx="1169" cy="53" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="669" cy="79" r="2.5" fill="#fff" opacity="0.7"/>
+      <circle cx="121" cy="416" r="2" fill="#fff" opacity="0.9"/>
+      <circle cx="648" cy="327" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="238" cy="56" r="1" fill="#fff" opacity="0.9"/>
+      <circle cx="1129" cy="64" r="2.5" fill="#fff" opacity="0.9"/>
+      <circle cx="920" cy="154" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="30" cy="352" r="2" fill="#fff" opacity="0.35"/>
+      <circle cx="737" cy="411" r="1.5" fill="#fff" opacity="0.5"/>
+      <circle cx="1157" cy="93" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="410" cy="106" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="363" cy="184" r="1" fill="#fff" opacity="0.35"/>
+      <circle cx="1274" cy="156" r="1.5" fill="#fff" opacity="0.9"/>
+    </svg>
+    <div class="odes-es__envoltura odes-es__portada-contenido">
+      <div class="odes-es__portada-texto">
+        <div class="odes-es__marca">
+          <svg aria-hidden="true" viewBox="0 0 44 44"><path d="M10 31 L24 12 L36 31" fill="none" stroke="#f36522" stroke-width="2"/><circle cx="10" cy="31" r="5" fill="#f36522"/><circle cx="24" cy="12" r="5" fill="#f36522"/><circle cx="36" cy="31" r="5" fill="#f36522"/></svg>
+          <p><span class="odes-es__marca-nombre">OBSERVATORIO</span><span class="odes-es__marca-de">de Sapiencia</span></p>
+        </div>
+        <p class="odes-es__pregunta">¿Qué hacen los jóvenes de Medellín después del colegio?</p>
+        <p class="odes-es__bajada">Cinco mediciones del Observatorio siguen su recorrido desde el último año de la educación media hasta el mercado laboral.</p>
+        <a class="odes-es__explorar" href="#odes-estudios-lista">Explora los estudios <svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <ol class="odes-es__recorrido" aria-label="El recorrido de los cinco estudios">
+        <li class="odes-es__paso-item"><button type="button" class="odes-es__paso odes-es--celeste" data-odes-abrir="01" aria-haspopup="dialog"><span class="odes-es__circulo" aria-hidden="true">01</span><span class="odes-es__paso-texto"><span class="odes-es__oculto">Estudio 01: </span>Último año del colegio</span></button></li>
+        <li class="odes-es__paso-item"><button type="button" class="odes-es__paso odes-es--verde" data-odes-abrir="02" aria-haspopup="dialog"><span class="odes-es__circulo" aria-hidden="true">02</span><span class="odes-es__paso-texto"><span class="odes-es__oculto">Estudio 02: </span>Un año después del grado</span></button></li>
+        <li class="odes-es__paso-item"><button type="button" class="odes-es__paso odes-es--morado" data-odes-abrir="03" aria-haspopup="dialog"><span class="odes-es__circulo" aria-hidden="true">03</span><span class="odes-es__paso-texto"><span class="odes-es__oculto">Estudio 03: </span>Jóvenes de 16 a 28 años</span></button></li>
+        <li class="odes-es__paso-item"><button type="button" class="odes-es__paso odes-es--naranja" data-odes-abrir="04" aria-haspopup="dialog"><span class="odes-es__circulo" aria-hidden="true">04</span><span class="odes-es__paso-texto"><span class="odes-es__oculto">Estudio 04: </span>Graduados con apoyo de Sapiencia</span></button></li>
+        <li class="odes-es__paso-item"><button type="button" class="odes-es__paso odes-es--amarillo" data-odes-abrir="05" aria-haspopup="dialog"><span class="odes-es__circulo" aria-hidden="true">05</span><span class="odes-es__paso-texto"><span class="odes-es__oculto">Estudio 05: </span>Próximos a graduarse</span></button></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ===== Titulo y presentacion ===== -->
+  <div class="odes-es__envoltura">
+    <div class="odes-es__titulo-fila">
+      <div class="odes-es__titulo-caja">
+        <svg class="odes-es__estrellas" aria-hidden="true" viewBox="0 0 800 100" preserveAspectRatio="xMidYMid slice"><circle cx="40" cy="20" r="1.5" fill="#fff" opacity="0.7"/><circle cx="120" cy="70" r="1" fill="#fff" opacity="0.5"/><circle cx="260" cy="30" r="2" fill="#fff" opacity="0.6"/><circle cx="380" cy="80" r="1" fill="#fff" opacity="0.5"/><circle cx="470" cy="18" r="1.5" fill="#fff" opacity="0.8"/><circle cx="560" cy="60" r="1" fill="#fff" opacity="0.5"/><circle cx="640" cy="25" r="2.5" fill="#fff" opacity="0.7"/><circle cx="720" cy="75" r="1.5" fill="#fff" opacity="0.6"/><circle cx="770" cy="40" r="1" fill="#fff" opacity="0.9"/><circle cx="200" cy="88" r="1.5" fill="#fff" opacity="0.4"/><circle cx="690" cy="92" r="1" fill="#fff" opacity="0.6"/><circle cx="330" cy="12" r="1" fill="#fff" opacity="0.8"/></svg>
+        <h1 id="odes-estudios-titulo" class="odes-es__titulo">Estudios de educación postsecundaria</h1>
+      </div>
+      <svg class="odes-es__triangulos" aria-hidden="true" viewBox="0 0 170 76"><polygon points="0,14 64,0 44,66" fill="#f36522"/><polygon points="72,2 118,76 40,76" fill="#921c8d"/><polygon points="122,14 170,0 158,56" fill="#f8db1b"/></svg>
+    </div>
+    <p class="odes-es__presentacion">El Observatorio de Sapiencia sigue el recorrido de los jóvenes de Medellín desde el último año del colegio hasta su llegada al mercado laboral. Cuatro encuestas y un indicador responden en qué punto de ese recorrido se encuentran, qué esperan y qué consiguen. Este espacio reúne cada estudio con su ficha metodológica, sus resultados por año y las bases de datos disponibles para consulta.</p>
+  </div>
+
+  <!-- ===== Las cinco tarjetas ===== -->
+  <div id="odes-estudios-lista" class="odes-es__envoltura odes-es__estudios">
+    <h2 class="odes-es__h2">Cinco mediciones, un recorrido</h2>
+    <p class="odes-es__ayuda">Selecciona un estudio para ver qué mide, cómo se aplica y sus resultados.</p>
+    <ul class="odes-es__tarjetas">
+      <li>
+        <button type="button" class="odes-es__tarjeta odes-es--celeste" data-odes-abrir="01" aria-haspopup="dialog">
+          <span class="odes-es__circulo" aria-hidden="true">01</span>
+          <span class="odes-es__momento">Último año del colegio</span>
+          <span class="odes-es__tarjeta-titulo">Encuesta de expectativas de tránsito a educación postsecundaria</span>
+          <span class="odes-es__tarjeta-texto">Qué esperan hacer los estudiantes de grado 11 al terminar la educación media.</span>
+          <span class="odes-es__tarjeta-pie">Ver estudio <span class="odes-es__circulo" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="odes-es__tarjeta odes-es--verde" data-odes-abrir="02" aria-haspopup="dialog">
+          <span class="odes-es__circulo" aria-hidden="true">02</span>
+          <span class="odes-es__momento">Un año después del grado</span>
+          <span class="odes-es__tarjeta-titulo">Encuesta de seguimiento a bachilleres</span>
+          <span class="odes-es__tarjeta-texto">Qué hicieron los egresados de la educación media un año después de graduarse.</span>
+          <span class="odes-es__tarjeta-pie">Ver estudio <span class="odes-es__circulo" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="odes-es__tarjeta odes-es--morado" data-odes-abrir="03" aria-haspopup="dialog">
+          <span class="odes-es__circulo" aria-hidden="true">03</span>
+          <span class="odes-es__momento">Jóvenes de 16 a 28 años</span>
+          <span class="odes-es__tarjeta-titulo">Tasa de asistencia a educación postsecundaria</span>
+          <span class="odes-es__tarjeta-texto">Cuántos jóvenes de la ciudad asisten hoy a un programa de educación postsecundaria.</span>
+          <span class="odes-es__tarjeta-pie">Ver indicador <span class="odes-es__circulo" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="odes-es__tarjeta odes-es--naranja" data-odes-abrir="04" aria-haspopup="dialog">
+          <span class="odes-es__circulo" aria-hidden="true">04</span>
+          <span class="odes-es__momento">Graduados con apoyo de Sapiencia</span>
+          <span class="odes-es__tarjeta-titulo">Encuesta de seguimiento a beneficiarios de Sapiencia</span>
+          <span class="odes-es__tarjeta-texto">Cómo ha sido la experiencia laboral de quienes se graduaron con apoyo de los Fondos Sapiencia.</span>
+          <span class="odes-es__tarjeta-pie">Ver estudio <span class="odes-es__circulo" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="odes-es__tarjeta odes-es--amarillo" data-odes-abrir="05" aria-haspopup="dialog">
+          <span class="odes-es__circulo" aria-hidden="true">05</span>
+          <span class="odes-es__momento">Próximos a graduarse</span>
+          <span class="odes-es__tarjeta-titulo">Encuesta de expectativas de tránsito al mercado laboral</span>
+          <span class="odes-es__tarjeta-texto">Qué esperan del empleo los estudiantes de educación superior que están por graduarse.</span>
+          <span class="odes-es__tarjeta-pie">Ver estudio <span class="odes-es__circulo" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ===== Cifras ===== -->
+  <div class="odes-es__franja">
+    <ul class="odes-es__envoltura odes-es__numeros">
+      <li><span class="odes-es__numero-valor">2014</span><span class="odes-es__numero-texto">Primer año de la encuesta de expectativas de grado 11</span></li>
+      <li><span class="odes-es__numero-valor">219</span><span class="odes-es__numero-texto">Establecimientos oficiales de Medellín con grado 11 en el universo de la encuesta de expectativas</span></li>
+      <li><span class="odes-es__numero-valor">5.899</span><span class="odes-es__numero-texto">Encuestas aprobadas en 2025 en los tres estudios de campo</span></li>
+      <li><span class="odes-es__numero-valor">21</span><span class="odes-es__numero-texto">Comunas y corregimientos de Medellín en los que se desagregan los resultados</span></li>
+    </ul>
+  </div>
+
+  <!-- ===== Documentos y bases de datos ===== -->
+  <div class="odes-es__envoltura odes-es__documentos">
+    <h2 class="odes-es__h2">Documentos y bases de datos</h2>
+    <p class="odes-es__ayuda">Consulta las fichas metodológicas, los informes y las bases anonimizadas de cada estudio.</p>
+    <ul class="odes-es__docs">
+      <li><a class="odes-es__doc odes-es__doc--marino" data-odes-enlace="fichas" href="#"><span class="odes-es__doc-numero" aria-hidden="true">1</span><span class="odes-es__doc-raya" aria-hidden="true"></span><span class="odes-es__doc-texto">Fichas metodológicas</span><span class="odes-es__doc-ir" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+      <li><a class="odes-es__doc odes-es--celeste odes-es__doc--celeste" data-odes-enlace="informes" href="#"><span class="odes-es__doc-numero" aria-hidden="true">2</span><span class="odes-es__doc-raya" aria-hidden="true"></span><span class="odes-es__doc-texto">Informes de resultados</span><span class="odes-es__doc-ir" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+      <li><a class="odes-es__doc odes-es--morado odes-es__doc--morado" data-odes-enlace="bases" href="#"><span class="odes-es__doc-numero" aria-hidden="true">3</span><span class="odes-es__doc-raya" aria-hidden="true"></span><span class="odes-es__doc-texto">Bases de datos anonimizadas</span><span class="odes-es__doc-ir" aria-hidden="true"><svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+    </ul>
+  </div>
+
+  <!-- ===== Ventanas de los estudios (una por estudio; las abren el recorrido y las tarjetas) ===== -->
+  <dialog id="odes-estudios-01" class="odes-es__dialogo odes-es--celeste" aria-labelledby="odes-estudios-01-titulo">
+    <div class="odes-es__panel">
+      <div class="odes-es__panel-cabecera">
+        <span class="odes-es__panel-numero" aria-hidden="true">01</span>
+        <div class="odes-es__panel-encabezado">
+          <p class="odes-es__etiqueta">Encuesta · Último año del colegio</p>
+          <h2 id="odes-estudios-01-titulo" class="odes-es__panel-titulo">Encuesta de expectativas de tránsito a educación postsecundaria</h2>
+        </div>
+        <button type="button" class="odes-es__cerrar" data-odes-cerrar aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      </div>
+      <div class="odes-es__panel-cuerpo">
+        <p class="odes-es__resumen">Qué esperan hacer los estudiantes de grado 11 al terminar la educación media.</p>
+        <div class="odes-es__cifras">
+          <div class="odes-es__principal">
+            <div class="odes-es__anios" role="group" aria-label="Año"><button type="button" class="odes-es__anio" data-odes-anio="2023" data-odes-valor="" aria-pressed="false">2023</button><button type="button" class="odes-es__anio" data-odes-anio="2024" data-odes-valor="" aria-pressed="false">2024</button><button type="button" class="odes-es__anio odes-es__anio--activo" data-odes-anio="2025" data-odes-valor="" aria-pressed="true">2025</button></div>
+            <p class="odes-es__valor" aria-live="polite">—</p>
+            <p class="odes-es__que">Estudiantes de grado 11 que esperan continuar estudios postsecundarios al año siguiente, <span data-odes-anio-texto>2025</span></p>
+            <p class="odes-es__pendiente">Cifra en preparación</p>
+          </div>
+          <ul class="odes-es__datos">
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">53</span><span class="odes-es__dato-texto">establecimientos en la muestra de 2026</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">5.060</span><span class="odes-es__dato-texto">estudiantes de grado 11 matriculados en esos establecimientos</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">4.302</span><span class="odes-es__dato-texto">encuestas efectivas esperadas en 2026</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Qué mide</h3>
+          <p class="odes-es__texto">La encuesta pregunta a los estudiantes de grado 11 de los establecimientos oficiales de Medellín si esperan continuar estudios postsecundarios, a qué tipo de institución y programa aspiran, o si prevén vincularse al trabajo. El formulario tiene 51 preguntas organizadas en cuatro rutas, según la decisión que declara cada estudiante, de modo que no todos responden la totalidad de las preguntas. Los resultados permiten estimar la demanda potencial de educación postsecundaria en la ciudad y orientar la planeación de los programas de acceso de la Agencia.</p>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Ficha técnica</h3>
+          <dl class="odes-es__ficha">
+            <div class="odes-es__ficha-fila"><dt>Población objetivo</dt><dd>Estudiantes de grado 11 de los establecimientos educativos oficiales de Medellín</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Marco muestral</dt><dd>Directorio Único de Establecimientos del Ministerio de Educación y matrícula de grado 11 en el Sistema Integrado de Matrícula</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Diseño muestral</dt><dd>Probabilístico por conglomerados, estratificado por comuna y corregimiento; se encuesta a todos los estudiantes de grado 11 de cada establecimiento seleccionado</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Recolección</dt><dd>Presencial en el aula, a cargo del equipo del Observatorio; en 2025 se aplicó por vía telefónica</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Representatividad</dt><dd>Ciudad, comuna y zona urbana y rural</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Periodicidad</dt><dd>Anual, desde 2014</dd></div>
+          </dl>
+        </div>
+        <div class="odes-es__acciones">
+          <a class="odes-es__boton odes-es__boton--principal" data-odes-enlace="01-tablero" href="#">Ver tablero de resultados <svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="odes-es__boton" data-odes-enlace="01-ficha" href="#">Ficha metodológica</a>
+          <a class="odes-es__boton" data-odes-enlace="01-base" href="#">Base de datos</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="odes-estudios-02" class="odes-es__dialogo odes-es--verde" aria-labelledby="odes-estudios-02-titulo">
+    <div class="odes-es__panel">
+      <div class="odes-es__panel-cabecera">
+        <span class="odes-es__panel-numero" aria-hidden="true">02</span>
+        <div class="odes-es__panel-encabezado">
+          <p class="odes-es__etiqueta">Encuesta · Un año después del grado</p>
+          <h2 id="odes-estudios-02-titulo" class="odes-es__panel-titulo">Encuesta de seguimiento a bachilleres</h2>
+        </div>
+        <button type="button" class="odes-es__cerrar" data-odes-cerrar aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      </div>
+      <div class="odes-es__panel-cuerpo">
+        <p class="odes-es__resumen">Qué hicieron los egresados de la educación media un año después de graduarse.</p>
+        <div class="odes-es__cifras">
+          <div class="odes-es__principal">
+            <div class="odes-es__anios" role="group" aria-label="Año"><button type="button" class="odes-es__anio" data-odes-anio="2023" data-odes-valor="" aria-pressed="false">2023</button><button type="button" class="odes-es__anio" data-odes-anio="2024" data-odes-valor="" aria-pressed="false">2024</button><button type="button" class="odes-es__anio odes-es__anio--activo" data-odes-anio="2025" data-odes-valor="" aria-pressed="true">2025</button></div>
+            <p class="odes-es__valor" aria-live="polite">—</p>
+            <p class="odes-es__que">Tasa de tránsito inmediato a la educación postsecundaria, <span data-odes-anio-texto>2025</span></p>
+            <p class="odes-es__pendiente">Cifra en preparación</p>
+          </div>
+          <ul class="odes-es__datos">
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">1.717</span><span class="odes-es__dato-texto">encuestas aprobadas en 2025</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">12</span><span class="odes-es__dato-texto">meses después del grado, momento de la medición</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">4</span><span class="odes-es__dato-texto">situaciones que distingue: estudia, trabaja, ambas o ninguna</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Qué mide</h3>
+          <p class="odes-es__texto">La encuesta ubica a quienes terminaron la educación media en Medellín el año anterior y registra si se matricularon en un programa postsecundario, si se vincularon al trabajo, si combinan las dos cosas o si no lograron ninguna. Para quienes no transitaron, indaga por las razones económicas, académicas y familiares que lo explican. Se apoya en registros administrativos y permite contrastar las intenciones declaradas en grado 11 con el tránsito efectivo a la educación postsecundaria o al trabajo.</p>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Ficha técnica</h3>
+          <dl class="odes-es__ficha">
+            <div class="odes-es__ficha-fila"><dt>Población objetivo</dt><dd>Egresados de la educación media de Medellín del año anterior</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Marco</dt><dd>Registros administrativos de graduados de educación media, con datos de contacto de fuentes oficiales</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Recolección</dt><dd>Entrevista telefónica</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Indicador principal</dt><dd>Tasa de tránsito inmediato a la educación postsecundaria</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Representatividad</dt><dd>Ciudad y comuna</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Periodicidad</dt><dd>Anual; la cohorte de 2025 se encuesta a finales de 2026</dd></div>
+          </dl>
+        </div>
+        <div class="odes-es__acciones">
+          <a class="odes-es__boton odes-es__boton--principal" data-odes-enlace="02-tablero" href="#">Ver tablero de resultados <svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="odes-es__boton" data-odes-enlace="02-ficha" href="#">Ficha metodológica</a>
+          <a class="odes-es__boton" data-odes-enlace="02-base" href="#">Base de datos</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="odes-estudios-03" class="odes-es__dialogo odes-es--morado" aria-labelledby="odes-estudios-03-titulo">
+    <div class="odes-es__panel">
+      <div class="odes-es__panel-cabecera">
+        <span class="odes-es__panel-numero" aria-hidden="true">03</span>
+        <div class="odes-es__panel-encabezado">
+          <p class="odes-es__etiqueta">Indicador · Jóvenes de 16 a 28 años</p>
+          <h2 id="odes-estudios-03-titulo" class="odes-es__panel-titulo">Tasa de asistencia a educación postsecundaria</h2>
+        </div>
+        <button type="button" class="odes-es__cerrar" data-odes-cerrar aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      </div>
+      <div class="odes-es__panel-cuerpo">
+        <p class="odes-es__resumen">Cuántos jóvenes de la ciudad asisten hoy a un programa de educación postsecundaria.</p>
+        <div class="odes-es__cifras">
+          <div class="odes-es__principal">
+            <div class="odes-es__anios" role="group" aria-label="Año"><button type="button" class="odes-es__anio" data-odes-anio="2023" data-odes-valor="" aria-pressed="false">2023</button><button type="button" class="odes-es__anio" data-odes-anio="2024" data-odes-valor="36,4%" aria-pressed="false">2024</button><button type="button" class="odes-es__anio odes-es__anio--activo" data-odes-anio="2025" data-odes-valor="33,6%" aria-pressed="true">2025</button></div>
+            <p class="odes-es__valor" aria-live="polite">33,6%</p>
+            <p class="odes-es__que">Tasa de asistencia a educación superior, <span data-odes-anio-texto>2025</span>. Indicador del Plan de Desarrollo Medellín te quiere 2024-2027</p>
+            <p class="odes-es__pendiente odes-es__pendiente--oculta">Cifra en preparación</p>
+          </div>
+          <ul class="odes-es__datos">
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">45%</span><span class="odes-es__dato-texto">meta del cuatrienio 2024-2027</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">2.380</span><span class="odes-es__dato-texto">encuestas presenciales en hogares en 2025</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">16 a 28</span><span class="odes-es__dato-texto">años, rango de edad de la medición</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Qué mide</h3>
+          <p class="odes-es__texto">El indicador estima la proporción de jóvenes de 16 a 28 años residentes en Medellín que asisten a un programa de educación postsecundaria, sea técnico profesional, tecnológico, universitario o de posgrado. Hasta 2025 se calculó con una encuesta presencial en hogares; desde 2026 se estima con la Gran Encuesta Integrada de Hogares del DANE y la Encuesta de Calidad de Vida, lo que permite desagregarlo por comuna, sexo y rango de edad y compararlo con otras ciudades del país.</p>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Ficha técnica</h3>
+          <dl class="odes-es__ficha">
+            <div class="odes-es__ficha-fila"><dt>Población objetivo</dt><dd>Jóvenes de 16 a 28 años residentes en Medellín</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Fuente</dt><dd>Gran Encuesta Integrada de Hogares del DANE y Encuesta de Calidad de Vida; hasta 2025, encuesta presencial en hogares</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Fórmula de cálculo</dt><dd>Jóvenes de 16 a 28 años que asisten a educación postsecundaria sobre el total de jóvenes de 16 a 28 años, por cien</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Unidad de medida</dt><dd>Porcentaje, con una cifra decimal</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Desagregación</dt><dd>Comuna y corregimiento, sexo y rango de edad</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Periodicidad</dt><dd>Anual</dd></div>
+          </dl>
+        </div>
+        <div class="odes-es__acciones">
+          <a class="odes-es__boton odes-es__boton--principal" data-odes-enlace="03-tablero" href="#">Ver tablero de resultados <svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="odes-es__boton" data-odes-enlace="03-ficha" href="#">Ficha metodológica</a>
+          <a class="odes-es__boton" data-odes-enlace="03-base" href="#">Base de datos</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="odes-estudios-04" class="odes-es__dialogo odes-es--naranja" aria-labelledby="odes-estudios-04-titulo">
+    <div class="odes-es__panel">
+      <div class="odes-es__panel-cabecera">
+        <span class="odes-es__panel-numero" aria-hidden="true">04</span>
+        <div class="odes-es__panel-encabezado">
+          <p class="odes-es__etiqueta">Encuesta · Graduados con apoyo de Sapiencia</p>
+          <h2 id="odes-estudios-04-titulo" class="odes-es__panel-titulo">Encuesta de seguimiento a beneficiarios de Sapiencia</h2>
+        </div>
+        <button type="button" class="odes-es__cerrar" data-odes-cerrar aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      </div>
+      <div class="odes-es__panel-cuerpo">
+        <p class="odes-es__resumen">Cómo ha sido la experiencia laboral de quienes se graduaron con apoyo de los Fondos Sapiencia.</p>
+        <div class="odes-es__cifras">
+          <div class="odes-es__principal">
+            <div class="odes-es__anios"><span class="odes-es__anio odes-es__anio--activo" data-odes-anio="2026" data-odes-valor="">2026</span><span class="odes-es__anio-nota">Primera aplicación</span></div>
+            <p class="odes-es__valor" aria-live="polite">—</p>
+            <p class="odes-es__que">Graduados con apoyo de Sapiencia que consiguieron su primer empleo en menos de seis meses</p>
+            <p class="odes-es__pendiente">Cifra en preparación</p>
+          </div>
+          <ul class="odes-es__datos">
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">15</span><span class="odes-es__dato-texto">preguntas, sin documento ni datos personales</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">3</span><span class="odes-es__dato-texto">minutos de respuesta</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">7</span><span class="odes-es__dato-texto">preguntas sobre la experiencia laboral después del grado</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Qué mide</h3>
+          <p class="odes-es__texto">La encuesta se dirige a las personas que se graduaron con apoyo de los Fondos Sapiencia y se encuentran trabajando. Registra el tiempo que tardaron en conseguir el primer empleo, el tipo de vinculación, la relación del trabajo con lo estudiado, el rango de ingreso, las dificultades para emplearse, las habilidades que han hecho falta y la contribución del apoyo recibido. La invitación se envía por correo electrónico con un código QR y un botón de respuesta.</p>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Ficha técnica</h3>
+          <dl class="odes-es__ficha">
+            <div class="odes-es__ficha-fila"><dt>Población objetivo</dt><dd>Personas graduadas con apoyo de los Fondos Sapiencia que se encuentran trabajando</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Marco</dt><dd>Registro de beneficiarios de los Fondos Sapiencia</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Recolección</dt><dd>Formulario en línea, anónimo, con invitación por correo electrónico y código QR</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Apoyos considerados</dt><dd>Presupuesto Participativo, EPM Universidades, Becas Tecnologías, Mejores Bachilleres, Matrícula Cero y Formación Avanzada, entre otros</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Representatividad</dt><dd>Beneficiarios graduados, por fondo</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Periodicidad</dt><dd>Anual; primera aplicación en curso</dd></div>
+          </dl>
+        </div>
+        <div class="odes-es__acciones">
+          <a class="odes-es__boton odes-es__boton--principal" data-odes-enlace="04-tablero" href="#">Ver tablero de resultados <svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="odes-es__boton" data-odes-enlace="04-ficha" href="#">Ficha metodológica</a>
+          <a class="odes-es__boton" data-odes-enlace="04-base" href="#">Base de datos</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="odes-estudios-05" class="odes-es__dialogo odes-es--amarillo" aria-labelledby="odes-estudios-05-titulo">
+    <div class="odes-es__panel">
+      <div class="odes-es__panel-cabecera">
+        <span class="odes-es__panel-numero" aria-hidden="true">05</span>
+        <div class="odes-es__panel-encabezado">
+          <p class="odes-es__etiqueta">Encuesta · Próximos a graduarse</p>
+          <h2 id="odes-estudios-05-titulo" class="odes-es__panel-titulo">Encuesta de expectativas de tránsito al mercado laboral</h2>
+        </div>
+        <button type="button" class="odes-es__cerrar" data-odes-cerrar aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      </div>
+      <div class="odes-es__panel-cuerpo">
+        <p class="odes-es__resumen">Qué esperan del empleo los estudiantes de educación superior que están por graduarse.</p>
+        <div class="odes-es__cifras">
+          <div class="odes-es__principal">
+            <div class="odes-es__anios"><span class="odes-es__anio odes-es__anio--activo" data-odes-anio="2026" data-odes-valor="">2026</span><span class="odes-es__anio-nota">Primera aplicación</span></div>
+            <p class="odes-es__valor" aria-live="polite">—</p>
+            <p class="odes-es__que">Estudiantes próximos a graduarse que consideran probable conseguir un empleo acorde con su formación en los 12 meses siguientes</p>
+            <p class="odes-es__pendiente">Cifra en preparación</p>
+          </div>
+          <ul class="odes-es__datos">
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">12</span><span class="odes-es__dato-texto">preguntas, sin documento ni datos de contacto</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">5</span><span class="odes-es__dato-texto">minutos de respuesta</span></li>
+            <li class="odes-es__dato"><span class="odes-es__dato-valor">8</span><span class="odes-es__dato-texto">preguntas sobre expectativas de empleabilidad</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Qué mide</h3>
+          <p class="odes-es__texto">La encuesta se activa para los estudiantes de educación superior de Medellín que se gradúan este semestre o el próximo. Pregunta por la probabilidad que ven de conseguir un empleo acorde con su formación, los aspectos que más valoran al elegir un trabajo, el ingreso mínimo que aceptarían, la modalidad que prefieren, los obstáculos que anticipan y las habilidades que necesitan fortalecer. Los resultados son insumo de política pública y de los informes del Observatorio.</p>
+        </div>
+        <div>
+          <h3 class="odes-es__h3">Ficha técnica</h3>
+          <dl class="odes-es__ficha">
+            <div class="odes-es__ficha-fila"><dt>Población objetivo</dt><dd>Estudiantes de educación superior de Medellín que se gradúan este semestre o el próximo</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Marco</dt><dd>Convocatoria abierta a través de las instituciones de educación superior de la ciudad</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Recolección</dt><dd>Formulario en línea, anónimo</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Campos abiertos</dt><dd>Institución y programa académico</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Representatividad</dt><dd>Ciudad y nivel de formación</dd></div>
+            <div class="odes-es__ficha-fila"><dt>Periodicidad</dt><dd>Anual; primera aplicación en curso</dd></div>
+          </dl>
+        </div>
+        <div class="odes-es__acciones">
+          <a class="odes-es__boton odes-es__boton--principal" data-odes-enlace="05-tablero" href="#">Ver tablero de resultados <svg class="odes-es__flecha" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="odes-es__boton" data-odes-enlace="05-ficha" href="#">Ficha metodológica</a>
+          <a class="odes-es__boton" data-odes-enlace="05-base" href="#">Base de datos</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>

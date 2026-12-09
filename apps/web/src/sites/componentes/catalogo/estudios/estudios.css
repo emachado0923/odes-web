@@ -1,0 +1,192 @@
+/* MICROSITIO DE ESTUDIOS (OdeS). Todo va bajo #odes-estudios para no tocar el tema.
+   Es el contenido de la pagina "Estudios de educacion postsecundaria": la portada azul con el recorrido, el titulo,
+   las cinco tarjetas de estudios (cada una abre su ventana), las cifras y los documentos. La cabecera, el menu y el
+   pie los pone WordPress.
+   Responde al ancho del propio bloque (container queries), no al de la ventana. Las ventanas (dialog) se abren
+   encima de toda la pagina, asi que responden a su propio ancho (el panel es su contenedor).
+   Para que la portada, la franja gris y el resto ocupen todo el ancho, la fila de WPBakery va en "Stretch row and
+   content" (ancho completo); el contenido se centra solo en 1180 px. */
+#odes-estudios{
+  /* Letra (la pone el tema), colores y medidas */
+  --odes-es-fuente:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --odes-es-marino:#163854;--odes-es-celeste:#51ade5;--odes-es-verde:#2e9e49;--odes-es-morado:#921c8d;
+  --odes-es-morado-hover:#7a1776;--odes-es-naranja:#f36522;--odes-es-amarillo:#f8db1b;--odes-es-amarillo-hover:#f0cf0a;
+  --odes-es-tinta:#333;--odes-es-tinta-media:#444;--odes-es-suave:#5f5f5f;--odes-es-gris:#f3f3f3;--odes-es-borde:#e3e3e3;
+  --odes-es-ancho:1180px;--odes-es-margen:2rem;
+  container:odes-estudios / inline-size;
+  display:block;color:var(--odes-es-tinta);background:#fff;font-family:var(--odes-es-fuente);font-size:1rem;font-weight:400;
+  line-height:1.5;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
+}
+/* Reinicio local: neutraliza los estilos del tema solo dentro del bloque (y de sus ventanas) */
+#odes-estudios *,#odes-estudios *::before,#odes-estudios *::after{box-sizing:border-box}
+#odes-estudios h1,#odes-estudios h2,#odes-estudios h3,#odes-estudios p,#odes-estudios ul,#odes-estudios ol,#odes-estudios li,
+#odes-estudios dl,#odes-estudios dt,#odes-estudios dd{margin:0;padding:0;border:0;font:inherit;color:inherit;line-height:inherit;letter-spacing:normal;text-transform:none;background:none;list-style:none}
+#odes-estudios button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;line-height:inherit;letter-spacing:normal;text-transform:none;text-align:inherit;box-shadow:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+#odes-estudios a{color:inherit;text-decoration:none;box-shadow:none;border:0}
+#odes-estudios svg{display:block;flex-shrink:0}
+#odes-estudios :focus-visible{outline:3px solid var(--odes-es-marino);outline-offset:3px}
+#odes-estudios .odes-es__portada :focus-visible{outline-color:#fff}
+#odes-estudios .odes-es__oculto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#odes-estudios .odes-es__flecha{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#odes-estudios .odes-es__envoltura{width:100%;max-width:var(--odes-es-ancho);margin:0 auto;padding-left:var(--odes-es-margen);padding-right:var(--odes-es-margen)}
+
+/* Colores de cada estudio: el fondo y la tinta que va encima */
+#odes-estudios .odes-es--celeste{--odes-es-color:var(--odes-es-celeste);--odes-es-sobre:var(--odes-es-marino)}
+#odes-estudios .odes-es--verde{--odes-es-color:var(--odes-es-verde);--odes-es-sobre:#fff}
+#odes-estudios .odes-es--morado{--odes-es-color:var(--odes-es-morado);--odes-es-sobre:#fff}
+#odes-estudios .odes-es--naranja{--odes-es-color:var(--odes-es-naranja);--odes-es-sobre:#fff}
+#odes-estudios .odes-es--amarillo{--odes-es-color:var(--odes-es-amarillo);--odes-es-sobre:var(--odes-es-marino)}
+#odes-estudios .odes-es__circulo{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--odes-es-color);color:var(--odes-es-sobre);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+
+/* ===== Portada: fondo azul con estrellas, texto a la izquierda y el recorrido a la derecha ===== */
+#odes-estudios .odes-es__portada{position:relative;overflow:hidden;background:var(--odes-es-marino);color:#fff}
+#odes-estudios .odes-es__estrellas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#odes-estudios .odes-es__portada-contenido{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:2.5rem;padding-top:3rem;padding-bottom:3.5rem}
+#odes-estudios .odes-es__portada-texto{flex:1 1 27rem;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1.375rem}
+#odes-estudios .odes-es__marca{display:flex;align-items:center;gap:.75rem}
+#odes-estudios .odes-es__marca svg{width:2.75rem;height:2.75rem}
+#odes-estudios .odes-es__marca-nombre{display:inline-block;padding:.125rem .625rem;border-radius:.375rem;background:var(--odes-es-naranja);color:#fff;font-size:1.1875rem;font-weight:700;letter-spacing:.09em;line-height:1.3}
+#odes-estudios .odes-es__marca-de{display:block;margin-top:.1875rem;font-size:.9375rem}
+#odes-estudios .odes-es__pregunta{max-width:35rem;font-size:min(1.75rem + 1.6cqi,2.5rem);font-weight:700;line-height:1.15}
+#odes-estudios .odes-es__bajada{max-width:32.5rem;font-size:1.0625rem;line-height:1.5}
+#odes-estudios .odes-es__explorar{display:inline-flex;align-items:center;gap:.625rem;padding:.8125rem 1.5rem;border-radius:999px;background:var(--odes-es-amarillo);color:var(--odes-es-marino);font-size:.9375rem;font-weight:500;line-height:1.2;transition:background-color .15s}
+#odes-estudios .odes-es__explorar:hover{background:var(--odes-es-amarillo-hover);color:var(--odes-es-marino)}
+
+/* El recorrido: cinco circulos unidos por una linea punteada; cada uno abre su estudio */
+#odes-estudios .odes-es__recorrido{flex:1 1 27rem;min-width:0;position:relative;display:flex;justify-content:space-between;gap:.5rem}
+#odes-estudios .odes-es__recorrido::before{content:"";position:absolute;left:2.75rem;right:2.75rem;top:1.75rem;border-top:2px dashed rgba(255,255,255,.45)}
+#odes-estudios .odes-es__paso-item{position:relative;flex:1 1 0;min-width:0;display:flex}
+#odes-estudios .odes-es__paso{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.625rem;color:#fff;text-align:center}
+#odes-estudios .odes-es__paso .odes-es__circulo{width:3.5rem;height:3.5rem;font-size:1.25rem;transition:transform .15s}
+#odes-estudios .odes-es__paso:hover .odes-es__circulo{transform:scale(1.08)}
+#odes-estudios .odes-es__paso-texto{font-size:.75rem;line-height:1.3}
+
+/* ===== Titulo con los triangulos y el texto de presentacion ===== */
+#odes-estudios .odes-es__titulo-fila{display:flex;flex-wrap:wrap;align-items:center;gap:1.75rem;padding-top:2.5rem}
+#odes-estudios .odes-es__titulo-caja{flex:1 1 32.5rem;min-width:0;position:relative;overflow:hidden;padding:1.625rem 2rem;border-radius:1.125rem;background:var(--odes-es-marino)}
+#odes-estudios .odes-es__titulo{position:relative;color:#fff;font-size:min(1.5rem + 1cqi,2.125rem);font-weight:500;line-height:1.2}
+#odes-estudios .odes-es__triangulos{width:10.625rem;height:4.75rem}
+#odes-estudios .odes-es__presentacion{max-width:61.25rem;padding-top:1.5rem;font-size:1rem;line-height:1.65}
+
+/* ===== Las cinco tarjetas ===== */
+#odes-estudios .odes-es__estudios{padding-top:2rem;padding-bottom:1rem;scroll-margin-top:6rem}
+#odes-estudios .odes-es__h2{color:var(--odes-es-marino);font-size:min(1.375rem + .5cqi,1.625rem);font-weight:700;line-height:1.25}
+#odes-estudios .odes-es__ayuda{margin-top:.375rem;color:var(--odes-es-suave);font-size:.875rem}
+#odes-estudios .odes-es__tarjetas{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-top:1.5rem}
+#odes-estudios .odes-es__tarjeta{display:flex;flex-direction:column;gap:.75rem;height:100%;padding:1.5rem;border:1px solid var(--odes-es-borde);border-radius:1.125rem;background:#fff;color:var(--odes-es-tinta);transition:border-color .15s,box-shadow .15s}
+#odes-estudios .odes-es__tarjeta:hover{border-color:var(--odes-es-marino);box-shadow:0 6px 18px -8px rgba(22,56,84,.35)}
+#odes-estudios .odes-es__tarjeta .odes-es__circulo{width:3rem;height:3rem;font-size:1.125rem}
+#odes-estudios .odes-es__momento{display:block;color:var(--odes-es-suave);font-size:.75rem}
+#odes-estudios .odes-es__tarjeta-titulo{display:block;color:var(--odes-es-marino);font-size:1.1875rem;font-weight:500;line-height:1.3}
+#odes-estudios .odes-es__tarjeta-texto{display:block;flex-grow:1;color:var(--odes-es-tinta-media);font-size:.875rem;line-height:1.5}
+#odes-estudios .odes-es__tarjeta-pie{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--odes-es-marino);font-size:.875rem;font-weight:500}
+#odes-estudios .odes-es__tarjeta-pie .odes-es__circulo{width:2.125rem;height:2.125rem;transition:transform .15s}
+#odes-estudios .odes-es__tarjeta:hover .odes-es__tarjeta-pie .odes-es__circulo{transform:translateX(3px)}
+
+/* ===== Cifras en la franja gris ===== */
+#odes-estudios .odes-es__franja{margin-top:2rem;background:var(--odes-es-gris)}
+#odes-estudios .odes-es__numeros{display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:2.5rem;padding-bottom:2.5rem}
+#odes-estudios .odes-es__numero-valor{display:block;color:var(--odes-es-marino);font-size:2.5rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#odes-estudios .odes-es__numero-texto{display:block;margin-top:.5rem;color:var(--odes-es-tinta-media);font-size:.875rem;line-height:1.4}
+
+/* ===== Documentos y bases de datos ===== */
+#odes-estudios .odes-es__documentos{padding-top:2.5rem;padding-bottom:3rem}
+#odes-estudios .odes-es__docs{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.25rem}
+#odes-estudios .odes-es__doc{display:flex;align-items:center;gap:1rem;height:100%;padding:1.125rem 1.375rem;border-radius:1.125rem;background:var(--odes-es-color);color:var(--odes-es-sobre);transition:filter .15s}
+#odes-estudios .odes-es__doc:hover{filter:brightness(.93);color:var(--odes-es-sobre)}
+#odes-estudios .odes-es__doc--marino{--odes-es-color:var(--odes-es-marino);--odes-es-sobre:#fff;--odes-es-raya:rgba(255,255,255,.4)}
+#odes-estudios .odes-es__doc--celeste{--odes-es-raya:rgba(22,56,84,.35)}
+#odes-estudios .odes-es__doc--morado{--odes-es-raya:rgba(255,255,255,.4)}
+#odes-estudios .odes-es__doc-numero{font-size:1.875rem;font-weight:700;line-height:1}
+#odes-estudios .odes-es__doc-raya{align-self:stretch;width:1px;min-height:2.25rem;background:var(--odes-es-raya)}
+#odes-estudios .odes-es__doc-texto{flex:1 1 auto;font-size:1rem;font-weight:500;line-height:1.3}
+#odes-estudios .odes-es__doc-ir{display:flex;align-items:center;justify-content:center;width:1.875rem;height:1.875rem;border-radius:50%;background:var(--odes-es-sobre);color:var(--odes-es-color)}
+
+/* ===== Ventanas de los estudios (dialog): se abren encima de la pagina ===== */
+#odes-estudios .odes-es__dialogo{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:2.5rem 1rem;overflow:auto;overscroll-behavior:contain;border:0;background:transparent;color:var(--odes-es-tinta);font-family:var(--odes-es-fuente)}
+#odes-estudios .odes-es__dialogo::backdrop{background:rgba(22,56,84,.62)}
+#odes-estudios .odes-es__panel{container:odes-estudios-panel / inline-size;position:relative;max-width:56.25rem;margin:0 auto;overflow:hidden;border-radius:1.375rem;background:#fff;box-shadow:0 24px 60px -20px rgba(6,33,48,.55);animation:odes-es-entrada .2s ease-out}
+@keyframes odes-es-entrada{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#odes-estudios .odes-es__panel-cabecera{display:flex;align-items:flex-start;gap:1.25rem;padding:1.75rem 2rem;background:var(--odes-es-color);color:var(--odes-es-sobre)}
+#odes-estudios .odes-es__panel-numero{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--odes-es-marino);color:#fff;font-size:1.25rem;font-weight:700;line-height:1}
+#odes-estudios .odes-es__panel-encabezado{flex:1 1 auto;min-width:0}
+#odes-estudios .odes-es__etiqueta{display:inline-block;margin-bottom:.625rem;padding:.25rem .75rem;border-radius:999px;background:#fff;color:var(--odes-es-marino);font-size:.75rem;font-weight:500;line-height:1.3}
+#odes-estudios .odes-es__panel-titulo{font-size:min(1.25rem + 1.2cqi,1.625rem);font-weight:700;line-height:1.2}
+#odes-estudios .odes-es__cerrar{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--odes-es-marino);color:#fff;transition:transform .15s}
+#odes-estudios .odes-es__cerrar:hover{transform:scale(1.06)}
+#odes-estudios .odes-es__cerrar svg{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#odes-estudios .odes-es__panel-cuerpo{display:flex;flex-direction:column;gap:1.5rem;padding:1.75rem 2rem 2rem}
+#odes-estudios .odes-es__resumen{color:var(--odes-es-marino);font-size:1.125rem;line-height:1.4}
+
+/* La cifra principal (con sus anos) y los tres datos de al lado */
+#odes-estudios .odes-es__cifras{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+#odes-estudios .odes-es__principal{padding:1.25rem 1.5rem;border-radius:1rem;background:var(--odes-es-gris)}
+#odes-estudios .odes-es__anios{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1rem}
+#odes-estudios .odes-es__anio{padding:.375rem 1rem;border:1.5px solid var(--odes-es-marino);border-radius:999px;background:#fff;color:var(--odes-es-marino);font-size:.8125rem;font-weight:500;line-height:1.3;transition:background-color .15s,color .15s}
+#odes-estudios .odes-es__anio:hover{background:#e8eef3}
+#odes-estudios .odes-es__anio--activo,#odes-estudios .odes-es__anio--activo:hover{background:var(--odes-es-marino);color:#fff}
+#odes-estudios .odes-es__anio-nota{color:var(--odes-es-marino);font-size:.75rem;font-weight:500}
+#odes-estudios .odes-es__valor{color:var(--odes-es-marino);font-size:min(2.25rem + 1.5cqi,2.75rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#odes-estudios .odes-es__que{margin-top:.5rem;color:var(--odes-es-tinta-media);font-size:.8125rem;line-height:1.4}
+#odes-estudios .odes-es__pendiente{display:inline-block;margin-top:.625rem;padding:.125rem .625rem;border-radius:999px;background:#fff;color:var(--odes-es-suave);font-size:.75rem;font-weight:500}
+#odes-estudios .odes-es__pendiente--oculta{display:none}
+#odes-estudios .odes-es__datos{display:flex;flex-direction:column;gap:.625rem}
+#odes-estudios .odes-es__dato{display:flex;align-items:baseline;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--odes-es-borde);border-radius:.875rem}
+#odes-estudios .odes-es__dato-valor{flex-shrink:0;color:var(--odes-es-marino);font-size:1.375rem;font-weight:700;line-height:1.2;white-space:nowrap}
+#odes-estudios .odes-es__dato-texto{color:var(--odes-es-tinta-media);font-size:.8125rem;line-height:1.4}
+
+/* Que mide y ficha tecnica */
+#odes-estudios .odes-es__h3{margin-bottom:.5rem;color:var(--odes-es-marino);font-size:1rem;font-weight:700;line-height:1.3}
+#odes-estudios .odes-es__texto{font-size:.875rem;line-height:1.65}
+#odes-estudios .odes-es__ficha{display:grid;grid-template-columns:minmax(0,1fr);column-gap:1.75rem;row-gap:.875rem;margin-top:.75rem}
+#odes-estudios .odes-es__ficha-fila{padding-top:.5rem;border-top:1px solid var(--odes-es-borde)}
+#odes-estudios .odes-es__ficha dt{color:var(--odes-es-suave);font-size:.75rem}
+#odes-estudios .odes-es__ficha dd{font-size:.875rem;line-height:1.45}
+
+/* Botones de la ventana */
+#odes-estudios .odes-es__acciones{display:flex;flex-wrap:wrap;gap:.75rem}
+#odes-estudios .odes-es__boton{display:inline-flex;align-items:center;gap:.625rem;padding:.6875rem 1.5rem;border:1.5px solid var(--odes-es-marino);border-radius:999px;background:#fff;color:var(--odes-es-marino);font-size:.875rem;font-weight:500;line-height:1.2;transition:background-color .15s}
+#odes-estudios .odes-es__boton:hover{background:var(--odes-es-gris);color:var(--odes-es-marino)}
+#odes-estudios .odes-es__boton--principal{border-color:var(--odes-es-morado);background:var(--odes-es-morado);color:#fff}
+#odes-estudios .odes-es__boton--principal:hover{border-color:var(--odes-es-morado-hover);background:var(--odes-es-morado-hover);color:#fff}
+/* Enlace pendiente (sin direccion en EDITAR ENLACES): se ve igual, pero no lleva a ningun lado */
+#odes-estudios .odes-es__sin-enlace{cursor:default}
+
+/* ===== Anchos del bloque ===== */
+@container odes-estudios (min-width:36rem){
+  #odes-estudios .odes-es__tarjetas,#odes-estudios .odes-es__numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container odes-estudios (min-width:56rem){
+  #odes-estudios .odes-es__tarjetas,#odes-estudios .odes-es__docs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #odes-estudios .odes-es__numeros{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Angosto: menos margen, y el recorrido de la portada pasa a una columna (circulo y texto en fila) */
+@container odes-estudios (max-width:35.99rem){
+  #odes-estudios{--odes-es-margen:1rem}
+  #odes-estudios .odes-es__portada-contenido{gap:2rem;padding-top:2.25rem;padding-bottom:2.5rem}
+  #odes-estudios .odes-es__recorrido{flex-direction:column;gap:.75rem}
+  #odes-estudios .odes-es__recorrido::before{left:1.375rem;right:auto;top:1.375rem;bottom:1.375rem;border-top:0;border-left:2px dashed rgba(255,255,255,.45)}
+  #odes-estudios .odes-es__paso{flex-direction:row;gap:.875rem;text-align:left}
+  #odes-estudios .odes-es__paso .odes-es__circulo{width:2.75rem;height:2.75rem;font-size:1rem}
+  #odes-estudios .odes-es__paso-texto{font-size:.875rem}
+  #odes-estudios .odes-es__titulo-caja{padding:1.25rem 1.5rem}
+  #odes-estudios .odes-es__triangulos{display:none}
+}
+/* Ventana: en dos columnas desde 40rem de panel; mas angosta, todo en una y con menos relleno */
+@container odes-estudios-panel (min-width:40rem){
+  #odes-estudios .odes-es__cifras,#odes-estudios .odes-es__ficha{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container odes-estudios-panel (max-width:31.99rem){
+  #odes-estudios .odes-es__panel-cabecera{flex-wrap:wrap;gap:.875rem;padding:1.25rem}
+  #odes-estudios .odes-es__panel-numero{width:2.75rem;height:2.75rem;font-size:1rem}
+  #odes-estudios .odes-es__panel-encabezado{order:3;flex-basis:100%}
+  #odes-estudios .odes-es__cerrar{margin-left:auto}
+  #odes-estudios .odes-es__panel-cuerpo{padding:1.25rem 1.25rem 1.5rem}
+  #odes-estudios .odes-es__boton{flex:1 1 100%;justify-content:center}
+}
+@media (max-width:30rem){
+  #odes-estudios .odes-es__dialogo{padding:.75rem .5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #odes-estudios *,#odes-estudios *::before,#odes-estudios *::after{transition:none;animation:none}
+}
