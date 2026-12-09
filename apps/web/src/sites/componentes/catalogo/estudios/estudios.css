@@ -9,8 +9,7 @@
 #odes-estudios{
   /* Letra (la pone el tema), colores y medidas */
   --odes-es-fuente:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --odes-es-marino:#163854;--odes-es-celeste:#51ade5;--odes-es-verde:#2e9e49;--odes-es-morado:#921c8d;
-  --odes-es-morado-hover:#7a1776;--odes-es-naranja:#f36522;--odes-es-amarillo:#f8db1b;--odes-es-amarillo-hover:#f0cf0a;
+  --odes-es-marino:#163854;--odes-es-celeste:#51ade5;--odes-es-verde:#2e9e49;--odes-es-morado:#921c8d;--odes-es-naranja:#f36522;--odes-es-amarillo:#f8db1b;--odes-es-amarillo-hover:#f0cf0a;
   --odes-es-tinta:#333;--odes-es-tinta-media:#444;--odes-es-suave:#5f5f5f;--odes-es-gris:#f3f3f3;--odes-es-borde:#e3e3e3;
   --odes-es-ancho:1180px;--odes-es-margen:2rem;
   container:odes-estudios / inline-size;
@@ -147,8 +146,6 @@
 #odes-estudios .odes-es__acciones{display:flex;flex-wrap:wrap;gap:.75rem}
 #odes-estudios .odes-es__boton{display:inline-flex;align-items:center;gap:.625rem;padding:.6875rem 1.5rem;border:1.5px solid var(--odes-es-marino);border-radius:999px;background:#fff;color:var(--odes-es-marino);font-size:.875rem;font-weight:500;line-height:1.2;transition:background-color .15s}
 #odes-estudios .odes-es__boton:hover{background:var(--odes-es-gris);color:var(--odes-es-marino)}
-#odes-estudios .odes-es__boton--principal{border-color:var(--odes-es-morado);background:var(--odes-es-morado);color:#fff}
-#odes-estudios .odes-es__boton--principal:hover{border-color:var(--odes-es-morado-hover);background:var(--odes-es-morado-hover);color:#fff}
 /* Enlace pendiente (sin direccion en EDITAR ENLACES): se ve igual, pero no lleva a ningun lado */
 #odes-estudios .odes-es__sin-enlace{cursor:default}
 
