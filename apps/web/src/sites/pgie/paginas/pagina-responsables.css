@@ -1,0 +1,630 @@
+/*
+ * Tema 3, «Quién responde» (/pgie/quien-responde). Todo bajo .pgie con prefijo pg-re-.
+ * La Figura 9 se redibuja con las cajas .pg-caja del sistema sobre una rejilla de 12 columnas (más la de los
+ * rótulos de nivel), para que las flechas entre niveles caigan donde se cruzan las cajas, como en el original.
+ */
+
+/* ---------- Comunes ---------- */
+
+.pgie .pg-re-origen {
+  margin: 18px 0 0;
+  color: var(--pg-gris);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo p.pg-re-origen {
+  font-size: 0.875rem;
+}
+
+.pgie .pg-re-lista {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-re-lista li {
+  position: relative;
+  margin: 0 0 0.6em;
+  padding-left: 24px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.pgie .pg-cuerpo .pg-re-lista li:last-child {
+  margin-bottom: 0;
+}
+/* Nodo hueco de órbita como viñeta. */
+.pgie .pg-re-lista li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  box-sizing: border-box;
+}
+.pgie .pg-cuerpo .pg-re-lista-amplia li {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* ---------- 1. Figura 9 interactiva ---------- */
+
+.pgie .pg-cuerpo p.pg-re-figura-fuente {
+  margin: 20px 0 0;
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.pgie .pg-re-figura-fuente .pg-enlace {
+  white-space: nowrap;
+}
+
+.pgie .pg-re-gobernanza {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 28px;
+  align-items: start;
+}
+/* Sin columna lateral, el panel va justo debajo de la figura y antes de la cita. */
+@media (max-width: 1199px) {
+  .pgie .pg-re-columna {
+    display: contents;
+  }
+  .pgie .pg-re-figura {
+    order: 1;
+  }
+  .pgie .pg-re-panel {
+    order: 2;
+  }
+  .pgie .pg-re-columna > .pg-cita {
+    order: 3;
+  }
+}
+@media (min-width: 1200px) {
+  .pgie .pg-re-gobernanza {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+  }
+  .pgie .pg-re-panel {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.pgie .pg-cuerpo p.pg-re-ayuda {
+  margin: -6px 0 18px;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+}
+
+/* Celular: dos cajas por fila; la tercera de un nivel ocupa la fila entera. */
+.pgie .pg-re-esquema {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pgie .pg-re-nivel {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  color: var(--pg-gris);
+  font: 700 0.75rem/1.3 var(--pg-titulos);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pgie .pg-re-nivel:first-child {
+  margin-top: 0;
+}
+.pgie .pg-re-celda {
+  position: relative;
+  display: flex;
+}
+.pgie .pg-re-celda-sola {
+  grid-column: 1 / -1;
+}
+.pgie .pg-re-caja {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 10px;
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+  transition: box-shadow 0.2s var(--pg-curva-salida);
+}
+.pgie .pg-re-caja-nombre {
+  font: 700 0.9rem/1.3 var(--pg-lectura);
+}
+.pgie .pg-re-caja-rol {
+  font: 400 0.85rem/1.3 var(--pg-lectura);
+}
+.pgie .pg-re-caja:hover {
+  box-shadow:
+    0 0 0 3px var(--pg-blanco),
+    0 0 0 5px var(--pg-lila);
+}
+.pgie .pg-re-caja[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 3px var(--pg-blanco),
+    0 0 0 6px var(--pg-naranja);
+}
+.pgie .pg-caja-borde.pg-re-caja:hover {
+  box-shadow:
+    inset 0 0 0 1.5px #b9bec4,
+    0 0 0 3px var(--pg-blanco),
+    0 0 0 5px var(--pg-lila);
+}
+.pgie .pg-caja-borde.pg-re-caja[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 1.5px #b9bec4,
+    0 0 0 3px var(--pg-blanco),
+    0 0 0 6px var(--pg-naranja);
+}
+.pgie .pg-re-flecha {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .pgie .pg-re-esquema {
+    display: grid;
+    grid-template-columns: 86px repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 44px auto 44px auto;
+    column-gap: 26px;
+    row-gap: 0;
+  }
+  .pgie .pg-re-nivel {
+    grid-row: var(--pg-re-fila);
+    grid-column: 1;
+    align-self: center;
+    margin: 0;
+  }
+  .pgie .pg-re-celda,
+  .pgie .pg-re-celda-sola,
+  .pgie .pg-re-flecha {
+    grid-row: var(--pg-re-fila);
+    grid-column: var(--pg-re-col);
+  }
+  .pgie .pg-re-caja {
+    min-height: 84px;
+    padding: 12px 14px;
+  }
+  .pgie .pg-re-flecha {
+    display: flex;
+    justify-content: center;
+    color: var(--pg-gris);
+  }
+  .pgie .pg-re-flecha svg {
+    height: 44px;
+  }
+  /* Conectores horizontales hacia la caja de la izquierda, como en la figura. */
+  .pgie :is(.pg-re-une-rombo, .pg-re-une-flecha)::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: 26px;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--pg-gris);
+  }
+  .pgie .pg-re-une-rombo::after {
+    content: '';
+    position: absolute;
+    right: calc(100% + 9px);
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    background: var(--pg-gris);
+    rotate: 45deg;
+  }
+  .pgie .pg-re-une-flecha::after {
+    content: '';
+    position: absolute;
+    right: calc(100% + 19px);
+    top: 50%;
+    margin-top: -5px;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-right: 7px solid var(--pg-gris);
+  }
+}
+
+.pgie .pg-re-panel {
+  margin-top: 28px;
+  padding: 24px 26px 22px;
+  border: 1px solid var(--pg-borde);
+  border-radius: 18px;
+  background: var(--pg-blanco);
+  box-shadow: var(--pg-sombra);
+  scroll-margin: 16px;
+}
+.pgie .pg-re-panel > * {
+  max-width: 70ch;
+}
+.pgie .pg-re-panel-titulo {
+  margin: 0;
+  color: var(--pg-marino);
+  font: 800 1.3rem/1.25 var(--pg-titulos);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pgie .pg-cuerpo .pg-re-panel p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pgie .pg-cuerpo .pg-re-panel p.pg-re-panel-papel {
+  margin: 4px 0 12px;
+  color: var(--pg-texto-suave);
+  font-weight: 700;
+}
+.pgie .pg-cuerpo .pg-re-panel p.pg-re-panel-resumen {
+  margin: 0;
+  color: var(--pg-texto);
+}
+.pgie .pg-cuerpo .pg-re-panel p.pg-re-panel-nota {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--pg-marino-tenue);
+  color: var(--pg-texto-suave);
+}
+.pgie .pg-cuerpo p.pg-re-panel-fuente,
+.pgie .pg-cuerpo .pg-re-panel p.pg-re-panel-fuente {
+  margin: 14px 0 0;
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+}
+
+/* ---------- 2. Roles: 2 × 2 a la derecha del texto ---------- */
+
+.pgie .pg-re-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 600px) {
+  .pgie .pg-re-roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pgie .pg-cuerpo .pg-re-roles .pg-ficha p {
+  font-size: 1rem;
+}
+.pgie .pg-cuerpo .pg-re-roles p.pg-re-rol-sapiencia {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+
+/* ---------- 3. Compromisos por relación con los datos ---------- */
+
+.pgie .pg-re-selector {
+  margin-top: 28px;
+}
+.pgie .pg-cuerpo p.pg-re-selector-pregunta {
+  margin: 0 0 14px;
+  color: var(--pg-marino);
+  font: 800 clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem) / 1.25 var(--pg-titulos);
+}
+.pgie .pg-re-pestanas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.pgie .pg-re-pestana {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1.5px solid var(--pg-borde);
+  border-radius: var(--pg-radio);
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 700 1rem/1.25 var(--pg-titulos);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.pgie .pg-re-pestana svg {
+  flex: none;
+}
+.pgie .pg-re-pestana:hover {
+  border-color: var(--pg-lila);
+  background: var(--pg-lila-tenue);
+}
+.pgie .pg-re-pestana[aria-selected='true'] {
+  border-color: var(--pg-marino);
+  background: var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-re-pestana[aria-selected='true'] .pg-icono {
+  color: var(--pg-blanco);
+}
+.pgie .pg-re-pestana[aria-selected='true'] .pg-icono-nodo {
+  fill: var(--pg-marino);
+}
+
+.pgie .pg-re-compromisos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: start;
+  margin-top: 26px;
+  border-radius: 6px;
+}
+.pgie .pg-re-compromisos-titulo {
+  margin: 0;
+  color: var(--pg-marino);
+  font: 700 1.1875rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-re-practica .pg-ficha-titulo {
+  color: var(--pg-marino);
+}
+.pgie .pg-cuerpo .pg-re-practica p {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+}
+.pgie .pg-cuerpo .pg-re-practica p.pg-re-panel-fuente {
+  margin-top: 12px;
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+}
+.pgie .pg-re-compromisos > div:first-child {
+  max-width: 70ch;
+}
+.pgie .pg-cuerpo .pg-re-practica p.pg-ficha-titulo {
+  margin-bottom: 6px;
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+  color: var(--pg-marino);
+}
+
+.pgie .pg-re-integridad {
+  margin-top: 48px;
+}
+.pgie .pg-re-integridad h3 {
+  margin-top: 0;
+}
+.pgie .pg-re-valores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 16px 0 0;
+}
+.pgie .pg-re-valor {
+  padding-top: 12px;
+  border-top: 2px solid var(--pg-marino);
+}
+.pgie .pg-re-desplegable {
+  max-width: 70ch;
+}
+.pgie .pg-cuerpo .pg-re-desplegable p {
+  margin: 0;
+  font-size: 1rem;
+}
+.pgie .pg-re-valor dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pg-marino);
+  font: 800 1.125rem/1.25 var(--pg-titulos);
+}
+.pgie .pg-re-valor dt::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pg-naranja);
+}
+.pgie .pg-re-valor dd {
+  margin: 6px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .pgie .pg-re-pestanas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pgie .pg-re-compromisos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .pgie .pg-re-valores {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pgie .pg-re-valor {
+    padding-top: 10px;
+    border-top-width: 1px;
+  }
+}
+@media (max-width: 480px) {
+  .pgie .pg-re-pestana {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .pgie .pg-re-pestana svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ---------- 4. Diferencias entre dependencias ---------- */
+
+.pgie .pg-re-plazo {
+  display: inline-block;
+  margin: 2px 0 8px;
+  padding: 3px 10px 4px;
+  border-radius: 10px;
+  background: var(--pg-naranja-tenue);
+  color: #a64f00;
+  font: 700 0.875rem/1.4 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-pasos p {
+  margin: 0;
+}
+.pgie .pg-re-ejemplo {
+  padding: 24px 26px 22px;
+}
+.pgie .pg-cuerpo .pg-re-ejemplo p {
+  margin: 0 0 0.8em;
+  color: var(--pg-texto);
+  font-size: 1rem;
+}
+.pgie .pg-cuerpo .pg-re-ejemplo p:last-child {
+  margin-bottom: 0;
+}
+.pgie .pg-re-ejemplo-cifras {
+  margin: 14px 0 16px;
+  padding: 0;
+}
+.pgie .pg-re-ejemplo-cifras > div {
+  padding: 12px 0;
+  border-top: 1px solid #e3d7ea;
+}
+.pgie .pg-re-ejemplo-cifras > div:last-child {
+  border-bottom: 1px solid #e3d7ea;
+}
+.pgie .pg-re-ejemplo-cifras dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pg-marino);
+  font: 700 1rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-re-ejemplo-cifras dt::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pg-magenta);
+}
+.pgie .pg-re-ejemplo-cifras > div + div dt::before {
+  background: var(--pg-cielo);
+}
+.pgie .pg-re-ejemplo-cifras dd {
+  margin: 4px 0 0 17px;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo p.pg-re-mientras {
+  margin: 24px 0 0;
+}
+
+/* ---------- 5. Tabla 24 ---------- */
+
+.pgie .pg-re-tabla caption {
+  display: table-caption;
+}
+.pgie .pg-re-tabla caption > span {
+  vertical-align: middle;
+}
+.pgie .pg-re-tabla-titulo {
+  margin-left: 12px;
+  color: var(--pg-texto);
+}
+.pgie .pg-re-tabla tbody th {
+  width: 30%;
+  min-width: 120px;
+}
+.pgie .pg-re-tabla + .pg-re-figura-fuente {
+  margin-top: 12px;
+}
+.pgie .pg-re-tabla .pg-tabla {
+  font-size: 1rem;
+}
+.pgie .pg-re-tabla .pg-tabla thead th {
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  .pgie .pg-re-tabla .pg-tabla :is(th, td) {
+    padding: 10px 12px;
+  }
+}
+
+/* ---------- 6. Enlaces de información ---------- */
+
+.pgie .pg-re-cuando {
+  display: block;
+  margin-top: 2px;
+  color: var(--pg-texto-suave);
+  font-size: 0.875rem;
+}
+
+
+@media (max-width: 600px) {
+  .pgie .pg-re-roles .pg-ficha {
+    padding: 16px 18px;
+  }
+  .pgie .pg-re-panel {
+    padding: 20px 18px 18px;
+  }
+}
+
+/* Número y nombre del rol en una sola línea. */
+.pgie .pg-re-roles .pg-ficha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+.pgie .pg-re-roles .pg-ficha-num,
+.pgie .pg-re-roles .pg-ficha-titulo {
+  margin: 0;
+}
+.pgie .pg-re-roles .pg-ficha > p {
+  grid-column: 1 / -1;
+}
+.pgie .pg-cuerpo .pg-re-roles .pg-ficha > p:first-of-type {
+  margin-top: 10px;
+}
+/* Celular: fichas más compactas; la Tabla 24 apila cada obligación sobre su contenido. */
+@media (max-width: 600px) {
+  .pgie .pg-cuerpo .pg-re-roles p.pg-re-rol-sapiencia {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .pgie .pg-re-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pgie .pg-re-tabla tbody tr {
+    display: block;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--pg-marino-tenue);
+  }
+  .pgie .pg-re-tabla tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .pgie .pg-re-tabla .pg-tabla tbody :is(th, td) {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .pgie .pg-re-tabla .pg-tabla tbody th {
+    margin-bottom: 2px;
+  }
+}

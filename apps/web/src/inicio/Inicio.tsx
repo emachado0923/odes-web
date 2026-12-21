@@ -39,6 +39,11 @@ const SITIOS: Sitio[] = [
     descripcion: 'Cómo se relaciona la oferta de educación superior de Medellín con las ocupaciones y los sectores que demanda la ciudad.',
   },
   {
+    ruta: '/pgie',
+    nombre: 'Política de información estadística',
+    descripcion: 'Las reglas con las que Sapiencia produce, protege y difunde sus cifras, explicadas para la ciudadanía.',
+  },
+  {
     ruta: '/componentes',
     nombre: 'Componentes',
     descripcion: 'Bloques listos para WordPress: míralos en vivo y descarga su HTML, su CSS, su script o el bloque completo.',

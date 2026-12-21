@@ -1,0 +1,682 @@
+/*
+ * Página del tema 8, «Documento y formatos». Todo bajo .pgie con el prefijo pg-do-.
+ * Usa la paleta y las piezas de pgie.css; aquí solo va lo propio de la página: la ficha del
+ * documento, el selector «¿Quién eres?», la lista de capítulos con sus numerales, las filas de
+ * los formatos con su descarga y las siglas.
+ */
+
+.pgie .pg-cuerpo .pg-do-seccion,
+.pgie .pg-cuerpo .pg-do-fuente {
+  margin: 0;
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-do-fuente {
+  margin-top: 18px;
+}
+
+.pgie .pg-cuerpo .pg-do-icono {
+  flex: none;
+}
+
+/* Botón de descarga de un formato: píldora marina con contorno; la variante llena, marina. */
+.pgie .pg-cuerpo .pg-do-boton-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 20px 10px 16px;
+  border-radius: 999px;
+  background: var(--pg-blanco);
+  box-shadow: inset 0 0 0 2px var(--pg-marino);
+  color: var(--pg-marino);
+  font: 700 0.9375rem/1.2 var(--pg-titulos);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pgie .pg-cuerpo .pg-do-boton-pdf:hover {
+  background: var(--pg-marino-tenue);
+}
+.pgie .pg-cuerpo .pg-do-boton-pdf-lleno {
+  background: var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-cuerpo .pg-do-boton-pdf-lleno:hover {
+  background: var(--pg-noche);
+}
+
+/* ---------- 1. El documento completo ---------- */
+
+.pgie .pg-cuerpo .pg-do-presenta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  gap: 40px 64px;
+  align-items: start;
+}
+.pgie .pg-cuerpo .pg-do-presenta-accion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+.pgie .pg-cuerpo .pg-do-presenta-peso {
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 0.9375rem;
+}
+.pgie .pg-cuerpo .pg-do-ficha {
+  margin-top: 6px;
+}
+.pgie .pg-cuerpo .pg-do-ficha-portada {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--pg-sombra);
+}
+.pgie .pg-cuerpo .pg-do-ficha-datos {
+  margin: 18px 0 0;
+  max-width: 260px;
+}
+.pgie .pg-cuerpo .pg-do-ficha-datos div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-cuerpo .pg-do-ficha-datos dt {
+  color: var(--pg-gris);
+  font-size: 0.875rem;
+}
+.pgie .pg-cuerpo .pg-do-ficha-datos dd {
+  margin: 0;
+  color: var(--pg-marino);
+  font: 700 1rem/1.4 var(--pg-titulos);
+}
+@media (max-width: 900px) {
+  .pgie .pg-cuerpo .pg-do-presenta {
+    grid-template-columns: 1fr;
+  }
+  .pgie .pg-cuerpo .pg-do-ficha {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+    margin-top: 0;
+  }
+  .pgie .pg-cuerpo .pg-do-ficha-datos {
+    margin-top: 0;
+  }
+  .pgie .pg-cuerpo .pg-do-ficha-datos div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .pgie .pg-cuerpo .pg-do-ficha {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .pgie .pg-cuerpo .pg-do-ficha-datos div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 8px 0;
+  }
+}
+
+/* ---------- 2. ¿Quién eres? ---------- */
+
+.pgie .pg-cuerpo .pg-do-ruta-intro .pg-dupla-texto p:last-child {
+  margin-bottom: 0;
+}
+.pgie .pg-cuerpo .pg-do-ruta-intro .pg-dupla-figura > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.pgie .pg-cuerpo .pg-do-rl {
+  margin-top: 28px;
+}
+.pgie .pg-cuerpo .pg-do-rl-roles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.pgie .pg-cuerpo .pg-do-rl-pregunta {
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--pg-marino);
+  font: 800 clamp(1.35rem, 1.15rem + 0.6vw, 1.6rem) / 1.2 var(--pg-titulos);
+  letter-spacing: -0.01em;
+}
+.pgie .pg-cuerpo .pg-do-rl-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pgie .pg-cuerpo .pg-do-rl-opcion {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--pg-blanco);
+  box-shadow: inset 0 0 0 1.5px #b9c3cd;
+  color: var(--pg-marino);
+  font: 700 0.9375rem/1.25 var(--pg-titulos);
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+.pgie .pg-cuerpo .pg-do-rl-opcion input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pgie .pg-cuerpo .pg-do-rl-opcion:hover {
+  box-shadow: inset 0 0 0 2px var(--pg-marino);
+}
+.pgie .pg-cuerpo .pg-do-rl-opcion.es-actual {
+  background: var(--pg-marino);
+  box-shadow: inset 0 0 0 2px var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-cuerpo .pg-do-rl-opcion.es-actual::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--pg-naranja);
+}
+.pgie .pg-cuerpo .pg-do-rl-opcion:has(input:focus-visible) {
+  outline: 3px solid var(--pg-cielo);
+  outline-offset: 3px;
+}
+
+.pgie .pg-cuerpo .pg-do-rl-panel {
+  margin-top: 22px;
+  padding: 28px 30px 22px;
+  border: 1px solid var(--pg-borde);
+  border-radius: 18px;
+  background: var(--pg-blanco);
+}
+.pgie .pg-cuerpo .pg-do-rl-cabeza {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--pg-borde);
+}
+.pgie .pg-cuerpo .pg-do-rl-rol {
+  margin: 0;
+  color: var(--pg-marino);
+  font: 800 1.25rem/1.3 var(--pg-titulos);
+  text-wrap: balance;
+}
+.pgie .pg-cuerpo .pg-do-rl-quienes {
+  margin: 6px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+}
+.pgie .pg-cuerpo .pg-do-rl-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
+  gap: 24px 44px;
+  padding-top: 22px;
+}
+.pgie .pg-cuerpo .pg-do-rl-uso-rotulo {
+  margin: 0 0 6px;
+  color: var(--pg-magenta);
+  font: 700 0.9375rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-do-rl-uso-texto {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.pgie .pg-cuerpo .pg-do-rl-aviso {
+  margin: 14px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-do-rl-caps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-do-rl-cap {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-cuerpo .pg-do-rl-cap:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.pgie .pg-cuerpo .pg-do-rl-cap-num {
+  color: var(--pg-gris-claro);
+  font: 800 1.9rem/1 var(--pg-titulos);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pgie .pg-cuerpo .pg-do-rl-cap-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.pgie .pg-cuerpo .pg-do-rl-cap-titulo {
+  color: var(--pg-marino);
+  font: 700 1rem/1.35 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-do-rl-cap-tema,
+.pgie .pg-cuerpo .pg-do-cap-tema {
+  width: fit-content;
+  color: var(--pg-magenta);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.pgie .pg-cuerpo .pg-do-rl-cap-tema:hover,
+.pgie .pg-cuerpo .pg-do-cap-tema:hover {
+  color: var(--pg-marino);
+}
+.pgie .pg-cuerpo .pg-do-rl-cap-pdf {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--pg-marino-tenue);
+  color: var(--pg-marino);
+  font: 700 0.8125rem/1.2 var(--pg-titulos);
+  white-space: nowrap;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s;
+}
+.pgie .pg-cuerpo .pg-do-rl-cap-pdf:hover {
+  background: var(--pg-cielo-tenue);
+}
+.pgie .pg-cuerpo .pg-do-rl-momentos {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-cuerpo .pg-do-rl-momentos-lista {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.pgie .pg-cuerpo .pg-do-rl-momentos-lista li {
+  margin-bottom: 0.3em;
+  font-size: 1.0625rem;
+}
+.pgie .pg-cuerpo .pg-do-rl-momentos-lista li::marker {
+  color: var(--pg-magenta);
+  font-weight: 700;
+}
+.pgie .pg-cuerpo .pg-do-rl-fuente {
+  margin: 18px 0 0;
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+}
+@media (max-width: 860px) {
+  .pgie .pg-cuerpo .pg-do-rl-cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .pgie .pg-cuerpo .pg-do-rl-panel {
+    padding: 22px 18px 18px;
+  }
+  .pgie .pg-cuerpo .pg-do-rl-opcion {
+    padding: 8px 14px;
+  }
+  .pgie .pg-cuerpo .pg-do-rl-cap {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .pgie .pg-cuerpo .pg-do-rl-cap-num {
+    font-size: 1.5rem;
+  }
+  .pgie .pg-cuerpo .pg-do-rl-cap-pdf {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* ---------- 3. Los 17 capítulos ---------- */
+
+.pgie .pg-cuerpo .pg-do-caps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 0 40px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-do-cap {
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-cuerpo .pg-do-cap-enlace {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 12px;
+  color: var(--pg-marino);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.pgie .pg-cuerpo .pg-do-cap-num {
+  color: rgb(159 161 162 / 0.7);
+  font: 800 1.75rem/1 var(--pg-titulos);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+.pgie .pg-cuerpo .pg-do-cap.es-mecanismo .pg-do-cap-num {
+  color: rgb(78 169 223 / 0.85);
+}
+.pgie .pg-cuerpo .pg-do-cap-titulo {
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+  text-wrap: balance;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.pgie .pg-cuerpo .pg-do-cap-enlace:hover .pg-do-cap-titulo {
+  color: var(--pg-magenta);
+  text-decoration-color: currentColor;
+}
+.pgie .pg-cuerpo .pg-do-cap-enlace:hover .pg-do-cap-num {
+  color: var(--pg-gris-claro);
+}
+.pgie .pg-cuerpo .pg-do-cap-pagina {
+  color: var(--pg-texto-suave);
+  font: 700 0.875rem/1.2 var(--pg-titulos);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pgie .pg-cuerpo .pg-do-cap-resumen {
+  margin: 4px 0 0 60px;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-do-cap-resumen .pg-etiqueta {
+  vertical-align: 1px;
+}
+@media (max-width: 560px) {
+  /* En celular, una línea por capítulo: número, título y página. */
+  .pgie .pg-cuerpo .pg-do-cap {
+    padding: 10px 0;
+  }
+  .pgie .pg-cuerpo .pg-do-cap-enlace {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 0 10px;
+  }
+  .pgie .pg-cuerpo .pg-do-cap-num {
+    font-size: 1.375rem;
+  }
+  .pgie .pg-cuerpo .pg-do-cap-titulo {
+    font-size: 1rem;
+  }
+  .pgie .pg-cuerpo .pg-do-cap-resumen {
+    display: none;
+  }
+}
+
+/* ---------- 4. Los 20 formatos ---------- */
+
+.pgie .pg-cuerpo .pg-do-juntos {
+  padding: 20px 0 4px;
+  border-top: 3px solid var(--pg-marino);
+}
+.pgie .pg-cuerpo .pg-do-juntos-texto {
+  margin: 0 0 12px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-do-terminos {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 14px;
+}
+.pgie .pg-cuerpo .pg-do-terminos dt {
+  color: var(--pg-marino);
+  font: 700 1rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-do-terminos dd {
+  margin: 4px 0 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Cada grupo: su nombre a la izquierda y sus formatos a la derecha. */
+.pgie .pg-cuerpo .pg-do-grupo {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 12px 48px;
+  align-items: start;
+  margin-top: 44px;
+}
+.pgie .pg-cuerpo .pg-do-grupo-cabeza .pg-pildora {
+  margin-bottom: 0;
+}
+.pgie .pg-cuerpo .pg-do-grupo-bajada {
+  margin: 12px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.pgie .pg-cuerpo .pg-do-grupo-cuerpo {
+  min-width: 0;
+}
+.pgie .pg-cuerpo .pg-do-anexos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-do-anexo {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 210px;
+  gap: 8px 28px;
+  align-items: start;
+  padding: 15px 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-cuerpo .pg-do-anexo:first-child {
+  border-top-color: var(--pg-marino);
+}
+.pgie .pg-cuerpo .pg-do-anexo-num {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 800 0.875rem/1 var(--pg-titulos);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pgie .pg-cuerpo .pg-do-anexo-texto {
+  min-width: 0;
+}
+.pgie .pg-cuerpo .pg-do-anexo-titulo {
+  margin: 2px 0 4px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+  text-wrap: balance;
+}
+.pgie .pg-cuerpo .pg-do-anexo-para {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.pgie .pg-cuerpo .pg-do-anexo-descarga {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.pgie .pg-cuerpo .pg-do-anexo-peso {
+  margin: 0;
+  color: var(--pg-marino);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Desplegable de consulta de cada grupo. */
+.pgie .pg-cuerpo .pg-do-detalle {
+  margin-top: 4px;
+}
+.pgie .pg-cuerpo .pg-do-detalle-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-do-detalle-lista > li {
+  padding: 16px 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-cuerpo .pg-do-detalle-lista > li:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+.pgie .pg-cuerpo .pg-do-detalle-lista > li:last-child {
+  padding-bottom: 0;
+}
+.pgie .pg-cuerpo .pg-do-detalle-nombre {
+  margin: 0 0 8px;
+  color: var(--pg-marino);
+  font: 700 1rem/1.35 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-do-detalle-datos {
+  margin: 0;
+}
+.pgie .pg-cuerpo .pg-do-detalle-datos div {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 3px 0;
+}
+.pgie .pg-cuerpo .pg-do-detalle-datos dt {
+  color: var(--pg-magenta);
+  font: 700 0.875rem/1.6 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-do-detalle-datos dd {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@media (max-width: 1024px) {
+  .pgie .pg-cuerpo .pg-do-grupo {
+    grid-template-columns: 1fr;
+    margin-top: 44px;
+  }
+  .pgie .pg-cuerpo .pg-do-grupo-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+  }
+  .pgie .pg-cuerpo .pg-do-grupo-bajada {
+    margin: 0;
+  }
+  .pgie .pg-cuerpo .pg-do-anexo {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .pgie .pg-cuerpo .pg-do-anexo-descarga {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+}
+@media (max-width: 560px) {
+  .pgie .pg-cuerpo .pg-do-anexo {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .pgie .pg-cuerpo .pg-do-anexo-num {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 0.8125rem;
+  }
+  .pgie .pg-cuerpo .pg-do-anexo-titulo {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    margin: 0;
+    padding-left: 54px;
+  }
+  .pgie .pg-cuerpo .pg-do-anexo-descarga {
+    grid-column: auto;
+  }
+  .pgie .pg-cuerpo .pg-do-detalle-datos div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 5. Siglas ---------- */
+
+.pgie .pg-cuerpo .pg-do-siglas-cuerpo {
+  padding: 0 0 22px;
+}
+.pgie .pg-cuerpo .pg-do-siglas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 0 40px;
+  margin: 0 0 16px;
+}
+.pgie .pg-cuerpo .pg-do-siglas div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-cuerpo .pg-do-siglas dt {
+  color: var(--pg-marino);
+  font: 800 1rem/1.4 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-do-siglas dd {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.pgie .pg-cuerpo .pg-do-cierre {
+  margin-top: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pgie :is(.pg-do-boton-pdf, .pg-do-rl-opcion, .pg-do-rl-cap-pdf, .pg-do-cap-num, .pg-do-cap-titulo) {
+    transition: none;
+  }
+}

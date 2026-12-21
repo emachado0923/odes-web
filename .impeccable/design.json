@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T17:39:10+00:00",
+  "title": "Design System: El sistema del Observatorio",
+  "scope": "Solo la rama /pgie de apps/web (apps/web/src/sites/pgie). La cabecera y el pie oficiales de sapiencia.gov.co (src/compartido/sapiencia) y los demás sitios de odes-web quedan fuera.",
+  "extensions": {
+    "colorMeta": {
+      "marino": {
+        "role": "primary",
+        "displayName": "Azul marino del documento",
+        "canonical": "#153651",
+        "tonalRamp": [
+          "#172836",
+          "#23435d",
+          "#2c5e87",
+          "#3279b3",
+          "#599ace",
+          "#96bbd9",
+          "#c9dae8",
+          "#eef3f7"
+        ]
+      },
+      "magenta": {
+        "role": "secondary",
+        "displayName": "Magenta de filete",
+        "canonical": "#962591",
+        "tonalRamp": [
+          "#361635",
+          "#5e225b",
+          "#882b84",
+          "#b531af",
+          "#d058cb",
+          "#da95d7",
+          "#e9c9e7",
+          "#f7eef6"
+        ]
+      },
+      "naranja": {
+        "role": "tertiary",
+        "displayName": "Naranja de acción",
+        "canonical": "#e97105",
+        "tonalRamp": [
+          "#3f250d",
+          "#6f3d10",
+          "#a3550f",
+          "#dc6d0a",
+          "#f38f35",
+          "#eeb581",
+          "#f2d7c0",
+          "#faf2eb"
+        ]
+      },
+      "cielo": {
+        "role": "tertiary",
+        "displayName": "Azul cielo de órbita",
+        "canonical": "#4ea9df",
+        "tonalRamp": [
+          "#142b38",
+          "#1d4862",
+          "#24678f",
+          "#2786bf",
+          "#4fa5d9",
+          "#90c2df",
+          "#c7ddeb",
+          "#edf4f8"
+        ]
+      },
+      "noche": {
+        "role": "tertiary",
+        "displayName": "Azul noche de portada",
+        "canonical": "#083d5b",
+        "tonalRamp": [
+          "#102c3c",
+          "#164b69",
+          "#196b9a",
+          "#178ccf",
+          "#41abe7",
+          "#88c5e8",
+          "#c3dfef",
+          "#ecf4f9"
+        ]
+      },
+      "lila": {
+        "role": "tertiary",
+        "displayName": "Lila de tinte",
+        "canonical": "#c4aed0",
+        "tonalRamp": [
+          "#281f2d",
+          "#44334d",
+          "#5f456e",
+          "#7b5690",
+          "#9c79ae",
+          "#bca8c7",
+          "#dbd2e0",
+          "#f3f0f4"
+        ]
+      },
+      "naranja-texto": {
+        "role": "tertiary",
+        "displayName": "Naranja tostado (texto)",
+        "canonical": "#a64f00",
+        "tonalRamp": [
+          "#40250c",
+          "#713d0e",
+          "#a6560c",
+          "#e06d05",
+          "#f78f31",
+          "#f1b57e",
+          "#f3d7bf",
+          "#faf2eb"
+        ]
+      },
+      "cielo-texto": {
+        "role": "tertiary",
+        "displayName": "Azul cielo hondo (texto)",
+        "canonical": "#155f8c",
+        "tonalRamp": [
+          "#132b3a",
+          "#1b4964",
+          "#206792",
+          "#2286c4",
+          "#4aa6dd",
+          "#8dc2e2",
+          "#c5ddec",
+          "#edf4f8"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Tinta de lectura",
+        "canonical": "#24282c",
+        "tonalRamp": [
+          "#242629",
+          "#3b4045",
+          "#525961",
+          "#68737e",
+          "#8a949e",
+          "#b2b8bd",
+          "#d6d9db",
+          "#f1f2f3"
+        ]
+      },
+      "texto-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#4a4f54",
+        "tonalRamp": [
+          "#252628",
+          "#3d4043",
+          "#54595e",
+          "#6c737a",
+          "#8e949a",
+          "#b4b8bb",
+          "#d7d9da",
+          "#f2f2f3"
+        ]
+      },
+      "texto-sobre-marino": {
+        "role": "neutral",
+        "displayName": "Gris-azul sobre marino",
+        "canonical": "#dde5ee",
+        "tonalRamp": [
+          "#1e262f",
+          "#2f3f50",
+          "#405873",
+          "#4e7197",
+          "#7392b5",
+          "#a5b6cb",
+          "#d0d8e1",
+          "#f0f2f5"
+        ]
+      },
+      "gris": {
+        "role": "neutral",
+        "displayName": "Gris de fuente",
+        "canonical": "#5a5c5e",
+        "tonalRamp": [
+          "#262627",
+          "#3f4041",
+          "#58595b",
+          "#707375",
+          "#929496",
+          "#b6b8b9",
+          "#d8d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "gris-claro": {
+        "role": "neutral",
+        "displayName": "Gris de numeral",
+        "canonical": "#9fa1a2",
+        "tonalRamp": [
+          "#262627",
+          "#3f4041",
+          "#585a5a",
+          "#717374",
+          "#929495",
+          "#b7b8b9",
+          "#d8d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Blanco de página",
+        "canonical": "#fcfcfc",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b8b8b8",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "borde": {
+        "role": "neutral",
+        "displayName": "Borde",
+        "canonical": "#dfe3e8",
+        "tonalRamp": [
+          "#22262b",
+          "#383f48",
+          "#4d5866",
+          "#617185",
+          "#8492a4",
+          "#aeb7c1",
+          "#d4d8dd",
+          "#f1f2f3"
+        ]
+      },
+      "borde-control": {
+        "role": "neutral",
+        "displayName": "Borde de control",
+        "canonical": "#b9bec4",
+        "tonalRamp": [
+          "#242628",
+          "#3c3f44",
+          "#535960",
+          "#69727c",
+          "#8b939c",
+          "#b3b7bc",
+          "#d7d9db",
+          "#f2f2f3"
+        ]
+      },
+      "numeral-tenue": {
+        "role": "neutral",
+        "displayName": "Numeral tenue (gris de numeral al 42 %)",
+        "canonical": "rgb(159 161 162 / 0.42)"
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco de superficie",
+        "canonical": "#ffffff"
+      },
+      "marino-tenue": {
+        "role": "neutral",
+        "displayName": "Tinte marino",
+        "canonical": "#e8edf2"
+      },
+      "cielo-tenue": {
+        "role": "neutral",
+        "displayName": "Tinte cielo",
+        "canonical": "#e6f3fb"
+      },
+      "cielo-tenue-borde": {
+        "role": "neutral",
+        "displayName": "Borde de tinte cielo",
+        "canonical": "#cfe7f6"
+      },
+      "lila-tenue": {
+        "role": "neutral",
+        "displayName": "Tinte lila",
+        "canonical": "#f4eff7"
+      },
+      "lila-tenue-borde": {
+        "role": "neutral",
+        "displayName": "Borde de tinte lila",
+        "canonical": "#e3d7ea"
+      },
+      "magenta-tenue": {
+        "role": "neutral",
+        "displayName": "Tinte magenta",
+        "canonical": "#f6ebf5"
+      },
+      "naranja-tenue": {
+        "role": "neutral",
+        "displayName": "Tinte naranja",
+        "canonical": "#fdf0e4"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de la portada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "La pregunta que abre cada tema (h1), máximo 24ch, con filete magenta de 64 px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de bloque con filete (h2), filete de 44 px."
+      },
+      "pildora": {
+        "displayName": "Píldora",
+        "purpose": "Títulos de sección dentro de los temas, en píldora marina con círculo numerado."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Número del tema en la apertura, en gris al 42 %; decorativo (aria-hidden)."
+      },
+      "cifra": {
+        "displayName": "Cifra",
+        "purpose": "Cifras grandes de la banda marina; 1.85rem fuera de ella."
+      },
+      "ficha-titulo": {
+        "displayName": "Título de ficha",
+        "purpose": "Títulos de fichas, pasos, notas y acordeones."
+      },
+      "bajada": {
+        "displayName": "Bajada",
+        "purpose": "Respuesta corta bajo cada título, hasta 66ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido en columna de 70ch."
+      },
+      "cita": {
+        "displayName": "Cita",
+        "purpose": "Citas textuales del documento, itálica marina con filete magenta encima."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de figura, etiquetas, números de tarjeta y cabeceras de tabla."
+      },
+      "fuente": {
+        "displayName": "Fuente",
+        "purpose": "Fuente de cada figura y cifra, en gris."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra-marina",
+        "value": "0 14px 34px -12px rgb(21 54 81 / 0.22), 0 2px 6px rgb(21 54 81 / 0.06)",
+        "purpose": "Hover de tarjetas y vecinos; tarjeta de pregunta y menú desplegado."
+      },
+      {
+        "name": "halo-naranja",
+        "value": "0 10px 22px -10px rgb(233 113 5 / 0.65)",
+        "purpose": "Bajo el botón principal; al pasar el cursor 0 16px 28px -12px rgb(233 113 5 / 0.7)."
+      },
+      {
+        "name": "anillo-actual",
+        "value": "0 0 0 5px rgb(233 113 5 / 0.18)",
+        "purpose": "Nodo del tema actual en la órbita de ubicación."
+      }
+    ],
+    "motion": [
+      {
+        "name": "curva-salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Toda transición y el trazado de las órbitas."
+      },
+      {
+        "name": "trazar-orbita",
+        "value": "1.4s (1.2s la de ubicación)",
+        "purpose": "Único movimiento del sitio: stroke-dashoffset de 1 a 0 al entrar; quieto con prefers-reduced-motion."
+      },
+      {
+        "name": "encender-nodo",
+        "value": "0.6s, 70ms entre nodos, desde 0.35s",
+        "purpose": "Los nodos de la órbita de temas aparecen en orden (escala 0.4 → 1)."
+      },
+      {
+        "name": "elevar",
+        "value": "0.25–0.35s",
+        "purpose": "Hover de botón (−2px), tarjeta (−4px) y vecino (−2px)."
+      },
+      {
+        "name": "filete-nav",
+        "value": "0.35s",
+        "purpose": "El subrayado magenta del tema actual se despliega de izquierda a derecha."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-recogida",
+        "value": "1360px"
+      },
+      {
+        "name": "una-columna",
+        "value": "1100px"
+      },
+      {
+        "name": "dupla-apilada",
+        "value": "960px"
+      },
+      {
+        "name": "apertura-apilada",
+        "value": "720px"
+      },
+      {
+        "name": "migas-celular",
+        "value": "767px"
+      },
+      {
+        "name": "vecinos-apilados",
+        "value": "640px"
+      },
+      {
+        "name": "celular",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal (descargar)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La única acción naranja: descargar la política. Texto grande y en negrita por contraste.",
+      "html": "<a class=\"ds-btn-primario\" href=\"#\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M10 3v10m-4.5-4.5L10 13l4.5-4.5M4 16.5h12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Descargar la política (PDF)</span></a>",
+      "css": ".ds-btn-primario{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-btn-primario{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;background:var(--pg-naranja);color:var(--pg-blanco);font:700 1.1875rem/1.2 var(--pg-titulos);text-decoration:none;box-shadow:0 10px 22px -10px rgb(233 113 5 / .65);transition:transform .25s var(--pg-curva-salida),box-shadow .25s var(--pg-curva-salida);}.ds-btn-primario:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgb(233 113 5 / .7);}.ds-btn-primario:active{transform:translateY(0);}.ds-btn-primario:focus-visible{outline:3px solid var(--pg-cielo);outline-offset:3px;}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Píldora blanca con contorno marino para acciones de segundo orden.",
+      "html": "<a class=\"ds-btn-secundario\" href=\"#\">Ver los formatos</a>",
+      "css": ".ds-btn-secundario{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-btn-secundario{display:inline-flex;align-items:center;min-height:54px;padding:12px 28px;border-radius:999px;background:var(--pg-blanco);color:var(--pg-marino);box-shadow:inset 0 0 0 2px var(--pg-marino);font:700 1.1875rem/1.2 var(--pg-titulos);text-decoration:none;transition:background-color .2s;}.ds-btn-secundario:hover{background:var(--pg-marino-tenue);}.ds-btn-secundario:focus-visible{outline:3px solid var(--pg-cielo);outline-offset:3px;}"
+    },
+    {
+      "name": "Enlace con flecha",
+      "kind": "custom",
+      "refersTo": "enlace-flecha",
+      "description": "Enlace a otra página del micrositio: subrayado azul cielo, magenta al pasar el cursor.",
+      "html": "<a class=\"ds-enlace-flecha\" href=\"#\"><span>Léela en breve</span><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M3 8h9m-3.5-3.5L12 8l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-enlace-flecha{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-enlace-flecha{display:inline-flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:2px solid var(--pg-cielo);color:var(--pg-marino);font:700 1.0625rem/1.2 var(--pg-titulos);text-decoration:none;transition:color .2s,gap .3s var(--pg-curva-salida);}.ds-enlace-flecha:hover{color:var(--pg-magenta);gap:12px;}.ds-enlace-flecha:focus-visible{outline:3px solid var(--pg-cielo);outline-offset:3px;border-radius:4px;}"
+    },
+    {
+      "name": "Píldora de sección",
+      "kind": "custom",
+      "refersTo": "pildora-texto",
+      "description": "Título de sección del documento: círculo numerado y píldora marina.",
+      "html": "<h2 class=\"ds-pildora\"><span class=\"ds-pildora-num\">6.1</span><span class=\"ds-pildora-texto\">Declaración de la política</span></h2>",
+      "css": ".ds-pildora{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-pildora{display:flex;align-items:center;gap:8px;margin:0;font:700 1.2rem/1.25 var(--pg-titulos);}.ds-pildora-num{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;border:2px solid var(--pg-marino);border-radius:999px;background:var(--pg-blanco);color:var(--pg-marino);font-size:.8125rem;font-variant-numeric:tabular-nums;}.ds-pildora-texto{padding:8px 18px 9px;border-radius:999px;background:var(--pg-marino);color:var(--pg-blanco);}"
+    },
+    {
+      "name": "Título con filete y numeral",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "Título Montserrat 800 con filete magenta y el numeral de capítulo en gris tenue.",
+      "html": "<div class=\"ds-titulo\"><span class=\"ds-numeral\" aria-hidden=\"true\">08</span><h2 class=\"ds-titulo-texto\">Explora la política por temas</h2></div>",
+      "css": ".ds-titulo{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-titulo{display:flex;align-items:center;gap:18px;}.ds-numeral{color:rgb(159 161 162 / .42);font:800 4.6rem/.9 var(--pg-titulos);letter-spacing:-.04em;}.ds-titulo-texto{margin:0;color:var(--pg-marino);font:800 1.8rem/1.2 var(--pg-titulos);letter-spacing:-.02em;}.ds-titulo-texto::after{content:'';display:block;width:44px;height:4px;margin-top:.4em;border-radius:2px;background:var(--pg-magenta);}"
+    },
+    {
+      "name": "Tarjeta de tema en la órbita",
+      "kind": "card",
+      "refersTo": "tarjeta-tema",
+      "description": "Tarjeta de entrada a un tema, colgada de la órbita por un nodo hueco y un hilo marino.",
+      "html": "<div class=\"ds-orbita\"><span class=\"ds-nodo\"></span><a class=\"ds-tarjeta\" href=\"#\"><span class=\"ds-tarjeta-num\">01</span><svg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"14\" fill=\"none\" stroke=\"#153651\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"11\" r=\"4\" fill=\"#e97105\"/></svg><span class=\"ds-tarjeta-titulo\">¿Por qué cambia una cifra?</span><span class=\"ds-tarjeta-frase\">Tres números correctos para una misma pregunta.</span></a></div>",
+      "css": ".ds-orbita{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-orbita{position:relative;width:200px;padding-top:40px;}.ds-nodo{position:absolute;left:50%;top:0;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;border:2px solid var(--pg-marino);border-radius:50%;background:var(--pg-blanco);}.ds-nodo::after{content:'';position:absolute;left:50%;top:12px;width:1.5px;height:24px;margin-left:-.75px;background:var(--pg-marino);}.ds-tarjeta{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 14px 20px;border:1px solid var(--pg-borde);border-radius:var(--pg-radio);background:var(--pg-blanco);text-align:center;text-decoration:none;transition:transform .35s var(--pg-curva-salida),box-shadow .35s var(--pg-curva-salida),border-color .2s;}.ds-tarjeta:hover{transform:translateY(-4px);border-color:var(--pg-lila);box-shadow:var(--pg-sombra);}.ds-tarjeta:focus-visible{outline:3px solid var(--pg-cielo);outline-offset:3px;}.ds-tarjeta-num{position:absolute;top:-13px;left:50%;translate:-50% 0;padding:4px 11px;border-radius:999px;background:var(--pg-marino);color:var(--pg-blanco);font:700 .75rem/1 var(--pg-titulos);}.ds-tarjeta-titulo{color:var(--pg-marino);font:700 .98rem/1.25 var(--pg-titulos);}.ds-tarjeta-frase{color:var(--pg-texto-suave);font-size:.875rem;line-height:1.4;}"
+    },
+    {
+      "name": "Órbita de ubicación",
+      "kind": "nav",
+      "refersTo": "orbita-ubicacion",
+      "description": "Ocho nodos sobre un arco azul cielo; el tema actual es el punto naranja.",
+      "html": "<nav class=\"ds-ubicacion\" aria-label=\"Temas\"><svg class=\"ds-ubicacion-arco\" viewBox=\"0 0 1000 40\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 24 Q500 -24 1000 24\"/></svg><ol><li style=\"--a:0\"><a href=\"#\"><span class=\"ds-n\"></span>1</a></li><li style=\"--a:.43\"><a href=\"#\"><span class=\"ds-n\"></span>2</a></li><li class=\"es-actual\" style=\"--a:.73\"><a href=\"#\" aria-current=\"page\"><span class=\"ds-n\"></span>3</a></li><li style=\"--a:.9\"><a href=\"#\"><span class=\"ds-n\"></span>4</a></li><li style=\"--a:.9\"><a href=\"#\"><span class=\"ds-n\"></span>5</a></li><li style=\"--a:.73\"><a href=\"#\"><span class=\"ds-n\"></span>6</a></li><li style=\"--a:.43\"><a href=\"#\"><span class=\"ds-n\"></span>7</a></li><li style=\"--a:0\"><a href=\"#\"><span class=\"ds-n\"></span>8</a></li></ol></nav>",
+      "css": ".ds-ubicacion{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-ubicacion{position:relative;max-width:480px;padding-top:21px;}.ds-ubicacion-arco{position:absolute;left:9px;top:0;width:calc(100% - 18px);height:40px;overflow:visible;}.ds-ubicacion-arco path{fill:none;stroke:var(--pg-cielo);stroke-width:2;vector-effect:non-scaling-stroke;}.ds-ubicacion ol{position:relative;display:flex;justify-content:space-between;margin:0;padding:0;list-style:none;}.ds-ubicacion li{translate:0 calc(-24px * var(--a,0));}.ds-ubicacion a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--pg-gris);font:700 .75rem/1 var(--pg-titulos);text-decoration:none;}.ds-n{width:18px;height:18px;box-sizing:border-box;border:2px solid var(--pg-marino);border-radius:50%;background:var(--pg-blanco);transition:transform .25s var(--pg-curva-salida);}.ds-ubicacion a:hover{color:var(--pg-marino);}.ds-ubicacion a:hover .ds-n{transform:scale(1.2);}.ds-ubicacion a:focus-visible{outline:3px solid var(--pg-cielo);outline-offset:3px;border-radius:4px;}.ds-ubicacion .es-actual a{color:#b35400;}.ds-ubicacion .es-actual .ds-n{border-color:var(--pg-naranja);background:var(--pg-naranja);box-shadow:0 0 0 5px rgb(233 113 5 / .18);}"
+    },
+    {
+      "name": "Banda de cifras",
+      "kind": "custom",
+      "refersTo": "banda-cifras",
+      "description": "Banda marina con cifras grandes, cada una con su punto de color y lo que cuenta.",
+      "html": "<section class=\"ds-banda\"><p class=\"ds-banda-titulo\">La política en números</p><div class=\"ds-cifra\"><span class=\"ds-valor\" style=\"--t:#4ea9df\">7</span><span class=\"ds-que\">objetivos, cada uno con su mecanismo</span></div><div class=\"ds-cifra\"><span class=\"ds-valor\" style=\"--t:#e97105\">17</span><span class=\"ds-que\">capítulos en el documento</span></div></section>",
+      "css": ".ds-banda{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-banda{display:grid;grid-template-columns:minmax(120px,.7fr) repeat(2,minmax(0,1fr));align-items:center;padding:44px 28px 48px;background:var(--pg-marino);color:var(--pg-blanco);}.ds-banda-titulo{margin:0;color:var(--pg-lila);font:700 1rem/1.4 var(--pg-titulos);max-width:13ch;}.ds-banda-titulo::after{content:'';display:block;width:36px;height:3px;margin-top:14px;border-radius:2px;background:var(--pg-magenta);}.ds-cifra{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;padding:0 26px;border-left:1px solid rgb(255 255 255 / .18);}.ds-valor{display:inline-flex;gap:10px;color:var(--pg-blanco);font:800 4.2rem/1 var(--pg-titulos);letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;}.ds-valor::after{content:'';align-self:flex-start;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--t);}.ds-que{color:#dde5ee;font-size:.98rem;line-height:1.4;}"
+    },
+    {
+      "name": "Chip de filtro",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro de público o producto; elegido = marino con punto naranja.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip es-elegido\"><input type=\"radio\" name=\"p\" checked>Periodistas</label><label class=\"ds-chip\"><input type=\"radio\" name=\"p\">Investigadores</label></div>",
+      "css": ".ds-chips{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-chips{display:flex;gap:8px;}.ds-chip{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;box-sizing:border-box;border-radius:999px;background:var(--pg-blanco);box-shadow:inset 0 0 0 1.5px #b9bec4;color:var(--pg-marino);font:700 .9375rem/1.2 var(--pg-titulos);cursor:pointer;transition:background-color .2s,box-shadow .2s,color .2s;}.ds-chip input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;}.ds-chip:hover{box-shadow:inset 0 0 0 1.5px var(--pg-marino);}.ds-chip.es-elegido{background:var(--pg-marino);color:var(--pg-blanco);}.ds-chip.es-elegido::before{content:'';width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--pg-naranja);}.ds-chip:has(input:focus-visible){outline:3px solid var(--pg-cielo);outline-offset:3px;}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Campo con etiqueta Montserrat encima; foco con anillo azul cielo y borde marino.",
+      "html": "<div class=\"ds-campo\"><label for=\"ds-c\">Indicador</label><input id=\"ds-c\" type=\"text\" placeholder=\"Personas formadas en inglés\"></div>",
+      "css": ".ds-campo{--pg-noche:#083d5b;--pg-marino:#153651;--pg-cielo:#4ea9df;--pg-magenta:#962591;--pg-lila:#c4aed0;--pg-naranja:#e97105;--pg-gris:#5a5c5e;--pg-gris-claro:#9fa1a2;--pg-blanco:#fff;--pg-fondo:#fcfcfc;--pg-texto:#24282c;--pg-texto-suave:#4a4f54;--pg-borde:#dfe3e8;--pg-marino-tenue:#e8edf2;--pg-lila-tenue:#f4eff7;--pg-titulos:'Montserrat','Lato',Arial,sans-serif;--pg-lectura:'Lato','Segoe UI',Arial,sans-serif;--pg-radio:14px;--pg-sombra:0 14px 34px -12px rgb(21 54 81 / .22),0 2px 6px rgb(21 54 81 / .06);--pg-curva-salida:cubic-bezier(.16,1,.3,1);font-family:var(--pg-lectura);color:var(--pg-texto);}.ds-campo{display:grid;gap:6px;max-width:320px;}.ds-campo label{color:var(--pg-marino);font:700 .9375rem/1.3 var(--pg-titulos);}.ds-campo input{width:100%;min-height:46px;padding:10px 14px;box-sizing:border-box;border:1.5px solid #9aa1a8;border-radius:10px;background:var(--pg-blanco);color:var(--pg-texto);font:400 1rem/1.4 var(--pg-lectura);}.ds-campo input:focus-visible{outline:3px solid var(--pg-cielo);outline-offset:2px;border-color:var(--pg-marino);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El sistema del Observatorio",
+    "overview": "El micrositio habla el idioma gráfico del propio documento de la política: los títulos en píldora con su círculo numerado, los numerales de capítulo enormes y tenues, las cajas marinas de las figuras, el filete magenta bajo cada título y las órbitas del logo del Observatorio. Ese vocabulario, que en el PDF es institucional, aquí se vuelve cálido y conversacional: las secciones se abren con preguntas, cada cifra dice en palabras qué cuenta, y las figuras del documento se redibujan para explicar en vez de reproducirse.\n\nLa densidad es de lectura cómoda: una columna de texto de 70 caracteres, bloques separados por mucho aire (64 px entre secciones) y piezas gráficas que salen a lo ancho cuando la figura lo pide. El blanco casi puro del fondo y el azul marino cargan la estructura; magenta, naranja y azul cielo son acentos con un oficio fijo cada uno. Lo que el sistema rechaza, por decisión del usuario: que parezca el PDF pasado a HTML (capítulos y tablas copiados, muro de texto), que parezca publicidad (tono de campaña, animación que no explica) y que parezca trámite estatal (gris, burocrático, plantilla de entidad sin personalidad).\n\nLa firma del mundo es la **órbita**: un arco fino azul cielo con nodos huecos de borde marino y un punto naranja que marca «aquí». Cuelga los ocho temas en la portada, dice «dónde estás» en cada página temática, ordena las etapas de los flujos y es el único movimiento del sitio: se traza una vez al entrar.",
+    "keyCharacteristics": [
+      "Títulos en Montserrat 800 con filete magenta corto debajo; lectura en Lato.",
+      "Píldoras marinas con círculo numerado como títulos de sección, igual que en el documento.",
+      "Numerales de tema enormes en gris al 42 %, decorativos.",
+      "Órbitas: arcos azul cielo, nodos huecos, punto naranja para lo actual.",
+      "Cifras grandes siempre acompañadas de qué cuentan y de dónde salen.",
+      "Un solo color de acción (naranja), un solo color de enlace (magenta).",
+      "Superficies planas con borde fino; la sombra solo aparece como respuesta al cursor."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Rule",
+        "body": "El naranja relleno es la acción principal y el «aquí» de las órbitas; nada más se pinta de naranja sólido. Si una pantalla tiene dos botones naranjas, uno sobra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky Is A Line Rule",
+        "body": "El azul cielo es trazo, nodo, foco o fondo de caja con texto marino; nunca texto sobre blanco.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Tone Text Rule",
+        "body": "Naranja y cielo tienen una versión oscura para cuando son texto (#a64f00, #155f8c). No se escribe con el tono de trazo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Filete Rule",
+        "body": "Todo título de página o de bloque lleva debajo un filete magenta de 4 px de alto y bordes redondeados (64 px de ancho en h1, 44 px en h2). Las secciones internas no lo llevan: se titulan con píldora.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbers Speak Rule",
+        "body": "Una cifra nunca va sola: al lado dice en palabras qué cuenta y, si se conoce, de dónde sale y a qué fecha.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Title Rule",
+        "body": "Títulos, píldoras y frases de tarjeta usan `text-wrap: balance`; los títulos en Montserrat llevan espaciado negativo (−0.02em, −0.04em en numerales y cifras grandes).",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift On Touch Rule",
+        "body": "Una superficie solo se eleva como respuesta al cursor: sube 2–4 px, gana la sombra marina y su borde pasa a lila. En reposo, todo es plano.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** abrir cada sección de tema con una píldora numerada, y cada título de página o bloque con el filete magenta (64 px en h1, 44 px en h2).",
+      "**Do** acompañar toda cifra con lo que cuenta y su fuente (`Cifra`, `BandaCifras`); una cifra sin explicación no entra.",
+      "**Do** redibujar las figuras del documento dentro de `Figura`, con el mismo número y la fuente al pie.",
+      "**Do** usar la órbita (arco azul cielo, nodo hueco marino, punto naranja) para todo lo que sea secuencia o ubicación.",
+      "**Do** escribir con las versiones oscuras cuando naranja o cielo son texto (#a64f00, #155f8c), y texto grande y en negrita sobre naranja.",
+      "**Do** dejar el anillo de foco azul cielo de 3 px en todo lo que se puede enfocar.",
+      "**Do** mantener todo bajo `.pgie` con clases `pg-` y, en cada página, un prefijo propio (`pg-cf-`, `pg-co-`…) que solo use la paleta de `pgie.css`."
+    ],
+    "donts": [
+      "**Don't** volcar capítulos o tablas del PDF tal cual en muro de texto; se entra por preguntas y el documento completo queda a un clic.",
+      "**Don't** usar tono ni recursos de campaña: animación que no explica, banners, frases vacías.",
+      "**Don't** caer en la plantilla de entidad: banner institucional con rejilla de tarjetas genéricas, grises sin acento.",
+      "**Don't** usar el azul cielo como texto sobre blanco, ni el gris de numeral (#9fa1a2) para nada que haya que leer.",
+      "**Don't** agregar un segundo color de acción ni un segundo movimiento: el naranja relleno es la acción y el trazado de la órbita es el único movimiento.",
+      "**Don't** darles sombra a las superficies en reposo.",
+      "**Don't** aplicar este sistema a la cabecera y el pie oficiales de Sapiencia ni a los demás sitios de odes-web: tienen sus propios estilos."
+    ]
+  }
+}

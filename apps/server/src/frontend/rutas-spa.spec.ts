@@ -35,6 +35,10 @@ describe('rutas de la SPA', () => {
     '/componentes',
     '/componentes/',
     '/Componentes/x',
+    '/pgie',
+    '/pgie/',
+    '/pgie/por-que-cambia-una-cifra',
+    '/PGIE/x',
   ])('%s es ruta del front-end', (ruta) => {
     expect(esRutaDelFrontend(ruta)).toBe(true);
   });
@@ -53,6 +57,8 @@ describe('rutas de la SPA', () => {
     '/crm-x',
     '/componentess',
     '/componentes-x',
+    '/pgies',
+    '/pgie-x',
     '/api/crm/personas',
     '/api/pai/sesion',
     '/api',
@@ -86,6 +92,11 @@ describe('rutas de la SPA', () => {
     expect(debeServirIndex('/pai/evidencia.pdf')).toBe(false);
     expect(debeServirIndex('/pertinencia')).toBe(true);
     expect(debeServirIndex('/pertinencia/resolucion.pdf')).toBe(false);
+    expect(debeServirIndex('/pgie')).toBe(true);
+    expect(debeServirIndex('/pgie/ruta-2026-2030')).toBe(true);
+    expect(
+      debeServirIndex('/pgie/politica-gestion-informacion-estadistica.pdf'),
+    ).toBe(false);
     expect(debeServirIndex('/repositorio/logo.png')).toBe(false);
     expect(debeServirIndex('/sivu/falta.glb')).toBe(false);
     expect(debeServirIndex('/otra')).toBe(false);

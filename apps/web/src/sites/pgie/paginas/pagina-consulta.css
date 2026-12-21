@@ -1,0 +1,1075 @@
+/*
+ * Tema 6, «Pide, usa y cita». Todo bajo .pgie con el prefijo pg-co-.
+ * Colores solo de la paleta de pgie.css. El azul cielo va en trazos, nodos y fondos tenues, nunca como texto
+ * sobre blanco.
+ */
+
+/* ---------- Comunes ---------- */
+
+.pgie .pg-co-fuente {
+  margin: 20px 0 0;
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-co-fuente {
+  margin: 20px 0 0;
+  font-size: 0.8125rem;
+}
+
+
+.pgie .pg-co-aparte {
+  padding: 22px 24px 24px;
+  border: 1px solid #cfe7f6;
+  border-radius: var(--pg-radio);
+  background: var(--pg-cielo-tenue);
+}
+.pgie .pg-co-aparte-titulo {
+  margin: 0 0 6px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-co-aparte p + .pg-co-aparte-titulo {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #cfe7f6;
+}
+.pgie .pg-cuerpo .pg-co-aparte p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pgie .pg-co-aparte .pg-co-pdf {
+  margin-top: 4px;
+}
+
+
+/* Enlace a una página del PDF. */
+.pgie .pg-co-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 14px;
+  border-radius: 999px;
+  background: var(--pg-blanco);
+  box-shadow: inset 0 0 0 1.5px var(--pg-marino);
+  color: var(--pg-marino);
+  font: 700 0.9375rem/1.3 var(--pg-titulos);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pgie .pg-co-pdf svg {
+  flex: none;
+}
+.pgie .pg-co-pdf:hover {
+  background: var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-co-enlaces-pdf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 24px;
+}
+
+/* Íconos de chulo y equis, en trazo. */
+.pgie .pg-co-chulo,
+.pgie .pg-co-equis {
+  flex: none;
+  margin-top: 0.2em;
+}
+.pgie .pg-co-chulo {
+  color: var(--pg-marino);
+}
+.pgie .pg-co-equis {
+  color: var(--pg-magenta);
+}
+.pgie .pg-co-lista-chulos {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-co-lista-chulos li {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.pgie .pg-cuerpo .pg-co-lista-chulos li {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- 2. Filtro «¿Quién eres?» (Tabla 56) ---------- */
+
+.pgie .pg-co-filtro-grupo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.pgie .pg-co-filtro-pregunta {
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--pg-marino);
+  font: 800 1.375rem/1.2 var(--pg-titulos);
+}
+.pgie .pg-co-filtro-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pgie .pg-co-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--pg-blanco);
+  box-shadow: inset 0 0 0 1.5px #b9bec4;
+  color: var(--pg-marino);
+  font: 700 0.9375rem/1.2 var(--pg-titulos);
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+.pgie .pg-co-chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pgie .pg-co-chip:hover {
+  box-shadow: inset 0 0 0 1.5px var(--pg-marino);
+}
+.pgie .pg-co-chip.es-elegido {
+  background: var(--pg-marino);
+  box-shadow: inset 0 0 0 1.5px var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-co-chip.es-elegido::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--pg-naranja);
+}
+.pgie .pg-co-chip:has(input:focus-visible) {
+  outline: 3px solid var(--pg-cielo);
+  outline-offset: 3px;
+}
+
+.pgie .pg-cuerpo .pg-co-filtro-cuenta {
+  margin: 16px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+}
+
+.pgie .pg-co-productos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-co-producto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--pg-borde);
+}
+.pgie .pg-co-producto-nombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-co-producto-nombre::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+}
+.pgie .pg-cuerpo .pg-co-producto-proposito {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-co-producto-datos {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+}
+.pgie .pg-co-producto-datos div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px;
+}
+.pgie .pg-co-producto-datos dt {
+  color: var(--pg-gris);
+  font: 700 0.8125rem/1.5 var(--pg-titulos);
+}
+.pgie .pg-co-producto-datos dd {
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* ---------- 5. Niveles de acceso (Tabla 52) ---------- */
+
+.pgie .pg-co-niveles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* La línea de órbita que une los cuatro niveles. */
+.pgie .pg-co-niveles::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  right: calc((100% - 42px) / 4 - 18px);
+  height: 2px;
+  background: var(--pg-cielo);
+}
+.pgie .pg-co-nivel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 6px;
+}
+.pgie .pg-co-nivel-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 700 0.875rem/1 var(--pg-titulos);
+}
+.pgie .pg-co-nivel.es-investigacion .pg-co-nivel-num {
+  border-color: var(--pg-naranja);
+  background: var(--pg-naranja);
+  color: var(--pg-blanco);
+  font-size: 1rem;
+}
+.pgie .pg-co-nivel-nombre {
+  margin: 0;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+  text-wrap: balance;
+}
+.pgie .pg-co-nivel-datos {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f5f7f9;
+}
+.pgie .pg-co-nivel.es-investigacion .pg-co-nivel-datos {
+  background: var(--pg-cielo-tenue);
+}
+.pgie .pg-co-nivel-datos dt {
+  color: var(--pg-gris);
+  font: 700 0.75rem/1.4 var(--pg-titulos);
+}
+.pgie .pg-co-nivel-datos dd {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+@media (max-width: 1000px) {
+  .pgie .pg-co-niveles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+  .pgie .pg-co-niveles::before {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .pgie .pg-co-niveles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Campos del Formato A11: dos columnas de definición. */
+.pgie .pg-co-campos-a11 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 20px 0 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-co-campos-a11 div {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.6fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--pg-borde);
+}
+.pgie .pg-co-campos-a11 dt {
+  color: var(--pg-marino);
+  font: 700 1rem/1.4 var(--pg-titulos);
+}
+.pgie .pg-co-campos-a11 dd {
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+@media (max-width: 860px) {
+  .pgie .pg-co-campos-a11 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 460px) {
+  .pgie .pg-co-campos-a11 div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+/* ---------- 7. Tabla 57 y Figura 21 ---------- */
+
+
+.pgie .pg-co-flujo-marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 28px 48px;
+  align-items: start;
+  margin-top: 16px;
+}
+.pgie .pg-co-flujo-lado {
+  padding-top: 8px;
+}
+.pgie .pg-co-flujo-lado > p:first-child {
+  margin-top: 0;
+}
+.pgie .pg-co-flujo-lado .pg-cita {
+  margin: 20px 0;
+}
+@media (max-width: 1100px) {
+  .pgie .pg-co-flujo-marco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pgie .pg-co-flujo-lado {
+    padding-top: 0;
+    max-width: 70ch;
+  }
+}
+
+.pgie .pg-co-flujo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-co-fl-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+  grid-template-areas:
+    'principal rama'
+    'conector .';
+  margin: 0;
+}
+.pgie .pg-cuerpo .pg-co-fl-fila {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.pgie .pg-co-fl-principal {
+  position: relative;
+  grid-area: principal;
+  display: grid;
+  place-items: center;
+}
+.pgie .pg-co-fl-principal > .pg-caja {
+  width: min(100%, 330px);
+  min-height: 52px;
+}
+/* Conector vertical con punta, entre paso y paso. */
+.pgie .pg-co-fl-fila::after,
+.pgie .pg-co-fl-sigue {
+  grid-area: conector;
+  justify-self: center;
+  width: 14px;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 30'%3E%3Cpath d='M7 1v26M2.5 22.5 7 27.5l4.5-5' fill='none' stroke='%23153651' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 30px no-repeat;
+}
+.pgie .pg-co-fl-fila::after {
+  content: '';
+}
+.pgie .pg-co-fl-fila:last-child::after,
+.pgie .pg-co-fl-fila.es-decision::after {
+  display: none;
+}
+.pgie .pg-co-fl-sigue {
+  position: relative;
+  height: 40px;
+  background-size: 14px 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 40'%3E%3Cpath d='M7 1v36M2.5 32.5 7 37.5l4.5-5' fill='none' stroke='%23153651' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.pgie .pg-co-fl-sigue .pg-co-fl-respuesta {
+  position: absolute;
+  left: 22px;
+  top: 6px;
+}
+
+.pgie .pg-caja.pg-co-fl-ovalo {
+  border-radius: 999px;
+  background: var(--pg-marino);
+}
+.pgie .pg-co-fl-principal > .pg-co-fl-ovalo {
+  width: min(100%, 290px);
+}
+.pgie .pg-co-fl-quien {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+.pgie .pg-caja-borde .pg-co-fl-quien {
+  color: var(--pg-gris);
+}
+
+/* La pregunta: rombo azul cielo con texto marino, como en el documento. */
+.pgie .pg-co-fl-rombo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 112px;
+  padding: 0 34px;
+  color: var(--pg-marino);
+  font: 700 0.875rem/1.3 var(--pg-lectura);
+  text-align: center;
+}
+.pgie .pg-co-fl-rombo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--pg-cielo);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.pgie .pg-co-fl-rombo > span {
+  position: relative;
+}
+/* Línea desde la punta derecha del rombo hasta la rama. */
+.pgie .es-decision .pg-co-fl-principal::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 100px);
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--pg-marino);
+}
+
+.pgie .pg-co-fl-rama {
+  grid-area: rama;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pgie .pg-co-fl-rama::before {
+  content: '';
+  flex: none;
+  order: 1;
+  width: 22px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h19M14.5 2.5 19.5 7l-5 4.5' fill='none' stroke='%23153651' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px 14px no-repeat;
+}
+.pgie .pg-co-fl-rama .pg-co-fl-respuesta {
+  order: 0;
+}
+.pgie .pg-co-fl-rama .pg-caja {
+  order: 2;
+  flex: 1;
+  min-height: 52px;
+}
+
+.pgie .pg-co-fl-respuesta {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--pg-marino-tenue);
+  color: var(--pg-marino);
+  font: 700 0.75rem/1.4 var(--pg-titulos);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .pgie .pg-co-fl-fila {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'principal'
+      'rama'
+      'conector';
+  }
+  .pgie .es-decision .pg-co-fl-principal::after {
+    display: none;
+  }
+  .pgie .pg-co-fl-rama {
+    margin: 10px 0 0;
+    padding: 12px;
+    border: 1.5px dashed #b9bec4;
+    border-radius: 10px;
+  }
+  .pgie .pg-co-fl-rama::before {
+    display: none;
+  }
+  .pgie .pg-co-fl-rama .pg-co-fl-respuesta {
+    order: 0;
+  }
+  .pgie .pg-co-fl-rama .pg-caja {
+    order: 1;
+  }
+}
+
+/* ---------- 8. Armar la cita y Tabla 58 ---------- */
+
+.pgie .pg-co-cita {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0;
+  margin-top: 28px;
+  border: 1px solid var(--pg-borde);
+  border-radius: 18px;
+  background: var(--pg-blanco);
+  overflow: hidden;
+}
+.pgie .pg-co-cita-campos {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+.pgie .pg-co-campo {
+  display: grid;
+  gap: 6px;
+}
+.pgie .pg-co-campo label {
+  color: var(--pg-marino);
+  font: 700 0.9375rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-co-campo input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1.5px solid #9aa1a8;
+  border-radius: 10px;
+  background: var(--pg-blanco);
+  color: var(--pg-texto);
+  font: 400 1rem/1.4 var(--pg-lectura);
+  box-sizing: border-box;
+}
+.pgie .pg-co-campo input:focus-visible,
+.pgie .pg-co-casilla input:focus-visible {
+  outline: 3px solid var(--pg-cielo);
+  outline-offset: 2px;
+  border-color: var(--pg-marino);
+}
+.pgie .pg-co-casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.pgie .pg-co-casilla input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--pg-marino);
+}
+
+.pgie .pg-co-cita-resultado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 28px;
+  background: var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-cuerpo .pg-co-cita-rotulo {
+  margin: 0;
+  color: var(--pg-lila);
+  font: 700 1rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-co-cita-texto {
+  margin: 0;
+  color: var(--pg-blanco);
+  font: 400 1.1875rem/1.6 var(--pg-lectura);
+  overflow-wrap: anywhere;
+}
+.pgie .pg-co-cita-hueco {
+  color: var(--pg-lila);
+  font-style: italic;
+}
+.pgie .pg-co-copiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 700 1rem/1.2 var(--pg-titulos);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.pgie .pg-co-copiar:hover {
+  background: var(--pg-lila-tenue);
+}
+.pgie .pg-co-copiar:focus-visible {
+  outline-color: var(--pg-cielo);
+}
+.pgie .pg-cuerpo .pg-co-cita-estado {
+  min-height: 1.5em;
+  margin: 0;
+  color: #dde5ee;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@media (max-width: 860px) {
+  .pgie .pg-co-cita {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pgie .pg-co-terminos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 0;
+}
+.pgie .pg-co-terminos div {
+  padding: 14px 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-co-terminos dt {
+  color: var(--pg-marino);
+  font: 700 1rem/1.35 var(--pg-titulos);
+}
+.pgie .pg-co-terminos dd {
+  margin: 4px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .pgie .pg-co-terminos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 9. Resultados sensibles ---------- */
+
+.pgie .pg-co-sirve {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 16px;
+}
+.pgie .pg-co-sirve-col {
+  padding: 20px 24px 22px;
+  border: 1px solid #cfe7f6;
+  border-radius: var(--pg-radio);
+  background: var(--pg-cielo-tenue);
+}
+.pgie .pg-co-sirve-col.es-no {
+  border-color: #ecd6ea;
+  background: var(--pg-magenta-tenue);
+}
+.pgie .pg-co-sirve-titulo {
+  margin: 0 0 12px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .es-no .pg-co-sirve-titulo {
+  color: var(--pg-magenta);
+}
+.pgie .pg-co-sirve ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-co-sirve li {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.pgie .pg-cuerpo .pg-co-sirve li {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .pgie .pg-co-sirve {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 10. Accesibilidad y satisfacción ---------- */
+
+.pgie .pg-co-cierre {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 64px;
+}
+.pgie .pg-co-cierre > div {
+  max-width: 62ch;
+}
+.pgie .pg-cuerpo .pg-co-cierre h3 {
+  margin-top: 0;
+}
+.pgie .pg-co-cierre > div + div {
+  padding-left: 64px;
+  margin-left: -64px;
+  border-left: 1px solid var(--pg-borde);
+}
+.pgie .pg-co-cierre .pg-co-pdf {
+  margin-top: 4px;
+}
+@media (max-width: 900px) {
+  .pgie .pg-co-cierre {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pgie .pg-co-cierre > div + div {
+    padding: 28px 0 0;
+    margin: 0;
+    border-left: 0;
+    border-top: 1px solid var(--pg-borde);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pgie .pg-co-chip,
+  .pgie .pg-co-pdf,
+  .pgie .pg-co-copiar {
+    transition: none;
+  }
+}
+
+/* Los cuatro principios llenan el ancho en una fila. */
+.pgie .pg-rejilla.pg-co-principios {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .pgie .pg-rejilla.pg-co-principios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .pgie .pg-rejilla.pg-co-principios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Productos: cuatro por fila en pantallas anchas. */
+@media (max-width: 1100px) {
+  .pgie .pg-co-productos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .pgie .pg-co-productos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* La fuente de las figuras, pequeña como en el resto del sistema (la regla de párrafos del cuerpo la agrandaba). */
+.pgie .pg-co-seccion .pg-figura-fuente {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Recordatorios al pie del panel de la cita. */
+.pgie .pg-cuerpo .pg-co-cita-recuerda {
+  margin: auto 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  color: #dde5ee;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.pgie .pg-co-cita-recuerda strong {
+  color: var(--pg-blanco);
+}
+
+/* ---------- Tanda de arreglos: duplas, condiciones, desplegables y celular ---------- */
+
+/* Los apartes y listas de la columna de la dupla, sin margen arriba para alinear con el texto. */
+.pgie .pg-dupla-texto > p:first-child {
+  margin-top: 0;
+}
+.pgie .pg-co-pasos {
+  margin-top: 0;
+}
+.pgie .pg-dupla-texto .pg-nota {
+  margin-top: 20px;
+}
+.pgie .pg-cuerpo .pg-dupla-texto .pg-co-enlaces-pdf {
+  margin-top: 20px;
+}
+.pgie .pg-co-restringido {
+  margin-top: 40px;
+}
+.pgie .pg-cuerpo .pg-co-restringido h3 {
+  margin-top: 0;
+}
+
+/* Las tres condiciones de los microdatos restringidos: lista numerada con nodos. */
+.pgie .pg-co-condiciones {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pg-co-cond;
+}
+.pgie .pg-co-condiciones > li {
+  position: relative;
+  margin: 0;
+  padding: 16px 20px 16px 64px;
+  border: 1px solid #cfe7f6;
+  border-radius: var(--pg-radio);
+  background: var(--pg-cielo-tenue);
+  counter-increment: pg-co-cond;
+}
+.pgie .pg-co-condiciones > li::before {
+  content: counter(pg-co-cond);
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 700 0.875rem/1 var(--pg-titulos);
+}
+.pgie .pg-co-condicion-titulo {
+  margin: 4px 0 4px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-co-condiciones p {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Texto dentro de los desplegables. */
+.pgie .pg-cuerpo .pg-co-desplegable-intro {
+  max-width: 70ch;
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pgie .pg-cuerpo .pg-co-terminos + .pg-co-desplegable-intro {
+  margin: 20px 0 0;
+}
+.pgie .pg-cuerpo .pg-co-cierre .pg-desplegable-cuerpo p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Tabla 57 dentro del desplegable: una ficha por tipo de cambio. */
+.pgie .pg-co-tabla-57 {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.pgie .pg-co-tabla-57 > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-co-tabla-57 dt {
+  color: var(--pg-marino);
+  font: 700 1rem/1.35 var(--pg-titulos);
+}
+.pgie .pg-co-tabla-57 dd {
+  margin: 4px 0 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-co-t57-rotulo {
+  margin-right: 6px;
+  color: var(--pg-gris);
+  font: 700 0.8125rem/1.5 var(--pg-titulos);
+}
+.pgie .pg-co-tabla-57 + .pg-co-fuente {
+  margin-top: 8px;
+}
+
+/* Las fichas de principios, con letra de lectura de 1rem. */
+.pgie .pg-cuerpo .pg-co-principios .pg-ficha p {
+  font-size: 1rem;
+}
+
+/* El cierre, más compacto. */
+.pgie .pg-co-cierre .pg-desplegable {
+  margin-top: 12px;
+}
+.pgie .pg-co-cierre .pg-co-enlaces-pdf {
+  margin-top: 16px;
+}
+
+/* Celular: el número va al lado del título para no gastar una fila. */
+@media (max-width: 560px) {
+  .pgie .pg-co-principios .pg-ficha {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 16px 18px;
+  }
+  .pgie .pg-co-principios .pg-ficha-num {
+    margin: 0;
+  }
+  .pgie .pg-co-principios .pg-ficha-titulo {
+    margin: 0;
+  }
+  .pgie .pg-cuerpo .pg-co-principios .pg-ficha p {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+  }
+  .pgie .pg-co-nivel {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    gap: 6px 12px;
+  }
+  .pgie .pg-co-nivel-num {
+    margin: 0;
+  }
+  .pgie .pg-co-nivel .pg-etiqueta {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .pgie .pg-co-nivel-datos {
+    grid-column: 1 / -1;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+  .pgie .pg-co-nivel-datos div {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .pgie .pg-co-niveles {
+    gap: 20px;
+  }
+  .pgie .pg-co-producto {
+    padding: 14px 0;
+  }
+  .pgie .pg-co-condiciones > li {
+    padding: 12px 16px 12px 58px;
+  }
+  .pgie .pg-co-pasos > li {
+    padding-bottom: 16px;
+  }
+  .pgie .pg-co-principios .pg-ficha {
+    padding: 14px 16px;
+  }
+  .pgie .pg-co-principios {
+    gap: 10px;
+  }
+  .pgie .pg-co-condiciones > li::before {
+    left: 14px;
+    top: 14px;
+  }
+}
+
+/* Campos de la cita en dos columnas cuando hay ancho. */
+@media (min-width: 1100px) {
+  .pgie .pg-co-cita-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+  .pgie .pg-co-cita-campos .pg-co-casilla {
+    grid-column: 1 / -1;
+  }
+}
+.pgie .pg-cuerpo .pg-co-aparte p:last-child {
+  margin-bottom: 0;
+}
+
+/* Celular: los públicos en una sola fila que se desliza. */
+@media (max-width: 560px) {
+  .pgie .pg-co-filtro-opciones {
+    flex-wrap: nowrap;
+    margin: 0 -24px;
+    padding: 4px 24px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pgie .pg-co-filtro-opciones::-webkit-scrollbar {
+    display: none;
+  }
+  .pgie .pg-co-chip {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* Celular: marcos y apartes con menos relleno, para que el texto no se parta en columnas estrechas. */
+@media (max-width: 560px) {
+  .pgie .pg-co-seccion .pg-figura {
+    padding: 18px 16px 16px;
+  }
+  .pgie .pg-co-filtro-opciones {
+    margin: 0 -16px;
+    padding: 4px 16px 8px;
+  }
+  .pgie .pg-co-aparte,
+  .pgie .pg-co-sirve-col {
+    padding: 18px 18px 20px;
+  }
+  .pgie .pg-co-sirve ul,
+  .pgie .pg-co-lista-chulos {
+    gap: 6px;
+  }
+  .pgie .pg-co-nivel-datos {
+    padding: 10px 12px;
+  }
+}

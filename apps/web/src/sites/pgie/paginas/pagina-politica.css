@@ -1,0 +1,801 @@
+/*
+ * Tema 2 — La política en breve. Todo bajo .pgie y con el prefijo pg-po-.
+ * Usa la paleta y las piezas de pgie.css; aquí solo va lo propio de la página:
+ * las tres condiciones de la declaración, la cadena de la Figura 1, las
+ * columnas por mecanismo (Tabla 20 y Figura 8), los principios, el filtro de la
+ * Tabla 21, la línea de metas de la Tabla 22 y la adopción.
+ */
+
+/* ---------- Comunes ---------- */
+
+.pgie .pg-po-fuente {
+  margin: 20px 0 0;
+  color: var(--pg-gris);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-po-fuente {
+  font-size: 0.875rem;
+  margin-bottom: 0;
+}
+.pgie .pg-po-fuente-enlace {
+  color: var(--pg-marino);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.pgie .pg-po-fuente-enlace:hover {
+  color: var(--pg-magenta);
+}
+.pgie .pg-cuerpo .pg-po-nota-corta {
+  max-width: 70ch;
+  margin: 20px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+}
+/* pgie.css da 1,0625 rem a todo párrafo del cuerpo; la fuente de las figuras vuelve a su tamaño. */
+.pgie .pg-po-seccion .pg-figura-fuente {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.pgie .pg-po-caja-noche {
+  background: var(--pg-noche);
+  color: var(--pg-blanco);
+}
+.pgie .pg-po-caja-sub {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  opacity: 0.92;
+}
+.pgie .pg-caja-cielo .pg-po-caja-sub {
+  opacity: 1;
+}
+
+/* Leyenda de las tres fases, a la derecha del texto de los lineamientos. */
+.pgie .pg-cuerpo .pg-po-fases-titulo {
+  margin: 0 0 12px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-po-fases {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-po-fases::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  right: calc((100% - 32px) / 3);
+  height: 2px;
+  background: var(--pg-cielo);
+}
+.pgie .pg-cuerpo .pg-po-fases li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding-top: 26px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.pgie .pg-po-fases li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  box-sizing: border-box;
+}
+.pgie .pg-po-fases li:last-child::before {
+  border-color: var(--pg-naranja);
+  background: var(--pg-naranja);
+}
+.pgie .pg-po-fases-num {
+  color: var(--pg-marino);
+  font: 800 1.0625rem/1.2 var(--pg-titulos);
+}
+.pgie .pg-po-fases-nombre {
+  color: var(--pg-texto);
+}
+.pgie .pg-po-fases-anios {
+  color: var(--pg-texto-suave);
+}
+
+/* Rótulo de tabla sin marco (la Tabla 21 ya trae el marco de la tabla). */
+.pgie .pg-po-rotulo {
+  margin: 32px 0 0;
+}
+.pgie .pg-po-rotulo .pg-figura-cabeza {
+  margin-bottom: 0;
+}
+
+/* ---------- 1. Declaración y sus tres condiciones ---------- */
+
+.pgie .pg-cuerpo .pg-po-tras-cita {
+  margin-top: 28px;
+}
+
+/* Las tres condiciones van a la derecha de la declaración, en columna, unidas por una órbita vertical. */
+.pgie .pg-po-condiciones-titulo {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--pg-marino);
+  font: 700 clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem) / 1.35 var(--pg-titulos);
+  text-wrap: balance;
+}
+.pgie .pg-po-cond-lista {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-po-cond-lista::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  bottom: 32px;
+  left: 27px;
+  width: 2px;
+  background: var(--pg-cielo);
+}
+.pgie .pg-po-cond {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 18px;
+  row-gap: 2px;
+}
+.pgie .pg-po-cond-nodo {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+}
+.pgie .pg-po-cond-icono {
+  width: 30px;
+  height: 30px;
+}
+.pgie .pg-po-cond-titulo {
+  align-self: end;
+  padding-top: 4px;
+  color: var(--pg-marino);
+  font: 700 1.125rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-po-cond-texto {
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.pgie .pg-cuerpo .pg-po-advierte {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  border-radius: var(--pg-radio);
+  background: var(--pg-naranja-tenue);
+  font-size: 1rem;
+}
+.pgie .pg-po-advierte strong {
+  color: #8a4200;
+}
+
+/* ---------- 2. Marco: términos y Figura 1 ---------- */
+
+.pgie .pg-po-terminos {
+  margin: 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-po-terminos > div {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--pg-borde);
+}
+.pgie .pg-po-terminos dt {
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-po-terminos dd {
+  margin: 6px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.pgie .pg-po-cadena {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-po-cadena > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pgie .pg-po-cadena .pg-caja {
+  width: min(100%, 440px);
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.pgie .pg-po-cadena .pg-po-caja-final {
+  width: min(100%, 480px);
+  padding: 10px 16px;
+}
+.pgie .pg-po-flecha {
+  display: block;
+  height: 16px;
+  margin: 2px 0;
+  color: var(--pg-gris);
+}
+.pgie .pg-po-cadena-tres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-po-cadena-tres li {
+  width: auto;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+@media (max-width: 420px) {
+  .pgie .pg-po-cadena-tres {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* ---------- 3. Objetivos por mecanismo (Tabla 20, Figura 8) ---------- */
+
+.pgie .pg-cuerpo .pg-po-obj-general {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  font-size: 1rem;
+}
+.pgie .pg-po-obj-columnas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  column-gap: 28px;
+}
+/* Subgrid: el mecanismo, la lista y «Lo que produce» quedan a la misma altura en las tres columnas. */
+.pgie .pg-po-obj-columna {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.pgie .pg-po-obj-mecanismo {
+  min-height: 72px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.pgie .pg-po-obj-lista {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-po-obj {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-po-obj-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 700 0.8125rem/1 var(--pg-titulos);
+  font-variant-numeric: tabular-nums;
+}
+.pgie .pg-cuerpo .pg-po-obj p {
+  margin: 0;
+}
+.pgie .pg-cuerpo .pg-po-obj-titulo {
+  color: var(--pg-marino);
+  font: 700 1rem/1.35 var(--pg-titulos);
+  text-wrap: pretty;
+}
+.pgie .pg-cuerpo .pg-po-obj-causa {
+  margin-top: 6px;
+  color: var(--pg-gris);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.pgie .pg-po-obj-causa > span:first-child {
+  color: var(--pg-magenta);
+  font-weight: 700;
+}
+.pgie .pg-po-obj-cap {
+  white-space: nowrap;
+}
+.pgie .pg-cuerpo .pg-po-obj-productos {
+  margin: 0;
+  padding-top: 16px;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-po-obj-productos > span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--pg-marino);
+  font: 700 0.875rem/1.3 var(--pg-titulos);
+}
+@media (max-width: 1023px) {
+  .pgie .pg-po-obj-columnas {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 32px;
+  }
+  .pgie .pg-po-obj-columna {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .pgie .pg-po-obj-mecanismo {
+    min-height: 0;
+  }
+}
+
+/* ---------- 4. Principios ---------- */
+
+.pgie .pg-po-principios {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 28px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-po-principio {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 16px;
+  align-content: start;
+  padding: 18px 0;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-po-principio-num {
+  grid-row: 1 / span 2;
+  color: var(--pg-gris-claro);
+  font: 800 2.4rem/0.9 var(--pg-titulos);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pgie .pg-po-principio-nombre {
+  margin: 2px 0 6px;
+  color: var(--pg-marino);
+  font: 700 1.125rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-po-principio-sentido {
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@media (min-width: 1181px) {
+  .pgie .pg-po-principio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pgie .pg-po-principio-num {
+    grid-row: auto;
+    margin-bottom: 10px;
+  }
+  .pgie .pg-po-principio-nombre {
+    min-height: 2.6em;
+  }
+}
+@media (max-width: 1180px) {
+  .pgie .pg-po-principios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .pgie .pg-po-principios {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .pgie .pg-po-principio {
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 14px 0;
+  }
+  .pgie .pg-po-principio-num {
+    font-size: 1.9rem;
+  }
+}
+
+/* ---------- 5. Lineamientos (Tabla 21) ---------- */
+
+.pgie .pg-po-lin-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.pgie .pg-po-lin-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pg-blanco);
+  box-shadow: inset 0 0 0 1.5px var(--pg-marino);
+  color: var(--pg-marino);
+  font: 700 0.95rem/1.2 var(--pg-titulos);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pgie .pg-po-lin-boton:hover {
+  background: var(--pg-marino-tenue);
+}
+.pgie .pg-po-lin-boton[aria-pressed='true'] {
+  background: var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-po-lin-cuenta {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--pg-marino-tenue);
+  color: var(--pg-marino);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.pgie .pg-po-lin-boton[aria-pressed='true'] .pg-po-lin-cuenta {
+  background: var(--pg-cielo);
+  color: var(--pg-marino);
+}
+.pgie .pg-cuerpo .pg-po-lin-resumen {
+  margin: 16px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+}
+.pgie .pg-po-lin-marco {
+  margin-top: 14px;
+}
+.pgie .pg-po-lin-tabla tbody th.pg-po-lin-texto {
+  color: var(--pg-texto);
+  font-weight: 400;
+  min-width: 26ch;
+}
+.pgie .pg-po-lin-grupo {
+  color: var(--pg-marino);
+  font-family: var(--pg-titulos);
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.pgie .pg-po-lin-fase {
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .pgie .pg-po-lin-boton {
+    padding-left: 14px;
+    font-size: 0.875rem;
+  }
+  .pgie .pg-po-lin-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .pgie .pg-po-lin-tabla,
+  .pgie .pg-po-lin-tabla tbody {
+    display: block;
+  }
+  .pgie .pg-po-lin-tabla tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--pg-marino-tenue);
+  }
+  .pgie .pg-po-lin-tabla tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .pgie .pg-po-lin .pg-po-lin-tabla :is(th, td) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .pgie .pg-po-lin-tabla tbody th.pg-po-lin-texto {
+    order: -1;
+    flex: 1 0 100%;
+    min-width: 0;
+    font-size: 1rem;
+  }
+  .pgie .pg-po-lin .pg-po-lin-tabla td.pg-po-lin-fase {
+    display: flex;
+    align-items: center;
+  }
+  .pgie .pg-po-lin .pg-po-lin-grupo {
+    align-self: center;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- 6. Alcance ---------- */
+
+.pgie .pg-po-alcance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 28px;
+  border-top: 2px solid var(--pg-marino);
+}
+.pgie .pg-po-alcance-parte {
+  padding: 22px 28px 24px;
+}
+.pgie .pg-po-alcance-parte:first-child {
+  padding-left: 0;
+}
+.pgie .pg-po-alcance-parte + .pg-po-alcance-parte {
+  border-left: 1px solid var(--pg-borde);
+}
+.pgie .pg-po-alcance-titulo {
+  margin: 0 0 12px;
+  color: var(--pg-marino);
+  font: 700 1.125rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-po-alcance-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-po-alcance-lista li {
+  position: relative;
+  margin: 0;
+  padding: 7px 0 7px 22px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.pgie .pg-po-alcance-lista li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.95em;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.pgie .pg-po-alcance-lista-no li::before {
+  top: 1.05em;
+  width: 10px;
+  height: 2px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--pg-magenta);
+}
+@media (max-width: 1023px) {
+  .pgie .pg-po-alcance {
+    grid-template-columns: 1fr;
+  }
+  .pgie .pg-po-alcance-parte,
+  .pgie .pg-po-alcance-parte:first-child {
+    padding: 20px 0;
+  }
+  .pgie .pg-po-alcance-parte + .pg-po-alcance-parte {
+    border-left: 0;
+    border-top: 1px solid var(--pg-borde);
+  }
+}
+
+/* ---------- 7. Metas (Tabla 22) ---------- */
+
+.pgie .pg-po-metas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-po-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+  gap: 20px 36px;
+  padding: 24px 0;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-po-meta:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+.pgie .pg-po-meta:last-child {
+  padding-bottom: 4px;
+}
+.pgie .pg-po-meta-cabeza {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.pgie .pg-po-meta-objetivo {
+  margin: 3px 0 6px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-po-meta-indicador {
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.pgie .pg-po-meta-indicador > span {
+  color: var(--pg-marino);
+  font-weight: 700;
+}
+.pgie .pg-po-meta-anios {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-po-meta-anios::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  right: calc((100% - 40px) / 3);
+  height: 2px;
+  background: var(--pg-cielo);
+}
+.pgie .pg-cuerpo .pg-po-meta-anios li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-top: 28px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.pgie .pg-po-meta-anios li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  box-sizing: border-box;
+}
+.pgie .pg-po-meta-anios li:last-child::before {
+  border-color: var(--pg-naranja);
+  background: var(--pg-naranja);
+}
+.pgie .pg-po-meta-anio {
+  color: var(--pg-marino);
+  font: 800 1.0625rem/1 var(--pg-titulos);
+  font-variant-numeric: tabular-nums;
+}
+.pgie .pg-po-meta-valor {
+  color: var(--pg-texto);
+}
+@media (max-width: 960px) {
+  .pgie .pg-po-meta {
+    grid-template-columns: 1fr;
+  }
+  .pgie .pg-po-meta-anios {
+    margin-left: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .pgie .pg-po-meta-anios {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-left: 7px;
+  }
+  .pgie .pg-po-meta-anios::before {
+    top: 8px;
+    bottom: 12px;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .pgie .pg-cuerpo .pg-po-meta-anios li {
+    padding: 0 0 0 30px;
+  }
+}
+
+/* ---------- 8. Adopción y divulgación ---------- */
+
+.pgie .pg-po-adopcion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.pgie .pg-cuerpo .pg-po-adopcion-pasos p {
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+}
+.pgie .pg-po-divulga {
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--pg-marino-tenue);
+}
+.pgie .pg-po-divulga-titulo {
+  margin: 0 0 6px;
+  color: var(--pg-marino);
+  font: 700 1.1875rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-po-divulga-nivel {
+  padding: 14px 0;
+  border-bottom: 1px solid #cdd7e1;
+}
+.pgie .pg-cuerpo .pg-po-divulga-nivel p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pgie .pg-cuerpo .pg-po-divulga-nivel .pg-po-divulga-rotulo {
+  margin-bottom: 4px;
+  color: var(--pg-magenta);
+  font: 700 1rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-po-divulga-revision {
+  margin: 14px 0 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.pgie .pg-po-cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  margin-top: 48px;
+}
+.pgie .pg-po-cierre-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+@media (max-width: 960px) {
+  .pgie .pg-po-adopcion {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

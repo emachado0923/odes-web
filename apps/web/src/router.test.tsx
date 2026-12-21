@@ -314,3 +314,43 @@ describe('rama /pertinencia', () => {
     expect(recargaElDocumento(volver)).toBe(false)
   })
 })
+
+describe('rama /pgie', () => {
+  it('"/" enlaza la política de información estadística con recarga completa', async () => {
+    renderizarEn('/')
+
+    const pgie = await screen.findByRole('link', { name: 'Política de información estadística' })
+    expect(pgie).toHaveAttribute('href', '/pgie')
+    expect(
+      screen.getByText('Las reglas con las que Sapiencia produce, protege y difunde sus cifras, explicadas para la ciudadanía.'),
+    ).toBeInTheDocument()
+    expect(recargaElDocumento(pgie)).toBe(true)
+  })
+
+  it('"/pgie" carga la rama diferida con la cabecera y el pie oficiales de sapiencia.gov.co', async () => {
+    renderizarEn('/pgie')
+
+    // Mientras baja el chunk se ve el indicador neutral (HydrateFallback).
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Política de Gestión de la Información Estadística' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(document.title).toBe('Política de Gestión de la Información Estadística · Observatorio de Sapiencia')
+    expect(screen.getByRole('banner')).toHaveTextContent('Nosotros')
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Fecha última actualización')
+  })
+
+  it('"/pgie/x" muestra el 404 propio de la rama, no el global', async () => {
+    renderizarEn('/pgie/x')
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Esta página no existe dentro de la política' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('La dirección que buscas no existe o cambió de lugar.')).not.toBeInTheDocument()
+    const portada = screen.getByRole('link', { name: 'portada de la política' })
+    expect(portada).toHaveAttribute('href', '/pgie')
+    // Volver a la portada no sale de la rama: navegación interna.
+    expect(recargaElDocumento(portada)).toBe(false)
+  })
+})

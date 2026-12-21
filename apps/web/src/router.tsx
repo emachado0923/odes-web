@@ -17,6 +17,8 @@
  *              equipo por persona y panel del líder con clave.
  *   /componentes/*  Catálogo de bloques para WordPress (chunk diferido): vista
  *              previa y descarga del HTML, el CSS, el script y el bloque.
+ *   /pgie/*    Política de Gestión de la Información Estadística (chunk
+ *              diferido): portada, ocho páginas por tema y el documento.
  *   *          404 global.
  *
  * /principal no está aquí: es una página de HTML puro (el bloque de
@@ -107,6 +109,13 @@ export const rutas: RouteObject[] = [
         HydrateFallback: CargaRama,
         ErrorBoundary: ErrorRama,
         lazy: async () => ({ Component: (await import('./sites/componentes/ComponentesSitio')).default }),
+      },
+      {
+        id: 'pgie',
+        path: 'pgie/*',
+        HydrateFallback: CargaRama,
+        ErrorBoundary: ErrorRama,
+        lazy: async () => ({ Component: (await import('./sites/pgie/PgieSitio')).default }),
       },
       { path: '*', Component: NoEncontrado },
     ],

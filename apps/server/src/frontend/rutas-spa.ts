@@ -11,6 +11,7 @@ export const SITIOS_SPA = [
   'pertinencia',
   'crm',
   'componentes',
+  'pgie',
 ] as const;
 
 const PATRON_RUTA_SPA = new RegExp(
@@ -21,8 +22,8 @@ const PATRON_RUTA_SPA = new RegExp(
 
 /**
  * "/", "/sivu[/…]", "/odes[/…]", "/repositorio[/…]", "/tableros[/…]",
- * "/pai[/…]", "/pertinencia[/…]", "/crm[/…]" y "/componentes[/…]" (pathname,
- * sin query).
+ * "/pai[/…]", "/pertinencia[/…]", "/crm[/…]", "/componentes[/…]" y
+ * "/pgie[/…]" (pathname, sin query).
  */
 export function esRutaDelFrontend(ruta: string): boolean {
   return PATRON_RUTA_SPA.test(ruta);

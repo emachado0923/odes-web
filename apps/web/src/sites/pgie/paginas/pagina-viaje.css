@@ -1,0 +1,898 @@
+/*
+ * Tema 4, «El viaje de un dato». Todo bajo .pgie y con el prefijo pg-vi-.
+ * La pieza principal es la órbita de las siete etapas (Figura 2): nodos sobre
+ * un arco azul cielo, como las órbitas del logo; la etapa elegida lleva el
+ * punto naranja y las anteriores quedan rellenas.
+ */
+
+/* ---------- Textos sueltos ---------- */
+
+.pgie .pg-cuerpo .pg-vi-fuente {
+  margin: 14px 0 0;
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-vi-tras {
+  margin-top: 24px;
+}
+.pgie .pg-cuerpo .pg-vi-despues {
+  margin: 24px 0 0;
+}
+.pgie .pg-vi-subtitulo {
+  margin: 48px 0 16px;
+  color: var(--pg-marino);
+  font: 700 1.1875rem/1.3 var(--pg-titulos);
+  text-wrap: balance;
+}
+
+/* ---------- 1. El dato nace ---------- */
+
+.pgie .pg-cuerpo .pg-vi-subtitulo-alto {
+  margin-top: 0;
+}
+
+/* Recorrido del beneficiario: nodos huecos sobre una línea vertical azul cielo. */
+.pgie .pg-vi-tramites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-vi-tramites li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 14px 32px;
+  color: var(--pg-marino);
+  font: 700 1rem/1.35 var(--pg-titulos);
+}
+.pgie .pg-vi-tramites li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  box-sizing: border-box;
+}
+.pgie .pg-vi-tramites li::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: -10px;
+  width: 2px;
+  background: var(--pg-cielo);
+}
+.pgie .pg-cuerpo .pg-vi-tramites li:last-child {
+  padding-bottom: 0;
+}
+.pgie .pg-vi-tramites li:last-child::after {
+  display: none;
+}
+.pgie .pg-vi-tramites li:first-child::before {
+  border-color: var(--pg-naranja);
+  background: var(--pg-naranja);
+}
+
+.pgie .pg-cuerpo .pg-vi-otros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  font-size: 1rem;
+}
+.pgie .pg-vi-otros-rotulo {
+  flex-basis: 100%;
+  color: var(--pg-texto);
+}
+.pgie .pg-vi-otros .pg-etiqueta {
+  font-size: 0.875rem;
+  white-space: normal;
+}
+
+/* ---------- 2. La órbita de las siete etapas (Figura 2) ---------- */
+
+.pgie .pg-cuerpo .pg-vi-ciclo-ayuda {
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+}
+.pgie .pg-vi-orbita {
+  position: relative;
+  height: 200px;
+  margin: 6px 12px 0;
+}
+.pgie .pg-vi-orbita-trazo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pgie .pg-vi-orbita-trazo path {
+  fill: none;
+  stroke: var(--pg-cielo);
+  stroke-width: 2;
+}
+.pgie .pg-vi-etapas {
+  position: absolute;
+  inset: 0;
+}
+.pgie .pg-vi-etapa {
+  position: absolute;
+  left: var(--pg-vi-x);
+  top: var(--pg-vi-y);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 132px;
+  margin: -21px 0 0 -66px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pg-marino);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pgie .pg-vi-nodo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 700 0.9375rem/1 var(--pg-titulos);
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  transition:
+    transform 0.25s var(--pg-curva-salida),
+    background-color 0.2s,
+    color 0.2s;
+}
+.pgie .pg-vi-etapa-nombre {
+  font: 700 0.9375rem/1.25 var(--pg-titulos);
+  text-align: center;
+  text-wrap: balance;
+}
+.pgie .pg-vi-etapa:hover .pg-vi-nodo {
+  transform: scale(1.08);
+}
+.pgie .pg-vi-etapa:hover .pg-vi-etapa-nombre {
+  color: var(--pg-magenta);
+}
+.pgie .pg-vi-etapa.es-recorrida .pg-vi-nodo {
+  background: var(--pg-marino-tenue);
+}
+.pgie .pg-vi-etapa.es-actual .pg-vi-nodo {
+  background: var(--pg-marino);
+  color: var(--pg-blanco);
+  box-shadow: 0 0 0 6px rgb(233 113 5 / 0.2);
+}
+/* El dato: el punto naranja que acompaña a la etapa elegida. */
+.pgie .pg-vi-etapa.es-actual .pg-vi-nodo::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--pg-blanco);
+  border-radius: 50%;
+  background: var(--pg-naranja);
+}
+.pgie .pg-vi-etapa.es-actual .pg-vi-etapa-nombre {
+  color: var(--pg-magenta);
+}
+.pgie .pg-vi-etapa:focus-visible {
+  outline: none;
+}
+.pgie .pg-vi-etapa:focus-visible .pg-vi-nodo {
+  outline: 3px solid var(--pg-cielo);
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgie .pg-vi-nodo {
+    transition: none;
+  }
+  .pgie .pg-vi-etapa:hover .pg-vi-nodo {
+    transform: none;
+  }
+}
+
+/* Panel de la etapa: la fila «etapa — — rol» de la figura del documento y, debajo, el detalle. */
+.pgie .pg-vi-panel {
+  margin-top: 8px;
+  padding-top: 26px;
+  border-top: 1px solid var(--pg-borde);
+}
+.pgie .pg-vi-panel:focus-visible {
+  outline-offset: 6px;
+}
+.pgie .pg-vi-par {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) 56px minmax(0, 1.5fr);
+  align-items: stretch;
+}
+.pgie .pg-vi-par .pg-caja {
+  margin: 0;
+  min-height: 56px;
+  padding: 12px 18px;
+  font-size: 1.0625rem;
+}
+.pgie .pg-vi-par-etapa {
+  font-family: var(--pg-titulos);
+}
+.pgie .pg-cuerpo .pg-vi-par-rol {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--pg-marino);
+}
+.pgie .pg-vi-par-guion {
+  align-self: center;
+  height: 0;
+  margin: 0 8px;
+  border-top: 2px dashed #8b9198;
+}
+.pgie .pg-vi-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin: 28px 0 0;
+}
+.pgie .pg-vi-datos dt {
+  margin: 0 0 6px;
+  color: var(--pg-marino);
+  font: 700 1rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-vi-datos dd {
+  margin: 0;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pgie .pg-vi-seccion {
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.pgie .pg-vi-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-cuerpo .pg-vi-fases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--pg-texto-suave);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.pgie .pg-vi-mover {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pgie .pg-vi-mover-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pg-blanco);
+  box-shadow: inset 0 0 0 1.5px var(--pg-marino);
+  color: var(--pg-marino);
+  font: 700 1rem/1.2 var(--pg-titulos);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.pgie .pg-vi-mover-boton:hover:not(:disabled) {
+  background: var(--pg-marino-tenue);
+}
+.pgie .pg-vi-mover-boton:disabled {
+  box-shadow: inset 0 0 0 1.5px var(--pg-borde);
+  color: var(--pg-gris);
+  cursor: default;
+}
+
+@media (max-width: 1100px) {
+  .pgie .pg-vi-orbita {
+    height: 150px;
+  }
+  .pgie .pg-vi-etapa {
+    width: 48px;
+    margin: -24px 0 0 -24px;
+    padding: 3px;
+  }
+  .pgie .pg-vi-etapa-nombre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .pgie .pg-vi-datos {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+@media (max-width: 720px) {
+  .pgie .pg-vi-orbita {
+    height: 118px;
+    margin: 4px 4px 0;
+  }
+  .pgie .pg-vi-nodo {
+    width: 36px;
+    height: 36px;
+    font-size: 0.875rem;
+  }
+  .pgie .pg-vi-etapa {
+    width: 44px;
+    margin: -22px 0 0 -22px;
+    padding: 4px;
+  }
+  .pgie .pg-vi-par {
+    grid-template-columns: 1fr;
+  }
+  .pgie .pg-vi-par-guion {
+    justify-self: center;
+    width: 0;
+    height: 18px;
+    margin: 0;
+    border-top: 0;
+    border-left: 2px dashed #8b9198;
+  }
+  .pgie .pg-vi-mover {
+    width: 100%;
+  }
+  .pgie .pg-vi-mover-boton {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 12px;
+  }
+}
+
+/* ---------- 3. Dos caminos para un error ---------- */
+
+.pgie .pg-vi-caminos {
+  display: grid;
+  gap: 16px;
+}
+.pgie .pg-vi-camino {
+  padding: 22px 26px 24px;
+  border: 1px solid var(--pg-borde);
+  border-radius: var(--pg-radio);
+  background: var(--pg-blanco);
+}
+.pgie .pg-vi-camino.es-bueno {
+  border-color: var(--pg-marino);
+  background: var(--pg-marino);
+}
+.pgie .pg-vi-camino-titulo {
+  margin: 0 0 18px;
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+  text-wrap: balance;
+}
+.pgie .pg-vi-camino.es-bueno .pg-vi-camino-titulo {
+  color: var(--pg-blanco);
+}
+.pgie .pg-vi-camino-pasos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pg-vi-camino;
+}
+.pgie .pg-cuerpo .pg-vi-camino-pasos li {
+  position: relative;
+  margin: 0;
+  padding: 2px 0 16px 42px;
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  counter-increment: pg-vi-camino;
+}
+.pgie .pg-vi-camino-pasos li:last-child {
+  padding-bottom: 0;
+}
+.pgie .pg-vi-camino-pasos li::before {
+  content: counter(pg-vi-camino);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--pg-marino);
+  border-radius: 50%;
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  font: 700 0.75rem/1 var(--pg-titulos);
+  box-sizing: border-box;
+}
+.pgie .pg-vi-camino-pasos li::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--pg-cielo);
+}
+.pgie .pg-vi-camino-pasos li:last-child::after {
+  display: none;
+}
+.pgie .pg-cuerpo .pg-vi-camino-pasos li.es-alerta {
+  color: var(--pg-marino);
+  font-weight: 700;
+}
+.pgie .pg-vi-camino-pasos li.es-alerta::before {
+  border-color: var(--pg-naranja);
+  background: var(--pg-naranja-tenue);
+  color: #a64f00;
+}
+.pgie .pg-cuerpo .pg-vi-camino.es-bueno li {
+  color: #dde5ee;
+}
+.pgie .pg-cuerpo .pg-vi-camino.es-bueno li.es-logro {
+  color: var(--pg-blanco);
+  font-weight: 700;
+}
+.pgie .pg-vi-camino.es-bueno li::before {
+  border-color: var(--pg-blanco);
+  background: var(--pg-marino);
+  color: var(--pg-blanco);
+}
+.pgie .pg-vi-camino.es-bueno li.es-logro::before {
+  background: var(--pg-blanco);
+  color: var(--pg-marino);
+  box-shadow: 0 0 0 4px rgb(233 113 5 / 0.55);
+}
+
+/* ---------- 4. Variables mínimas (Tabla 35) ---------- */
+
+.pgie .pg-vi-variables {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-vi-variables li {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 14px 0 12px;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-vi-variable-nombre {
+  color: var(--pg-marino);
+  font: 700 1rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-vi-variable-que {
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.pgie .pg-vi-variable-ref {
+  color: var(--pg-gris);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* ---------- 5. Fases del proceso (Figura 14) y niveles (Tabla 40) ---------- */
+
+.pgie .pg-vi-fases-lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-vi-fase {
+  display: grid;
+  grid-template-rows: minmax(64px, auto) 18px minmax(64px, auto);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.pgie .pg-vi-fase .pg-caja {
+  position: relative;
+  font-size: 1rem;
+}
+.pgie .pg-vi-fase-hilo {
+  justify-self: center;
+  width: 1.5px;
+  background: #8b9198;
+}
+/* Flecha de una fase a la siguiente dentro de la fila. */
+.pgie .pg-vi-fase:not(:nth-child(4n)) .pg-vi-fase-caja::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 36px;
+  height: 1.5px;
+  background: #8b9198;
+}
+.pgie .pg-vi-fase:not(:nth-child(4n)) .pg-vi-fase-caja::before {
+  content: '';
+  position: absolute;
+  left: calc(100% + 30px);
+  top: calc(50% - 4px);
+  border: 4.5px solid transparent;
+  border-left: 6px solid #6b7178;
+  border-right: 0;
+}
+@media (max-width: 1100px) {
+  .pgie .pg-vi-fases-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pgie .pg-vi-fase:nth-child(4n + 2) .pg-vi-fase-caja::after,
+  .pgie .pg-vi-fase:nth-child(4n + 2) .pg-vi-fase-caja::before {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .pgie .pg-vi-fases-lista {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .pgie .pg-vi-fase .pg-vi-fase-caja::after,
+  .pgie .pg-vi-fase .pg-vi-fase-caja::before {
+    display: none;
+  }
+  /* En el celular cada fase va en una fila: la fase a la izquierda y su producto a la derecha. */
+  .pgie .pg-vi-fases-lista {
+    gap: 12px;
+  }
+  .pgie .pg-cuerpo .pg-vi-fase {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .pgie .pg-vi-fase-hilo {
+    align-self: center;
+    width: 100%;
+    height: 1.5px;
+  }
+}
+
+.pgie .pg-vi-niveles {
+  min-width: 520px;
+}
+.pgie .pg-vi-niveles tbody th {
+  white-space: nowrap;
+  font-family: var(--pg-titulos);
+}
+/* Tres puntos: cuántos niveles de exigencia suma cada uno. */
+.pgie .pg-vi-nivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.pgie .pg-vi-nivel::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 24px;
+  border-radius: 50%;
+  background: var(--pg-marino);
+  box-shadow:
+    12px 0 0 var(--pg-vi-p2, var(--pg-borde)),
+    24px 0 0 var(--pg-vi-p3, var(--pg-borde));
+}
+.pgie .pg-vi-nivel.es-n2 {
+  --pg-vi-p2: var(--pg-marino);
+}
+.pgie .pg-vi-nivel.es-n3 {
+  --pg-vi-p2: var(--pg-marino);
+  --pg-vi-p3: var(--pg-naranja);
+}
+
+/* ---------- 6. Revisión previa (Tabla 44 y Figura 17) ---------- */
+
+.pgie .pg-cuerpo .pg-desplegable .pg-vi-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 0 40px;
+}
+.pgie .pg-cuerpo .pg-desplegable .pg-vi-lista li,
+.pgie .pg-cuerpo .pg-desplegable .pg-vi-lista li:first-child,
+.pgie .pg-cuerpo .pg-desplegable .pg-vi-lista li:last-child {
+  padding: 12px 0;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-vi-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-vi-lista li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 2px 14px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--pg-marino-tenue);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-vi-lista li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.pgie .pg-cuerpo .pg-vi-lista li:last-child {
+  padding-bottom: 0;
+}
+.pgie .pg-vi-check {
+  grid-row: 1 / 3;
+  margin-top: 1px;
+}
+.pgie .pg-vi-check circle {
+  fill: none;
+  stroke: var(--pg-cielo);
+  stroke-width: 1.8;
+}
+.pgie .pg-vi-check path {
+  fill: none;
+  stroke: var(--pg-marino);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pgie .pg-vi-lista li.es-final .pg-vi-check circle {
+  fill: var(--pg-naranja-tenue);
+  stroke: var(--pg-naranja);
+}
+.pgie .pg-vi-lista-aspecto {
+  color: var(--pg-marino);
+  font: 700 1rem/1.35 var(--pg-titulos);
+}
+.pgie .pg-vi-lista li.es-final .pg-vi-lista-aspecto {
+  color: var(--pg-magenta);
+}
+.pgie .pg-vi-lista-pregunta {
+  color: var(--pg-texto-suave);
+}
+
+/* Flujograma: cajas en columna unidas por flechas; al final, dos ramas. */
+.pgie .pg-vi-flujo ol {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-vi-flujo li {
+  position: relative;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.pgie .pg-vi-flujo ol > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1.5px;
+  height: 16px;
+  background: #8b9198;
+}
+.pgie .pg-vi-flujo ol > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 4px);
+  top: calc(100% + 15px);
+  border: 4.5px solid transparent;
+  border-top: 6px solid #6b7178;
+  border-bottom: 0;
+}
+.pgie .pg-vi-flujo-inicio {
+  border-radius: 999px;
+}
+.pgie .pg-cuerpo .pg-vi-flujo .pg-vi-flujo-pregunta {
+  border-radius: 999px;
+  font-size: 1rem;
+}
+.pgie .pg-vi-flujo-tramo > li:last-child::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1.5px;
+  height: 12px;
+  background: #8b9198;
+}
+.pgie .pg-vi-flujo-ramas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 14px;
+}
+.pgie .pg-vi-flujo-ramas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 12px;
+  border: 1.5px solid #8b9198;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+.pgie .pg-vi-flujo-rama {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.pgie .pg-vi-flujo-rama ol {
+  width: 100%;
+}
+
+/* La fuente de las figuras: el tamaño pequeño del sistema dentro del cuerpo de la página. */
+.pgie .pg-vi-fuente-fig {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.pgie .pg-cuerpo .pg-vi-variables li {
+  align-content: start;
+}
+.pgie .pg-vi-fuente-fig {
+  padding-top: 6px;
+}
+@media (max-width: 720px) {
+  .pgie .pg-vi-orbita {
+    margin-top: 18px;
+  }
+}
+
+/* Tabla 40 en el celular: cada nivel en bloque, con el rótulo de cada dato. */
+@media (max-width: 640px) {
+  .pgie .pg-vi-niveles {
+    min-width: 0;
+  }
+  .pgie .pg-vi-niveles thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .pgie .pg-vi-niveles :is(tbody, tr, th, td) {
+    display: block;
+    width: auto;
+  }
+  .pgie .pg-vi-niveles tbody th {
+    padding-bottom: 4px;
+    border-bottom: 0;
+  }
+  .pgie .pg-vi-niveles td {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-bottom: 0;
+  }
+  .pgie .pg-vi-niveles td:last-child {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--pg-marino-tenue);
+  }
+  .pgie .pg-vi-niveles tbody tr:last-child td:last-child {
+    border-bottom: 0;
+  }
+  .pgie .pg-vi-niveles td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    color: var(--pg-marino);
+    font: 700 0.8125rem/1.4 var(--pg-titulos);
+  }
+}
+.pgie .pg-vi-flujo-rama {
+  align-content: start;
+}
+.pgie .pg-vi-fuente-fig {
+  padding-top: 16px;
+}
+
+/* Entre 1000 y 1100 px todavía caben los nombres de las etapas, en letra menor. */
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .pgie .pg-vi-orbita {
+    height: 190px;
+  }
+  .pgie .pg-vi-etapa {
+    width: 120px;
+    margin: -21px 0 0 -60px;
+    padding: 0;
+  }
+  .pgie .pg-vi-etapa-nombre {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Tabla 35 en corto: los catorce nombres, como etiquetas que se acomodan solas. */
+.pgie .pg-vi-variables-nombres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-vi-variables-nombres li {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--pg-marino-tenue);
+  color: var(--pg-marino);
+  font: 700 0.9375rem/1.3 var(--pg-titulos);
+}
+
+/* Tabla 40 en corto: a qué operaciones aplica cada nivel. */
+.pgie .pg-dupla.pg-vi-niveles-dupla {
+  margin-top: 48px;
+}
+.pgie .pg-vi-niveles-corto {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pgie .pg-cuerpo .pg-vi-niveles-corto li {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--pg-marino-tenue);
+}
+.pgie .pg-cuerpo .pg-vi-niveles-corto li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.pgie .pg-vi-niveles-corto .pg-vi-nivel {
+  color: var(--pg-marino);
+  font: 700 1.0625rem/1.3 var(--pg-titulos);
+}
+.pgie .pg-vi-niveles-aplica {
+  color: var(--pg-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pgie .pg-desplegable .pg-tabla-marco {
+  margin-top: 0;
+}
+.pgie .pg-dupla-figura .pg-figura {
+  margin-top: 0;
+}
