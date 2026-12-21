@@ -380,6 +380,9 @@
 }
 /* El botón fijo de accesibilidad de la cabecera oficial ocupa el borde izquierdo en pantallas angostas. */
 @media (max-width: 767px) {
+  .pgie .pg-nav-lista {
+    padding-left: calc(var(--pg-margen) + 44px);
+  }
   .pgie .pg-migas {
     padding-top: 14px;
   }
