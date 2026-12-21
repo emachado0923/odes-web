@@ -1,0 +1,18 @@
+/* BOTON CONOCE MAS (OdeS), version 5: Destino. Todo va bajo #odes-conoce-mas-5 para no tocar el tema. */
+#odes-conoce-mas-5{--odes-cm-marino:#163854;--odes-cm-naranja:#d94c19;--odes-cm-fuente:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px;font-family:var(--odes-cm-fuente);font-size:1rem;line-height:1.2;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#odes-conoce-mas-5 *,#odes-conoce-mas-5 *::before,#odes-conoce-mas-5 *::after{box-sizing:border-box}
+#odes-conoce-mas-5 svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* El CSS personalizado del sitio agranda y sombrea los enlaces: aqui se anula y se pone el estilo del boton en todos sus estados */
+#odes-conoce-mas-5 a,#odes-conoce-mas-5 a:hover,#odes-conoce-mas-5 a:focus,#odes-conoce-mas-5 a:active,#odes-conoce-mas-5 a:visited{text-decoration:none;box-shadow:none;transform:none}
+#odes-conoce-mas-5 a.odes-cm__boton,#odes-conoce-mas-5 a.odes-cm__boton:hover,#odes-conoce-mas-5 a.odes-cm__boton:focus,#odes-conoce-mas-5 a.odes-cm__boton:active,#odes-conoce-mas-5 a.odes-cm__boton:visited{display:inline-flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;border:1.5px solid #c8d9e6;border-radius:16px;background:#eef5fa;color:var(--odes-cm-marino);text-align:left;box-shadow:0 8px 20px -14px rgba(22,56,84,.5);transition:border-color .25s ease,background-color .25s ease}
+#odes-conoce-mas-5 a.odes-cm__boton:hover{border-color:var(--odes-cm-marino);background:#e4eef6}
+#odes-conoce-mas-5 .odes-cm__icono{display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--odes-cm-marino);color:#fff}
+#odes-conoce-mas-5 .odes-cm__icono svg{width:22px;height:22px;stroke-width:2}
+#odes-conoce-mas-5 .odes-cm__textos{display:flex;flex-direction:column;gap:3px;padding-right:6px}
+#odes-conoce-mas-5 .odes-cm__accion{font-size:1.0625rem;font-weight:700}
+#odes-conoce-mas-5 .odes-cm__destino{font-size:.875rem;font-weight:400;color:#3b5a71}
+#odes-conoce-mas-5 .odes-cm__flecha{display:flex;flex:none;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--odes-cm-naranja);border-radius:50%;color:var(--odes-cm-naranja);transition:background-color .25s ease,color .25s ease}
+#odes-conoce-mas-5 .odes-cm__flecha svg{width:18px;height:18px;stroke-width:2.6}
+#odes-conoce-mas-5 a.odes-cm__boton:hover .odes-cm__flecha{background:var(--odes-cm-naranja);color:#fff}
+#odes-conoce-mas-5 a.odes-cm__boton:focus-visible{outline:3px solid var(--odes-cm-naranja);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#odes-conoce-mas-5 *,#odes-conoce-mas-5 *::before,#odes-conoce-mas-5 *::after{transition:none!important}}

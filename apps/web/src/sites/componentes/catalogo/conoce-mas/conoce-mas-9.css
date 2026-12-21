@@ -1,0 +1,19 @@
+/* BOTON CONOCE MAS (OdeS), version 9: Destello. Todo va bajo #odes-conoce-mas-9 para no tocar el tema. */
+#odes-conoce-mas-9{--odes-cm-marino:#163854;--odes-cm-naranja:#d94c19;--odes-cm-fuente:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px;font-family:var(--odes-cm-fuente);font-size:1rem;line-height:1.2;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#odes-conoce-mas-9 *,#odes-conoce-mas-9 *::before,#odes-conoce-mas-9 *::after{box-sizing:border-box}
+#odes-conoce-mas-9 svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* El CSS personalizado del sitio agranda y sombrea los enlaces: aqui se anula y se pone el estilo del boton en todos sus estados */
+#odes-conoce-mas-9 a,#odes-conoce-mas-9 a:hover,#odes-conoce-mas-9 a:focus,#odes-conoce-mas-9 a:active,#odes-conoce-mas-9 a:visited{text-decoration:none;box-shadow:none;transform:none}
+#odes-conoce-mas-9 a.odes-cm__boton,#odes-conoce-mas-9 a.odes-cm__boton:hover,#odes-conoce-mas-9 a.odes-cm__boton:focus,#odes-conoce-mas-9 a.odes-cm__boton:active,#odes-conoce-mas-9 a.odes-cm__boton:visited{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:4px;background:var(--odes-cm-naranja);color:#fff;font-size:1.25rem;font-weight:700;box-shadow:0 14px 26px -14px rgba(160,52,12,.75);transition:background-color .25s ease}
+#odes-conoce-mas-9 a.odes-cm__boton:hover{background:#c44415}
+#odes-conoce-mas-9 a.odes-cm__boton::before,#odes-conoce-mas-9 a.odes-cm__boton::after{content:"";position:absolute;top:0;bottom:0;left:0;z-index:-1;width:60%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.38) 50%,transparent 100%);transform:translateX(-110%);pointer-events:none}
+#odes-conoce-mas-9 a.odes-cm__boton::before{animation:odes-cm9-destello 1.1s cubic-bezier(.16,1,.3,1) .9s 2 both}
+#odes-conoce-mas-9 a.odes-cm__boton:hover::after{transform:translateX(190%);transition:transform .85s cubic-bezier(.16,1,.3,1)}
+@keyframes odes-cm9-destello{from{transform:translateX(-110%)}to{transform:translateX(190%)}}
+#odes-conoce-mas-9 .odes-cm__flecha{display:flex;overflow:hidden;width:24px;height:24px}
+#odes-conoce-mas-9 .odes-cm__flecha svg{width:24px;height:24px;stroke-width:2.6}
+#odes-conoce-mas-9 a.odes-cm__boton:hover .odes-cm__flecha svg{animation:odes-cm9-flecha .5s cubic-bezier(.16,1,.3,1)}
+@keyframes odes-cm9-flecha{0%{transform:translateX(0)}45%{transform:translateX(130%)}46%{transform:translateX(-130%)}100%{transform:translateX(0)}}
+#odes-conoce-mas-9 a.odes-cm__boton:focus-visible{outline:3px solid var(--odes-cm-marino);outline-offset:4px}
+/* Movimiento reducido: sin desplazamientos ni animaciones; quedan los cambios de color */
+@media (prefers-reduced-motion:reduce){#odes-conoce-mas-9 a.odes-cm__boton,#odes-conoce-mas-9 a.odes-cm__boton *,#odes-conoce-mas-9 a.odes-cm__boton::before,#odes-conoce-mas-9 a.odes-cm__boton::after{animation:none!important;transition-property:color,background-color,border-color,opacity!important}}

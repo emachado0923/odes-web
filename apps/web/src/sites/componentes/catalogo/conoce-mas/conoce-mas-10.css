@@ -1,0 +1,23 @@
+/* BOTON CONOCE MAS (OdeS), version 10: Se despliega al llegar. Todo va bajo #odes-conoce-mas-10 para no tocar el tema. */
+#odes-conoce-mas-10{--odes-cm-marino:#163854;--odes-cm-naranja:#d94c19;--odes-cm-fuente:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px;font-family:var(--odes-cm-fuente);font-size:1rem;line-height:1.2;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#odes-conoce-mas-10 *,#odes-conoce-mas-10 *::before,#odes-conoce-mas-10 *::after{box-sizing:border-box}
+#odes-conoce-mas-10 svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* El CSS personalizado del sitio agranda y sombrea los enlaces: aqui se anula y se pone el estilo del boton en todos sus estados */
+#odes-conoce-mas-10 a,#odes-conoce-mas-10 a:hover,#odes-conoce-mas-10 a:focus,#odes-conoce-mas-10 a:active,#odes-conoce-mas-10 a:visited{text-decoration:none;box-shadow:none;transform:none}
+#odes-conoce-mas-10 a.odes-cm__boton,#odes-conoce-mas-10 a.odes-cm__boton:hover,#odes-conoce-mas-10 a.odes-cm__boton:focus,#odes-conoce-mas-10 a.odes-cm__boton:active,#odes-conoce-mas-10 a.odes-cm__boton:visited{display:inline-flex;align-items:center;gap:16px;padding:7px 30px 7px 7px;border-radius:999px;background:var(--odes-cm-marino);color:#fff;font-size:1.125rem;font-weight:600;box-shadow:0 12px 24px -12px rgba(22,56,84,.6),0 2px 4px rgba(22,56,84,.18);transition:background-color .25s ease}
+#odes-conoce-mas-10 a.odes-cm__boton:hover{background:#0f2b42}
+#odes-conoce-mas-10 .odes-cm__disco{display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--odes-cm-naranja);color:#fff}
+#odes-conoce-mas-10 .odes-cm__disco svg{width:22px;height:22px;stroke-width:2.5}
+#odes-conoce-mas-10 a.odes-cm__boton:hover .odes-cm__disco svg{animation:odes-cm10-salto .5s cubic-bezier(.16,1,.3,1)}
+@keyframes odes-cm10-salto{0%{transform:translateX(0)}40%{transform:translateX(5px)}100%{transform:translateX(0)}}
+#odes-conoce-mas-10 a.odes-cm__boton:focus-visible{outline:3px solid var(--odes-cm-naranja);outline-offset:3px}
+/* Despliegue al entrar a la pantalla: el script pone odes-cm--espera (cerrado) y, cuando el boton se ve, odes-cm--abierto.
+   Sin script, o con movimiento reducido, el boton se ve abierto desde el principio */
+#odes-conoce-mas-10.odes-cm--espera a.odes-cm__boton{clip-path:inset(0 calc(100% - 60px) 0 0 round 999px)}
+#odes-conoce-mas-10.odes-cm--espera .odes-cm__texto{opacity:0;transform:translateX(-12px)}
+#odes-conoce-mas-10.odes-cm--espera .odes-cm__disco svg{transform:rotate(-90deg)}
+#odes-conoce-mas-10.odes-cm--abierto a.odes-cm__boton{clip-path:inset(0 0 0 0 round 999px);transition:clip-path .75s cubic-bezier(.16,1,.3,1) .1s,background-color .25s ease}
+#odes-conoce-mas-10.odes-cm--abierto .odes-cm__texto{opacity:1;transform:none;transition:opacity .4s ease .45s,transform .55s cubic-bezier(.16,1,.3,1) .45s}
+#odes-conoce-mas-10.odes-cm--abierto .odes-cm__disco svg{transform:none;transition:transform .6s cubic-bezier(.16,1,.3,1) .1s}
+/* Movimiento reducido: sin desplazamientos ni animaciones; quedan los cambios de color */
+@media (prefers-reduced-motion:reduce){#odes-conoce-mas-10 a.odes-cm__boton,#odes-conoce-mas-10 a.odes-cm__boton *,#odes-conoce-mas-10 a.odes-cm__boton::before,#odes-conoce-mas-10 a.odes-cm__boton::after{animation:none!important;transition-property:color,background-color,border-color,opacity!important}}

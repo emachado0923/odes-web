@@ -1,0 +1,14 @@
+/* BOTON CONOCE MAS (OdeS), version 1: Pastilla con disco. Todo va bajo #odes-conoce-mas-1 para no tocar el tema. */
+#odes-conoce-mas-1{--odes-cm-marino:#163854;--odes-cm-naranja:#d94c19;--odes-cm-fuente:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px;font-family:var(--odes-cm-fuente);font-size:1rem;line-height:1.2;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#odes-conoce-mas-1 *,#odes-conoce-mas-1 *::before,#odes-conoce-mas-1 *::after{box-sizing:border-box}
+#odes-conoce-mas-1 svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* El CSS personalizado del sitio agranda y sombrea los enlaces: aqui se anula y se pone el estilo del boton en todos sus estados */
+#odes-conoce-mas-1 a,#odes-conoce-mas-1 a:hover,#odes-conoce-mas-1 a:focus,#odes-conoce-mas-1 a:active,#odes-conoce-mas-1 a:visited{text-decoration:none;box-shadow:none;transform:none}
+#odes-conoce-mas-1 a.odes-cm__boton,#odes-conoce-mas-1 a.odes-cm__boton:hover,#odes-conoce-mas-1 a.odes-cm__boton:focus,#odes-conoce-mas-1 a.odes-cm__boton:active,#odes-conoce-mas-1 a.odes-cm__boton:visited{display:inline-flex;align-items:center;gap:16px;min-height:56px;padding:8px 8px 8px 28px;border-radius:999px;background:var(--odes-cm-marino);color:#fff;font-size:1.0625rem;font-weight:600;letter-spacing:.01em;box-shadow:0 12px 24px -12px rgba(22,56,84,.6),0 2px 4px rgba(22,56,84,.18);transition:background-color .25s cubic-bezier(.16,1,.3,1)}
+#odes-conoce-mas-1 a.odes-cm__boton:hover{background:#0e2638}
+#odes-conoce-mas-1 .odes-cm__disco{display:flex;align-items:center;justify-content:flex-end;width:40px;height:40px;padding-right:9px;border-radius:999px;background:var(--odes-cm-naranja);color:#fff;transition:width .35s cubic-bezier(.16,1,.3,1)}
+#odes-conoce-mas-1 .odes-cm__disco svg{width:22px;height:22px;stroke-width:2.4}
+#odes-conoce-mas-1 a.odes-cm__boton:hover .odes-cm__disco{width:58px}
+#odes-conoce-mas-1 a.odes-cm__boton:active .odes-cm__disco{width:50px}
+#odes-conoce-mas-1 a.odes-cm__boton:focus-visible{outline:3px solid var(--odes-cm-naranja);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#odes-conoce-mas-1 *,#odes-conoce-mas-1 *::before,#odes-conoce-mas-1 *::after{transition:none!important}}

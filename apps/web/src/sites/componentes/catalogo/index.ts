@@ -28,6 +28,7 @@ import jsCifras from './cifras/cifras.js?raw'
 import cssTresLados from './tres-lados/tres-lados.css?raw'
 import htmlTresLados from './tres-lados/tres-lados.html?raw'
 import { ACCESO_SIVU } from './accesos/acceso-sivu'
+import { CONOCE_MAS } from './conoce-mas/conoce-mas'
 import cssEstudios from './estudios/estudios.css?raw'
 import htmlEstudios from './estudios/estudios.html?raw'
 import jsEstudios from './estudios/estudios.js?raw'
@@ -72,6 +73,7 @@ export const FICHAS: readonly Ficha[] = [
     html: htmlTresLados,
     css: cssTresLados,
   },
+  CONOCE_MAS,
   {
     slug: 'cifras',
     nombre: 'Fichas de cifras',

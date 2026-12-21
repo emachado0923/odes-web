@@ -1,0 +1,14 @@
+/* BOTON CONOCE MAS (OdeS), version 4: Banderín. Todo va bajo #odes-conoce-mas-4 para no tocar el tema. */
+#odes-conoce-mas-4{--odes-cm-marino:#163854;--odes-cm-naranja:#d94c19;--odes-cm-fuente:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px;font-family:var(--odes-cm-fuente);font-size:1rem;line-height:1.2;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#odes-conoce-mas-4 *,#odes-conoce-mas-4 *::before,#odes-conoce-mas-4 *::after{box-sizing:border-box}
+#odes-conoce-mas-4 svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* El CSS personalizado del sitio agranda y sombrea los enlaces: aqui se anula y se pone el estilo del boton en todos sus estados */
+#odes-conoce-mas-4 a,#odes-conoce-mas-4 a:hover,#odes-conoce-mas-4 a:focus,#odes-conoce-mas-4 a:active,#odes-conoce-mas-4 a:visited{text-decoration:none;box-shadow:none;transform:none}
+#odes-conoce-mas-4 a.odes-cm__boton,#odes-conoce-mas-4 a.odes-cm__boton:hover,#odes-conoce-mas-4 a.odes-cm__boton:focus,#odes-conoce-mas-4 a.odes-cm__boton:active,#odes-conoce-mas-4 a.odes-cm__boton:visited{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;padding:17px 46px 17px 28px;background:none;color:#fff;font-size:1.1875rem;font-weight:700;filter:drop-shadow(0 10px 14px rgba(22,56,84,.35))}
+#odes-conoce-mas-4 a.odes-cm__boton::before,#odes-conoce-mas-4 a.odes-cm__boton::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);background:var(--odes-cm-marino)}
+#odes-conoce-mas-4 a.odes-cm__boton::after{background:var(--odes-cm-naranja);clip-path:polygon(0 0,0 0,0 50%,0 100%,0 100%);transition:clip-path .45s cubic-bezier(.16,1,.3,1)}
+#odes-conoce-mas-4 a.odes-cm__boton:hover::after{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}
+#odes-conoce-mas-4 a.odes-cm__boton svg{width:22px;height:22px;stroke-width:2.6;transition:translate .35s cubic-bezier(.16,1,.3,1)}
+#odes-conoce-mas-4 a.odes-cm__boton:hover svg{translate:4px 0}
+#odes-conoce-mas-4 a.odes-cm__boton:focus-visible{outline:3px solid var(--odes-cm-naranja);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){#odes-conoce-mas-4 *,#odes-conoce-mas-4 *::before,#odes-conoce-mas-4 *::after{transition:none!important}}
