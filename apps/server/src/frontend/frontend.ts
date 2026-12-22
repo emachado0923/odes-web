@@ -113,7 +113,8 @@ export function crearRouterFrontend({
   } else {
     registro.warn(
       `No existe ${rutaIndex}. Las rutas /, /sivu, /odes, /repositorio, ` +
-        '/tableros, /pai, /pertinencia, /crm, /componentes, /pgie y /principal ' +
+        '/tableros, /pai, /pertinencia, /crm, /componentes, /pgie, ' +
+        '/proyectosinnombrejaja y /principal ' +
         'responderán 503 hasta ' +
         'compilar el ' +
         'front-end (npm run build). En desarrollo usa ' +

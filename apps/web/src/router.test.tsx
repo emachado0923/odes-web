@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -352,5 +352,30 @@ describe('rama /pgie', () => {
     expect(portada).toHaveAttribute('href', '/pgie')
     // Volver a la portada no sale de la rama: navegación interna.
     expect(recargaElDocumento(portada)).toBe(false)
+  })
+})
+
+describe('rama /proyectosinnombrejaja', () => {
+  it('carga diferida y pide ingresar, sin enlace desde "/" mientras el sitio es de prueba', async () => {
+    renderizarEn('/proyectosinnombrejaja')
+
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Proyecto sin nombre' })).toBeInTheDocument()
+    expect(document.title).toBe('Ingreso · Proyecto sin nombre')
+    cleanup()
+
+    renderizarEn('/')
+    await screen.findByRole('link', { name: 'Política de información estadística' })
+    expect(document.querySelector('a[href^="/proyectosinnombrejaja"]')).toBeNull()
+  })
+
+  it('una dirección que no existe muestra el 404 propio de la rama, no el global', async () => {
+    renderizarEn('/proyectosinnombrejaja/x')
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Esta página no existe' })).toBeInTheDocument()
+    expect(screen.queryByText('La dirección que buscas no existe o cambió de lugar.')).not.toBeInTheDocument()
+    const inicio = screen.getByRole('link', { name: 'Ir al inicio' })
+    expect(inicio).toHaveAttribute('href', '/proyectosinnombrejaja')
+    expect(recargaElDocumento(inicio)).toBe(false)
   })
 })

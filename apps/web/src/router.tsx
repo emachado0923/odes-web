@@ -19,6 +19,9 @@
  *              previa y descarga del HTML, el CSS, el script y el bloque.
  *   /pgie/*    Política de Gestión de la Información Estadística (chunk
  *              diferido): portada, ocho páginas por tema y el documento.
+ *   /proyectosinnombrejaja/*  «Proyecto sin nombre», ruta provisional (chunk
+ *              diferido): las universidades entregan un Excel que se revisa
+ *              contra una plantilla. Sin enlace en "/" mientras sea de prueba.
  *   *          404 global.
  *
  * /principal no está aquí: es una página de HTML puro (el bloque de
@@ -116,6 +119,13 @@ export const rutas: RouteObject[] = [
         HydrateFallback: CargaRama,
         ErrorBoundary: ErrorRama,
         lazy: async () => ({ Component: (await import('./sites/pgie/PgieSitio')).default }),
+      },
+      {
+        id: 'proyectosinnombre',
+        path: 'proyectosinnombrejaja/*',
+        HydrateFallback: CargaRama,
+        ErrorBoundary: ErrorRama,
+        lazy: async () => ({ Component: (await import('./sites/proyectosinnombre/ProyectoSinNombreSitio')).default }),
       },
       { path: '*', Component: NoEncontrado },
     ],

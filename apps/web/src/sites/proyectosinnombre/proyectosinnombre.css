@@ -1,0 +1,2264 @@
+/*
+ * «Proyecto sin nombre» (rama /proyectosinnombrejaja). Todo cuelga de .psn con
+ * el prefijo psn-; los selectores van con :where(.psn) para no pesar más de
+ * una clase.
+ *
+ * Es la pantalla estándar para subir un archivo, con los colores del
+ * Observatorio (los de su página principal, /principal). Cada color tiene un
+ * oficio y no se usa para otra cosa:
+ *   marino    estructura: menú, letra de los botones secundarios
+ *   magenta   la marca y la acción principal; una por vista
+ *   celeste   la zona de soltar el archivo y el foco del teclado
+ *   verde, amarillo y naranja   cumple, en revisión y por corregir, siempre
+ *             con la palabra escrita
+ *   marino, celeste, morado y amarillo   tipo de dato de cada columna, solo en
+ *             su ficha (texto, número, fecha y lista)
+ *   amarillo claro   lo que es de la versión de prueba
+ * La esquina inferior derecha curva y el aro son los de las fichas del
+ * Observatorio: van en la zona del archivo, las fichas de columna, el ítem
+ * activo del menú y la portada del ingreso, y en nada más.
+ */
+
+/* ───────── Rubik (variable, 300–900; copia de la del repositorio) ───────── */
+
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('./recursos/fuentes/Rubik-latin-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('./recursos/fuentes/Rubik-latin-ext-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ───────── Variables y base ───────── */
+
+.psn {
+  --psn-marino: #163854;
+  --psn-marino-claro: #24506f;
+  --psn-magenta: #a94091;
+  --psn-magenta-hondo: #8a3577;
+  --psn-celeste: #51ade5;
+  --psn-celeste-hondo: #1f6fa3;
+  --psn-celeste-tenue: #e3f2fc;
+  --psn-morado: #9f339e;
+  --psn-amarillo: #f8db1b;
+  --psn-verde: #2e9e49;
+  --psn-naranja: #d94c19;
+
+  --psn-tinta: #151717;
+  --psn-suave: #4e5a66;
+  --psn-papel: #ffffff;
+  --psn-fondo: #f4f7fa;
+  --psn-linea: #dde5ec;
+  --psn-borde-control: #7f8d9a;
+
+  /* Texto y fondo de cada estado (4,5:1 o más) */
+  --psn-bien: #1d7a36;
+  --psn-bien-tenue: #e6f4ea;
+  --psn-mal: #b23a0e;
+  --psn-mal-tenue: #fdeee7;
+  --psn-pendiente: #5c4b00;
+  --psn-pendiente-tenue: #fdf3b8;
+
+  --psn-t-xs: 0.8125rem;
+  --psn-t-s: 0.875rem;
+  --psn-t-m: 0.9375rem;
+  --psn-t-l: 1.0625rem;
+  --psn-t-xl: 1.3125rem;
+  --psn-t-2xl: 1.75rem;
+
+  --psn-radio: 8px;
+  --psn-radio-l: 12px;
+  --psn-curva: cubic-bezier(0.16, 1, 0.3, 1);
+  --psn-foco: var(--psn-celeste-hondo);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  color-scheme: light;
+  accent-color: var(--psn-magenta);
+  caret-color: var(--psn-magenta);
+  scrollbar-color: #aebbc7 transparent;
+  background: var(--psn-fondo);
+  color: var(--psn-tinta);
+  font-family: Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--psn-t-m);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.psn ::selection {
+  background: rgb(248 219 27 / 0.55);
+  color: var(--psn-tinta);
+}
+
+:where(.psn) :is(h1, h2, h3, p, ul, ol, dl, dd, blockquote, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.psn) :is(ul, ol) {
+  list-style: none;
+}
+
+:where(.psn) fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+:where(.psn) :is(h1, h2, h3) {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+:where(.psn) p {
+  text-wrap: pretty;
+}
+
+:where(.psn) :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.psn) button {
+  cursor: pointer;
+}
+
+:where(.psn) :focus-visible {
+  outline: 3px solid var(--psn-foco);
+  outline-offset: 2px;
+}
+
+:where(.psn) [tabindex='-1'] {
+  scroll-margin-top: 1.25rem;
+}
+
+:where(.psn) [tabindex='-1']:focus {
+  outline: none;
+}
+
+.psn .psn-icono {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Solo para lectores de pantalla. */
+.psn .psn-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.psn .psn-saltar {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.625rem 1rem;
+  border-radius: var(--psn-radio);
+  background: var(--psn-papel);
+  color: var(--psn-marino);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.psn .psn-saltar:focus {
+  transform: none;
+}
+
+/* ───────── Botones y enlaces ───────── */
+
+.psn .psn-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--psn-radio);
+  background: var(--psn-magenta);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+.psn .psn-boton:hover {
+  background: var(--psn-magenta-hondo);
+}
+
+.psn .psn-boton:active {
+  background: #74295f;
+}
+
+.psn .psn-boton--secundario {
+  border-color: var(--psn-marino);
+  background: var(--psn-papel);
+  color: var(--psn-marino);
+}
+
+.psn .psn-boton--secundario:hover {
+  background: #e9eff4;
+}
+
+.psn .psn-boton--secundario:active {
+  background: #d8e2ea;
+}
+
+/* En tablas y barras. */
+.psn .psn-boton--chico {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.875rem;
+  font-size: var(--psn-t-s);
+}
+
+.psn .psn-boton--icono {
+  min-height: 2.25rem;
+  width: 2.25rem;
+  padding: 0;
+  border-color: transparent;
+}
+
+.psn .psn-boton:is(:disabled, [aria-disabled='true']) {
+  border-color: transparent;
+  background: #dde4ea;
+  color: #5b6873;
+  cursor: not-allowed;
+}
+
+.psn .psn-boton[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* El relleno da un área cómoda para tocar; entre texto no separa las líneas. */
+.psn .psn-enlace {
+  display: inline;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--psn-celeste-hondo);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.psn .psn-enlace:hover {
+  color: var(--psn-marino);
+  text-decoration-thickness: 2px;
+}
+
+.psn .psn-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (pointer: coarse) {
+  .psn :is(.psn-boton--chico, .psn-boton--icono) {
+    min-height: 2.75rem;
+  }
+
+  .psn .psn-boton--icono {
+    width: 2.75rem;
+  }
+}
+
+/* ───────── Marco: menú, franja de prueba y contenido ───────── */
+
+.psn .psn-marco {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+}
+
+.psn .psn-lado {
+  --psn-foco: var(--psn-amarillo);
+
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  scrollbar-color: rgb(255 255 255 / 0.4) transparent;
+  background: var(--psn-marino);
+  color: #fff;
+}
+
+.psn .psn-marca {
+  --psn-foco: var(--psn-amarillo);
+
+  display: flex;
+  align-items: center;
+  min-height: 5.5rem;
+  padding: 0 1.5rem;
+  background: var(--psn-magenta);
+}
+
+.psn .psn-marca:focus-visible {
+  outline-offset: -5px;
+}
+
+.psn .psn-marca img {
+  display: block;
+  width: 11rem;
+  height: auto;
+}
+
+.psn .psn-proyecto {
+  padding: 1.625rem 1.5rem 1.125rem;
+  font-size: var(--psn-t-l);
+  font-weight: 600;
+}
+
+.psn .psn-menu {
+  padding: 0 0.875rem;
+}
+
+.psn .psn-menu ul {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.psn .psn-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--psn-radio);
+  color: #d5e1eb;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms, color 150ms;
+}
+
+.psn .psn-menu a:hover {
+  background: var(--psn-marino-claro);
+  color: #fff;
+}
+
+.psn .psn-menu a[aria-current] {
+  border-bottom-right-radius: 20px;
+  background: var(--psn-papel);
+  color: var(--psn-marino);
+  font-weight: 600;
+}
+
+.psn .psn-menu__cuantas {
+  min-width: 1.5rem;
+  margin-left: auto;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 99px;
+  background: var(--psn-amarillo);
+  color: var(--psn-marino);
+  font-size: var(--psn-t-xs);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.psn .psn-cuenta {
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  margin: auto 1.5rem 0;
+  padding: 1rem 0 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.psn .psn-cuenta p {
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.psn .psn-cuenta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  color: #c7d6e3;
+  font-size: var(--psn-t-s);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.psn .psn-cuenta a:hover {
+  color: #fff;
+}
+
+.psn .psn-prueba {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.5rem 2.5rem;
+  background: var(--psn-pendiente-tenue);
+  color: #3d3300;
+  font-size: var(--psn-t-s);
+}
+
+.psn :is(.psn-prueba, .psn-sin-excel) .psn-enlace {
+  color: inherit;
+}
+
+.psn .psn-contenido {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  max-width: 76rem;
+  padding: 2rem 2.5rem 3rem;
+}
+
+/* ───────── Encabezado de página ───────── */
+
+.psn .psn-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.psn .psn-encabezado > :first-child {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.psn .psn-encabezado h1 {
+  font-size: var(--psn-t-2xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.psn .psn-encabezado p {
+  max-width: 68ch;
+  margin-top: 0.375rem;
+  color: var(--psn-suave);
+}
+
+.psn .psn-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 0.125rem;
+}
+
+.psn .psn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: -0.25rem 0 0.5rem;
+  padding-block: 0.25rem;
+  color: var(--psn-celeste-hondo);
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+}
+
+/* ───────── Panel, avisos y espera ───────── */
+
+.psn .psn-panel {
+  container: psn-panel / inline-size;
+  overflow: hidden;
+  border: 1px solid var(--psn-linea);
+  border-radius: var(--psn-radio-l);
+  background: var(--psn-papel);
+}
+
+.psn .psn-panel__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.psn .psn-panel__cabeza > :first-child {
+  min-width: 0;
+}
+
+.psn .psn-panel h2 {
+  font-size: var(--psn-t-l);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.psn .psn-panel__cabeza p {
+  color: var(--psn-suave);
+}
+
+.psn .psn-panel__relleno {
+  padding: 1.25rem;
+  border-top: 1px solid var(--psn-linea);
+}
+
+.psn .psn-panel__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--psn-linea);
+  color: var(--psn-suave);
+}
+
+.psn .psn-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--psn-radio);
+  background: var(--psn-celeste-tenue);
+  color: var(--psn-marino);
+}
+
+.psn .psn-aviso > p {
+  flex: 1 1 20rem;
+  max-width: 80ch;
+}
+
+/* El icono no se queda solo en una línea: el texto se parte a su lado. */
+.psn .psn-aviso > .psn-icono + p {
+  flex-basis: 0;
+}
+
+.psn .psn-aviso--mal {
+  background: var(--psn-mal-tenue);
+  color: var(--psn-mal);
+}
+
+.psn .psn-aviso--bien {
+  background: var(--psn-bien-tenue);
+  color: #14592a;
+}
+
+.psn .psn-vacio {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 2.5rem 1.25rem;
+}
+
+.psn .psn-vacio p {
+  max-width: 60ch;
+  color: var(--psn-suave);
+}
+
+.psn .psn-espera {
+  display: grid;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: psn-aparecer 200ms 250ms forwards;
+}
+
+.psn .psn-espera__titulo,
+.psn .psn-espera__bloque {
+  border-radius: var(--psn-radio);
+  background: #e4ebf1;
+}
+
+.psn .psn-espera__titulo {
+  width: min(24rem, 80%);
+  height: 2.25rem;
+}
+
+.psn .psn-espera__bloque {
+  height: 16rem;
+}
+
+@keyframes psn-aparecer {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ───────── Estados y fichas de columna ───────── */
+
+.psn .psn-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.75rem 0.1875rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: var(--psn-t-s);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.psn .psn-estado--aprobada {
+  background: var(--psn-bien-tenue);
+  color: var(--psn-bien);
+}
+
+.psn .psn-estado--en-revision {
+  background: var(--psn-pendiente-tenue);
+  color: var(--psn-pendiente);
+}
+
+.psn .psn-estado--devuelta {
+  background: var(--psn-mal-tenue);
+  color: var(--psn-mal);
+}
+
+.psn .psn-estado--sin-entregar,
+.psn .psn-estado--reemplazada {
+  padding-left: 0.75rem;
+  color: var(--psn-suave);
+  font-weight: 500;
+}
+
+.psn .psn-estado--sin-entregar {
+  border: 1px dashed var(--psn-borde-control);
+}
+
+.psn .psn-estado--reemplazada {
+  background: #e9eef3;
+}
+
+.psn .psn-ficha {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 1.875rem;
+  height: 1.875rem;
+  padding: 0 0.25rem;
+  border-radius: 6px 6px 12px 6px;
+  background: var(--psn-marino);
+  color: #fff;
+  font-weight: 700;
+}
+
+.psn .psn-ficha--numero {
+  background: var(--psn-celeste);
+  color: var(--psn-marino);
+}
+
+.psn .psn-ficha--fecha {
+  background: var(--psn-morado);
+}
+
+.psn .psn-ficha--lista {
+  background: var(--psn-amarillo);
+  color: var(--psn-marino);
+}
+
+/* ───────── Tira de columnas de la plantilla ───────── */
+
+.psn .psn-tira {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.75rem, 1fr));
+  overflow: hidden;
+  border-block: 1px solid var(--psn-linea);
+}
+
+.psn .psn-tira:last-child {
+  border-bottom: 0;
+}
+
+.psn .psn-tira > li {
+  display: flex;
+  margin: -1px 0 0 -1px;
+  border: solid var(--psn-linea);
+  border-width: 1px 0 0 1px;
+}
+
+.psn .psn-columna {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 0 0.625rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.psn .psn-columna .psn-ficha {
+  grid-row: span 2;
+}
+
+.psn .psn-columna strong {
+  font-size: var(--psn-t-s);
+  font-weight: 600;
+  line-height: 1.3;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.psn .psn-columna__nota {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--psn-suave);
+  font-size: var(--psn-t-xs);
+  line-height: 1.35;
+}
+
+.psn .psn-columna--bien .psn-columna__nota {
+  color: var(--psn-bien);
+}
+
+.psn .psn-columna--mal {
+  background: var(--psn-mal-tenue);
+}
+
+.psn .psn-columna--mal .psn-columna__nota {
+  color: var(--psn-mal);
+  font-weight: 600;
+}
+
+.psn button.psn-columna {
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.psn button.psn-columna:hover {
+  background: #fbdccf;
+}
+
+.psn button.psn-columna[aria-pressed='true'] {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--psn-mal);
+}
+
+.psn button.psn-columna:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Las columnas se resuelven de izquierda a derecha al terminar la revisión. */
+@media (prefers-reduced-motion: no-preference) {
+  .psn .psn-tira--resuelta .psn-columna__nota {
+    animation: psn-resolver 420ms var(--psn-curva) backwards;
+    animation-delay: calc(var(--orden) * 45ms);
+  }
+}
+
+@keyframes psn-resolver {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+}
+
+/* ───────── Zona para soltar el archivo ───────── */
+
+.psn .psn-zona {
+  /* Grosor del aro. */
+  --psn-aro: 0.75rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.75rem;
+  min-height: 19rem;
+  padding: 2rem 3.5rem;
+  overflow: hidden;
+  border: 2px dashed var(--psn-celeste-hondo);
+  border-radius: var(--psn-radio-l) var(--psn-radio-l) 72px var(--psn-radio-l);
+  background: var(--psn-celeste-tenue);
+  transition: background-color 200ms, border-color 200ms;
+}
+
+.psn .psn-zona--baja {
+  min-height: 13rem;
+}
+
+.psn .psn-zona::before {
+  content: '';
+  position: absolute;
+  top: -4.75rem;
+  right: -2.25rem;
+  z-index: -1;
+  width: 13.25rem;
+  aspect-ratio: 1;
+  border: 1.875rem solid var(--psn-celeste);
+  border-radius: 50%;
+  opacity: 0.28;
+  transition: transform 420ms var(--psn-curva), opacity 200ms;
+}
+
+.psn .psn-zona h2 {
+  font-size: var(--psn-t-xl);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.psn .psn-zona p {
+  max-width: 62ch;
+  margin-top: 0.25rem;
+  color: #33495c;
+  overflow-wrap: anywhere;
+}
+
+.psn .psn-zona .psn-acciones {
+  margin-top: 1rem;
+}
+
+.psn .psn-zona .psn-boton--secundario {
+  background: rgb(255 255 255 / 0.7);
+}
+
+/* En espera, un clic en cualquier parte de la zona abre el selector de archivos. */
+.psn .psn-zona__elegir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.psn .psn-zona:has(.psn-zona__elegir:hover) {
+  border-color: var(--psn-marino);
+  background: #d6ecfa;
+}
+
+.psn .psn-zona__limite {
+  color: #33495c;
+  font-size: var(--psn-t-s);
+}
+
+.psn .psn-zona .psn-boton--secundario:hover {
+  background: var(--psn-papel);
+}
+
+.psn .psn-aro {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  border: var(--psn-aro) solid var(--psn-celeste);
+  border-radius: 50%;
+  background: var(--psn-papel);
+  color: var(--psn-marino);
+  transition: transform 320ms var(--psn-curva), border-color 200ms;
+}
+
+/* Hay un archivo encima de la página. */
+.psn .psn-zona--encima {
+  border-style: solid;
+  border-color: var(--psn-marino);
+  background: var(--psn-celeste);
+}
+
+.psn .psn-zona--encima::before {
+  opacity: 0.5;
+  border-color: #fff;
+  transform: scale(1.35);
+}
+
+.psn .psn-zona--encima :is(p, .psn-zona__limite) {
+  color: var(--psn-marino);
+}
+
+.psn .psn-zona--encima .psn-aro {
+  border-color: #fff;
+  transform: scale(1.12);
+}
+
+.psn .psn-zona--revisando {
+  border-style: solid;
+  border-color: var(--psn-celeste);
+}
+
+.psn .psn-zona--revisando .psn-aro {
+  border-color: rgb(81 173 229 / 0.35);
+}
+
+.psn .psn-zona--revisando .psn-aro::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--psn-aro));
+  border: var(--psn-aro) solid transparent;
+  border-top-color: var(--psn-celeste-hondo);
+  border-radius: 50%;
+  animation: psn-girar 900ms linear infinite;
+}
+
+@keyframes psn-girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.psn .psn-zona--bien {
+  border: 2px solid var(--psn-verde);
+  background: var(--psn-bien-tenue);
+}
+
+.psn .psn-zona--bien::before,
+.psn .psn-zona--bien .psn-aro {
+  border-color: var(--psn-verde);
+}
+
+.psn .psn-zona--bien .psn-aro {
+  color: var(--psn-bien);
+}
+
+.psn .psn-zona--bien p {
+  color: #2b4a34;
+}
+
+.psn .psn-zona--cerrada {
+  border: 1px solid var(--psn-linea);
+  background: #e9eef3;
+}
+
+.psn .psn-zona--cerrada::before,
+.psn .psn-zona--cerrada .psn-aro {
+  border-color: #b9c6d1;
+}
+
+.psn .psn-zona--cerrada p {
+  color: var(--psn-suave);
+}
+
+/* Con la entrega al día, lo primero es su estado: la zona queda de una línea. */
+.psn .psn-zona--discreta {
+  --psn-aro: 0.3125rem;
+  min-height: 0;
+  padding: 0.875rem 1.25rem;
+  gap: 0.75rem 1.25rem;
+  border-bottom-right-radius: 32px;
+}
+
+.psn .psn-zona--discreta.psn-zona--espera {
+  border-width: 1px;
+  border-color: var(--psn-borde-control);
+  background: none;
+}
+
+.psn .psn-zona--discreta::before {
+  display: none;
+}
+
+.psn .psn-zona--discreta .psn-aro {
+  width: 2.875rem;
+}
+
+.psn .psn-zona--discreta h2 {
+  font-size: var(--psn-t-m);
+  font-weight: 600;
+}
+
+.psn .psn-zona--discreta p {
+  margin-top: 0;
+}
+
+.psn .psn-zona--discreta .psn-zona__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.psn .psn-zona--discreta .psn-acciones {
+  margin-top: 0;
+}
+
+.psn .psn-sin-excel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.375rem;
+  margin-top: -0.75rem;
+  padding: 0.25rem 1rem;
+  justify-self: start;
+  border-radius: var(--psn-radio);
+  background: var(--psn-pendiente-tenue);
+  color: #3d3300;
+  font-size: var(--psn-t-s);
+}
+
+/* ───────── La entrega que ya hizo la universidad ───────── */
+
+.psn .psn-actual {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--psn-linea);
+  border-radius: var(--psn-radio-l);
+  background: var(--psn-papel);
+}
+
+.psn .psn-actual > :is(.psn-descarga, .psn-acciones) {
+  grid-area: 1 / 3;
+}
+
+.psn .psn-actual__texto {
+  overflow-wrap: anywhere;
+}
+
+.psn .psn-actual__texto h2 {
+  margin-bottom: 0.125rem;
+  font-size: var(--psn-t-xl);
+  font-weight: 700;
+}
+
+.psn .psn-actual__nota {
+  color: var(--psn-suave);
+}
+
+.psn .psn-actual__texto strong {
+  color: var(--psn-tinta);
+  font-weight: 600;
+}
+
+/* Recién enviada: se enciende un momento, sin parecer aprobada. */
+.psn .psn-actual--recien {
+  animation: psn-recien 1800ms ease-out;
+}
+
+@keyframes psn-recien {
+  from {
+    border-color: var(--psn-celeste);
+    background: var(--psn-celeste-tenue);
+  }
+}
+
+.psn .psn-actual--devuelta {
+  border-color: #eec3b1;
+}
+
+.psn .psn-suelto {
+  align-content: center;
+  grid-row: 2 / -1;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.psn .psn-comentario {
+  grid-column: 1 / -1;
+  max-width: 80ch;
+  padding: 0.75rem 1rem;
+  border-radius: var(--psn-radio);
+  background: var(--psn-mal-tenue);
+  color: #5e2310;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.psn .psn-comentario strong {
+  display: block;
+  color: var(--psn-mal);
+  font-weight: 600;
+}
+
+/* ───────── Resultado de la revisión ───────── */
+
+.psn .psn-motivo {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.psn .psn-motivo p {
+  max-width: 72ch;
+}
+
+.psn .psn-consejos {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--psn-linea);
+  background: var(--psn-celeste-tenue);
+  color: var(--psn-marino);
+}
+
+.psn .psn-consejos p {
+  max-width: 90ch;
+}
+
+.psn .psn-consejos strong {
+  font-weight: 600;
+}
+
+/* ───────── Tablas ───────── */
+
+.psn .psn-tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.psn .psn-tabla th {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--psn-linea);
+  color: var(--psn-suave);
+  font-size: var(--psn-t-s);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.psn .psn-tabla td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #eaeff4;
+  overflow-wrap: break-word;
+}
+
+/* La cabecera de la columna de botones no lleva título, pero sí la misma línea. */
+.psn .psn-tabla thead td {
+  border-bottom-color: var(--psn-linea);
+}
+
+.psn .psn-tabla :is(th, td):first-child {
+  padding-left: 1.25rem;
+}
+
+.psn .psn-tabla :is(th, td):last-child {
+  padding-right: 1.25rem;
+}
+
+.psn .psn-tabla__fecha {
+  white-space: nowrap;
+}
+
+/* Los nombres de archivo no traen espacios: se parten donde haga falta. */
+.psn .psn-tabla__archivo {
+  min-width: 11rem;
+  overflow-wrap: anywhere;
+}
+
+.psn .psn-tabla .psn-con-ficha {
+  min-width: 11.5rem;
+}
+
+.psn .psn-tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.psn .psn-tabla .psn-tabla__acciones {
+  padding-block: 0.375rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.psn .psn-tabla__acciones .psn-acciones {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Todos los botones de la columna con el mismo ancho: «Activar» no corre a los demás. */
+.psn .psn-boton--interruptor {
+  min-width: 6.75rem;
+}
+
+.psn .psn-tabla__titulo {
+  font-weight: 600;
+}
+
+.psn .psn-tabla__nota {
+  display: block;
+  color: var(--psn-suave);
+  font-size: var(--psn-t-s);
+}
+
+.psn .psn-celda {
+  color: var(--psn-mal);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.psn .psn-vacia {
+  color: var(--psn-suave);
+  font-style: italic;
+}
+
+.psn .psn-con-ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* La última columna toma el espacio que sobra. */
+.psn .psn-tabla--celdas :is(th, td):nth-child(-n + 2),
+.psn .psn-tabla--columnas :is(th, td):first-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.psn .psn-tabla--celdas :is(th, td):nth-child(3) {
+  width: 24%;
+}
+
+.psn .psn-tabla--celdas td:last-child {
+  max-width: 34rem;
+}
+
+.psn .psn-descarga {
+  display: inline-grid;
+  justify-items: end;
+  gap: 0.25rem;
+}
+
+/* Con menos espacio, los botones de una fila van uno sobre otro, del mismo ancho. */
+@container psn-panel (max-width: 56rem) {
+  .psn .psn-tabla__acciones .psn-acciones {
+    display: inline-grid;
+  }
+}
+
+/*
+ * Sin espacio para columnas, cada fila es un bloque con sus rótulos. Se mide el
+ * panel y no la pantalla: con el menú al lado cabe menos que con el menú arriba.
+ */
+@container psn-panel (max-width: 48rem) {
+  .psn .psn-tabla--apilable,
+  .psn .psn-tabla--apilable :is(tbody, tr, td) {
+    display: block;
+  }
+
+  .psn .psn-tabla--apilable thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .psn .psn-tabla--apilable tr {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--psn-linea);
+  }
+
+  .psn .psn-tabla--apilable tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .psn .psn-tabla--apilable :is(td, td:nth-child(n)) {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0.125rem 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .psn .psn-tabla--apilable td[data-rotulo]::before {
+    content: attr(data-rotulo) ': ';
+    color: var(--psn-suave);
+  }
+
+  .psn .psn-tabla--apilable td:empty {
+    display: none;
+  }
+
+  .psn .psn-tabla--apilable td.psn-tabla__acciones {
+    padding-top: 0.625rem;
+    text-align: left;
+  }
+
+  .psn .psn-tabla--apilable .psn-tabla__acciones .psn-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  /* El estado queda a la derecha del nombre: se recorre la lista mirando un solo borde. */
+  .psn .psn-tabla--estados tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 1rem;
+  }
+
+  .psn .psn-tabla--estados td {
+    grid-column: 1;
+  }
+
+  /* A la altura del texto del estado. */
+  .psn .psn-tabla--estados td:first-child {
+    padding-top: 0.3125rem;
+  }
+
+  .psn .psn-tabla--estados .psn-tabla__estado {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .psn .psn-tabla--estados td.psn-tabla__acciones {
+    grid-area: 2 / 2 / span 2;
+    align-self: end;
+    justify-self: end;
+    padding-top: 0.5rem;
+  }
+
+  .psn .psn-tabla--cuentas td.psn-tabla__acciones {
+    grid-area: auto / 1 / auto / -1;
+    justify-self: start;
+    padding-top: 0.625rem;
+  }
+}
+
+/* Vista previa de una entrega: como la hoja, con su letra y su número de fila siempre a la vista. */
+.psn .psn-hoja {
+  position: relative;
+  border-top: 1px solid var(--psn-linea);
+}
+
+.psn .psn-hoja__rollo {
+  overflow: auto;
+  max-height: 32rem;
+  overscroll-behavior-x: contain;
+}
+
+/* Sombra en el borde: hay más columnas a la derecha. */
+.psn .psn-hoja::after {
+  content: '';
+  position: absolute;
+  inset: 0 var(--psn-barra-lado, 0) var(--psn-barra-abajo, 0) auto;
+  z-index: 4;
+  width: 1.25rem;
+  background: linear-gradient(to left, rgb(22 56 84 / 0.2), rgb(22 56 84 / 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+
+.psn .psn-hoja[data-sigue]::after {
+  opacity: 1;
+}
+
+.psn .psn-hoja table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.psn .psn-hoja :is(th, td) {
+  padding: 0.5rem 1rem;
+  border-right: 1px solid #eaeff4;
+  border-bottom: 1px solid #eaeff4;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.psn .psn-hoja td {
+  max-width: 22rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.psn .psn-hoja thead :is(th, td) {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--psn-papel);
+}
+
+.psn .psn-hoja :is(thead td, tbody th) {
+  position: sticky;
+  left: 0;
+}
+
+.psn .psn-hoja thead td {
+  z-index: 3;
+}
+
+.psn .psn-hoja thead th {
+  font-size: var(--psn-t-s);
+  font-weight: 600;
+}
+
+.psn .psn-hoja tbody th {
+  z-index: 1;
+  width: 1%;
+  background: var(--psn-fondo);
+  color: var(--psn-suave);
+  font-size: var(--psn-t-xs);
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.psn .psn-hoja .psn-hoja__numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────── Formularios ───────── */
+
+.psn .psn-campo {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.psn .psn-campo label {
+  font-size: var(--psn-t-s);
+  font-weight: 600;
+}
+
+.psn .psn-control {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--psn-borde-control);
+  border-radius: var(--psn-radio);
+  background: var(--psn-papel);
+}
+
+.psn select.psn-control {
+  padding-right: 2.25rem;
+  appearance: none;
+  background: var(--psn-papel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23163854' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center;
+}
+
+.psn textarea.psn-control {
+  min-height: 6rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.psn .psn-control:hover {
+  border-color: var(--psn-marino);
+}
+
+.psn .psn-control::placeholder {
+  color: #66727d;
+  opacity: 1;
+}
+
+.psn .psn-control:focus-visible {
+  border-color: var(--psn-foco);
+  outline-width: 2px;
+  outline-offset: 0;
+}
+
+.psn .psn-control[aria-invalid='true'] {
+  border-color: var(--psn-mal);
+  background: #fffaf8;
+}
+
+.psn .psn-campo__ayuda {
+  color: var(--psn-suave);
+  font-size: var(--psn-t-s);
+}
+
+.psn .psn-campo__error {
+  color: var(--psn-mal);
+  font-size: var(--psn-t-s);
+  font-weight: 500;
+}
+
+.psn .psn-casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  cursor: pointer;
+}
+
+.psn .psn-casilla input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.psn .psn-con-boton {
+  position: relative;
+}
+
+.psn .psn-con-boton .psn-control {
+  padding-right: 3rem;
+}
+
+.psn .psn-con-boton button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  border: 0;
+  border-radius: var(--psn-radio);
+  background: none;
+  color: var(--psn-suave);
+}
+
+.psn .psn-con-boton button:hover {
+  color: var(--psn-marino);
+}
+
+.psn .psn-formulario {
+  display: grid;
+  gap: 1.125rem;
+}
+
+.psn .psn-formulario--panel {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.psn .psn-formulario--panel > .psn-acciones,
+.psn .psn-formulario--panel > .psn-aviso {
+  grid-column: 1 / -1;
+}
+
+/* ───────── Ingreso ───────── */
+
+.psn .psn-ingreso {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.psn .psn-ingreso .psn-marca {
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.psn .psn-ingreso .psn-prueba {
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.psn .psn-ingreso__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-content: center;
+  gap: 3.5rem;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 4rem;
+}
+
+.psn .psn-portada {
+  --psn-foco: var(--psn-amarillo);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 29rem;
+  padding: 3rem;
+  overflow: hidden;
+  border-radius: var(--psn-radio-l) var(--psn-radio-l) 96px var(--psn-radio-l);
+  background: var(--psn-marino);
+  color: #fff;
+}
+
+.psn .psn-portada::before {
+  content: '';
+  position: absolute;
+  top: -7rem;
+  right: -5rem;
+  z-index: -1;
+  width: 21rem;
+  aspect-ratio: 1;
+  border: 2.75rem solid rgb(255 255 255 / 0.1);
+  border-radius: 50%;
+}
+
+.psn .psn-portada h1 {
+  max-width: 12ch;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.psn .psn-portada__bajada {
+  max-width: 34ch;
+  margin-top: 1rem;
+  color: #dbe6ef;
+  font-size: var(--psn-t-l);
+}
+
+.psn .psn-portada__periodo {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.psn .psn-portada__periodo strong {
+  font-size: var(--psn-t-xl);
+  font-weight: 700;
+}
+
+.psn .psn-portada__periodo span {
+  color: #dbe6ef;
+}
+
+.psn .psn-portada .psn-boton {
+  margin-top: 1.25rem;
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.psn .psn-portada .psn-boton:hover {
+  background: #fff;
+  color: var(--psn-marino);
+}
+
+.psn .psn-acceso {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+}
+
+.psn .psn-acceso h2 {
+  font-size: var(--psn-t-2xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.psn .psn-acceso h2 + p {
+  margin-top: 0.375rem;
+  color: var(--psn-suave);
+}
+
+.psn .psn-cuentas-prueba {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: var(--psn-radio-l);
+  background: var(--psn-pendiente-tenue);
+  color: #3d3300;
+}
+
+.psn .psn-cuentas-prueba .psn-boton {
+  border-color: #3d3300;
+  background: transparent;
+  color: #3d3300;
+}
+
+.psn .psn-cuentas-prueba .psn-boton:hover {
+  background: #fff;
+}
+
+.psn .psn-cuentas-prueba strong {
+  font-weight: 600;
+}
+
+/* ───────── Administración: avance, filtros y decisión ───────── */
+
+.psn .psn-avance {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem 0;
+}
+
+.psn .psn-avance p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
+  font-size: var(--psn-t-l);
+}
+
+/* La cifra de la página, con el peso de las del Observatorio. */
+.psn .psn-avance strong {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.psn .psn-avance__barra {
+  display: flex;
+  gap: 3px;
+  height: 1.25rem;
+}
+
+.psn .psn-avance__barra span {
+  flex: 1 1 0;
+  min-width: 2px;
+}
+
+/* El color de cada estado: en la barra y, al lado de su nombre, en los filtros. */
+.psn .psn-tono {
+  border-radius: 3px;
+}
+
+.psn .psn-tono--aprobada {
+  background: var(--psn-verde);
+}
+
+.psn .psn-tono--en-revision {
+  background: var(--psn-amarillo);
+}
+
+.psn .psn-tono--devuelta {
+  background: var(--psn-naranja);
+}
+
+.psn .psn-tono--sin-entregar {
+  border: 1px dashed var(--psn-borde-control);
+  background: var(--psn-papel);
+}
+
+.psn .psn-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--psn-linea);
+}
+
+.psn .psn-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.psn .psn-filtros button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: none;
+  color: var(--psn-suave);
+  font-weight: 500;
+  transition: background-color 150ms, color 150ms;
+}
+
+.psn .psn-filtros button:hover {
+  background: #e9eff4;
+  color: var(--psn-marino);
+}
+
+.psn .psn-filtros button[aria-pressed='true'] {
+  background: var(--psn-marino);
+  color: #fff;
+}
+
+.psn .psn-filtros span {
+  font-variant-numeric: tabular-nums;
+}
+
+.psn .psn-filtros .psn-tono {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.psn .psn-barra__fin {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 1 auto;
+  gap: 0.75rem 1rem;
+  margin-left: auto;
+}
+
+.psn .psn-barra__fin:empty {
+  display: none;
+}
+
+.psn .psn-elegir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--psn-suave);
+}
+
+.psn .psn-elegir .psn-control {
+  width: auto;
+  min-height: 2.25rem;
+  padding-block: 0.25rem;
+  color: var(--psn-tinta);
+}
+
+.psn .psn-buscar {
+  position: relative;
+  flex: 0 1 14rem;
+}
+
+.psn .psn-buscar .psn-icono {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  color: var(--psn-suave);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.psn .psn-buscar .psn-control {
+  min-height: 2.25rem;
+  padding-left: 2.375rem;
+}
+
+.psn .psn-decision {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.psn .psn-decision p {
+  max-width: 72ch;
+}
+
+.psn .psn-decision .psn-campo {
+  max-width: 44rem;
+}
+
+.psn .psn-contrasena {
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--psn-borde-control);
+  border-radius: var(--psn-radio);
+  background: var(--psn-papel);
+  color: var(--psn-tinta);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--psn-t-l);
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+
+.psn .psn-copiado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--psn-t-s);
+}
+
+.psn .psn-credenciales {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 0.5rem 1rem;
+}
+
+.psn .psn-credenciales dt {
+  color: var(--psn-suave);
+}
+
+.psn .psn-credenciales dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* ───────── Editor de la plantilla ───────── */
+
+.psn .psn-editor {
+  display: grid;
+}
+
+.psn .psn-editor > li {
+  display: grid;
+  grid-template-columns: auto minmax(11rem, 1fr) 8.25rem auto minmax(16rem, 2fr) auto;
+  align-items: start;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--psn-linea);
+}
+
+.psn .psn-editor__reglas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.psn .psn-editor__reglas .psn-campo {
+  flex: 0 1 6.5rem;
+}
+
+.psn .psn-editor__reglas .psn-campo--ancho {
+  flex: 1 1 100%;
+}
+
+.psn .psn-editor__reglas .psn-campo--fecha {
+  flex-basis: 11rem;
+}
+
+.psn .psn-editor > .psn-editor__quitada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  background: var(--psn-celeste-tenue);
+}
+
+.psn .psn-editor__quitada p {
+  overflow-wrap: anywhere;
+}
+
+/* Lo que no lleva rótulo se alinea con los controles que sí lo llevan. */
+.psn .psn-editor .psn-ficha {
+  margin-top: 1.9375rem;
+}
+
+.psn .psn-editor .psn-casilla {
+  min-height: 2.75rem;
+  margin-top: 1.5rem;
+}
+
+.psn .psn-editor__mover {
+  display: flex;
+  margin-top: 1.75rem;
+}
+
+/* Lo que recibe el foco queda por encima de la barra del borrador. */
+.psn .psn-editor :is(input, select, textarea, button) {
+  scroll-margin-block: 2.5rem 9.5rem;
+}
+
+/* Sin ancho para todo en una línea, las reglas pasan a la suya: una casilla sola ya no se alinea con nada. */
+@container psn-panel (max-width: 63.75rem) {
+  .psn .psn-editor > li {
+    grid-template-columns: auto minmax(0, 1fr) 8.25rem auto;
+  }
+
+  .psn .psn-editor__reglas {
+    grid-column: 2 / 4;
+  }
+
+  .psn .psn-editor .psn-editor__reglas > .psn-casilla:first-child {
+    margin-top: 0;
+  }
+
+  .psn .psn-editor__mover {
+    align-self: end;
+    justify-self: end;
+    margin: 0 0 0.25rem;
+  }
+}
+
+/* «Solo enteros» ya no cabe junto a los límites. */
+@container psn-panel (max-width: 27.5rem) {
+  .psn .psn-editor .psn-editor__reglas > .psn-casilla {
+    margin-top: 0;
+  }
+}
+
+.psn .psn-boton--icono[aria-disabled='true'] {
+  background: none;
+  color: #a9b5bf;
+}
+
+.psn .psn-publicar {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid var(--psn-marino);
+  border-radius: var(--psn-radio-l);
+  background: var(--psn-papel);
+  box-shadow: 0 6px 24px rgb(22 56 84 / 0.18);
+}
+
+.psn .psn-publicar p {
+  flex: 1 1 20rem;
+}
+
+/* ───────── Pantallas medianas y angostas ───────── */
+
+@media (max-width: 64rem) {
+  .psn .psn-marco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .psn .psn-lado {
+    position: static;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    height: auto;
+    overflow: visible;
+  }
+
+  .psn .psn-lado .psn-marca {
+    min-height: 4rem;
+    padding: 0 0.5rem 0 1.25rem;
+  }
+
+  .psn .psn-lado .psn-marca img {
+    width: 8.5rem;
+  }
+
+  .psn .psn-proyecto {
+    display: none;
+  }
+
+  .psn .psn-cuenta {
+    order: 1;
+    align-content: center;
+    justify-items: end;
+    gap: 0;
+    margin: 0;
+    padding: 0.5rem 1.25rem 0.25rem 0.5rem;
+    border: 0;
+    background: var(--psn-magenta);
+    font-size: var(--psn-t-s);
+  }
+
+  .psn .psn-cuenta p {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    text-align: right;
+  }
+
+  .psn .psn-cuenta a {
+    min-height: 2.25rem;
+    color: #fff;
+  }
+
+  .psn .psn-menu {
+    order: 2;
+    grid-column: 1 / -1;
+    padding: 0.375rem;
+  }
+
+  .psn .psn-menu ul {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .psn .psn-menu a {
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  .psn .psn-menu a[aria-current] {
+    border-bottom-right-radius: 16px;
+  }
+
+  .psn .psn-menu__cuantas {
+    margin-left: 0;
+  }
+
+  .psn .psn-prueba {
+    padding-inline: 1.25rem;
+  }
+
+  .psn .psn-contenido {
+    max-width: none;
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .psn .psn-ingreso__cuerpo {
+    gap: 2.5rem;
+    padding-inline: 1.25rem;
+  }
+
+}
+
+@media (max-width: 52rem) {
+  .psn .psn-ingreso .psn-marca {
+    min-height: 4rem;
+  }
+
+  .psn .psn-ingreso .psn-marca img {
+    width: 8.5rem;
+  }
+
+  .psn .psn-ingreso__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1.5rem;
+    max-width: 34rem;
+    padding-block: 1rem 2.5rem;
+  }
+
+  .psn .psn-acceso {
+    gap: 1.25rem;
+  }
+
+  /* Compacta: en un celular se ingresa sin desplazarse. */
+  .psn .psn-portada {
+    min-height: 0;
+    padding: 1.25rem;
+    border-bottom-right-radius: 56px;
+  }
+
+  .psn .psn-portada::before {
+    top: -6rem;
+    right: -6rem;
+    width: 13rem;
+    border-width: 1.75rem;
+  }
+
+  .psn .psn-portada h1 {
+    max-width: none;
+    font-size: 1.625rem;
+  }
+
+  .psn .psn-portada__bajada {
+    max-width: 44ch;
+    margin-top: 0.5rem;
+    font-size: var(--psn-t-m);
+  }
+
+  .psn .psn-portada__periodo {
+    gap: 0.125rem;
+    padding-top: 1rem;
+  }
+
+  .psn .psn-portada__periodo strong {
+    font-size: var(--psn-t-l);
+  }
+
+  .psn .psn-portada .psn-boton {
+    margin-top: 0.875rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  /* El enlace sigue al texto: en su propia línea la franja ocuparía una más. */
+  .psn .psn-prueba,
+  .psn .psn-prueba > p:first-child {
+    display: block;
+  }
+
+  .psn .psn-prueba > p:first-child:has(+ .psn-enlace) {
+    display: inline;
+  }
+
+  /* El margen compensa el área para tocar: la línea no crece. */
+  .psn .psn-prueba > .psn-enlace {
+    margin: -0.25rem 0 -0.25rem 0.25rem;
+  }
+
+  .psn .psn-encabezado .psn-boton {
+    width: 100%;
+  }
+
+  .psn .psn-encabezado .psn-acciones {
+    width: 100%;
+  }
+
+  .psn .psn-zona:not(.psn-zona--discreta) {
+    --psn-aro: 0.625rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 0;
+    padding: 1.75rem 1.5rem 2.25rem;
+    border-bottom-right-radius: 56px;
+  }
+
+  .psn .psn-zona:not(.psn-zona--discreta) .psn-aro {
+    width: 5rem;
+  }
+
+  .psn .psn-zona--discreta {
+    align-items: start;
+  }
+
+  .psn .psn-zona--discreta .psn-zona__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .psn .psn-tira {
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  }
+
+  .psn .psn-actual {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .psn .psn-actual > :is(.psn-descarga, .psn-acciones) {
+    grid-area: auto;
+  }
+
+  .psn .psn-descarga {
+    justify-items: start;
+  }
+
+  .psn .psn-barra__fin,
+  .psn .psn-buscar {
+    flex: 1 1 100%;
+  }
+
+  .psn .psn-menu .psn-icono {
+    display: none;
+  }
+
+  .psn .psn-editor > li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .psn .psn-editor > li > .psn-campo:nth-of-type(1),
+  .psn .psn-editor__reglas,
+  .psn .psn-editor__mover {
+    grid-column: 2 / -1;
+  }
+
+  .psn .psn-editor > li > .psn-campo:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  .psn .psn-editor__mover {
+    justify-self: start;
+    margin: 0 0 0 -0.5rem;
+  }
+
+  /* Fija taparía casi un tercio de la pantalla; el aviso de salida sí debe verse. */
+  .psn .psn-publicar:not(.psn-publicar--salida) {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psn *,
+  .psn *::before,
+  .psn *::after {
+    transition-duration: 1ms !important;
+  }
+
+  .psn .psn-zona--revisando .psn-aro::after {
+    animation-duration: 3s;
+  }
+
+  .psn .psn-actual--recien {
+    animation: none;
+  }
+}
